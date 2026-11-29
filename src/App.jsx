@@ -534,7 +534,7 @@ export default function Bhojan() {
   const [familyName, setFamilyName] = useState(saved?.familyName ?? "");
   const [members, setMembers] = useState(saved?.members ?? [{ id: 1, name: "", role: "Mother" }, { id: 2, name: "", role: "Father" }]);
   const [servings, setServings] = useState(saved?.servings ?? 6);
-  const [hasBaby, setHasBaby] = useState(saved?.hasBaby ?? true);
+  const [hasBaby, setHasBaby] = useState(saved?.hasBaby ?? false);
   const [prefs, setPrefs] = useState(saved?.prefs ?? { regions: [], spice: "medium", maxEffort: 45 });
   const [eatingToday, setEatingToday] = useState({});
   const [plan, setPlan] = useState(saved?.plan ?? null);
