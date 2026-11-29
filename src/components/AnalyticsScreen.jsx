@@ -23,6 +23,7 @@ export default function AnalyticsScreen({
           ))}
         </dl>
         <p className="small" style={{ margin: "var(--space-4) 0 0" }}>Each day adds up the listed values for its planned meals, averaged over 7 days. A rough guide, not a measurement.</p>
+        {weekMacros.missing > 0 && <p className="small" style={{ margin: "var(--space-2) 0 0" }}>{weekMacros.missing} of {weekMacros.meals} planned meals have no estimate yet, so these averages run low.</p>}
       </section>
       <h2 className="label" style={{ margin: "0 0 var(--space-2)" }}>Daily Breakdown</h2>
       <ul className="menu-list menu-list--ruled" style={{ borderTop: "var(--line)" }}>
@@ -30,7 +31,7 @@ export default function AnalyticsScreen({
           const ds = fmtD(d), dm = weekMacros.days[ds] || {};
           return (<li key={ds} style={{ padding: "var(--space-3) 0" }}>
             <div className="menu-line">
-              <span className="menu-name">{DAYS[i]}</span><span className="leader" aria-hidden="true" /><span className="menu-value">~{dm.cal || 0} kcal</span>
+              <span className="menu-name">{DAYS[i]}</span><span className="leader" aria-hidden="true" /><span className="menu-value">~{dm.cal || 0} kcal{dm.missing > 0 ? ` (${dm.meals - dm.missing} of ${dm.meals})` : ""}</span>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--space-3)", marginTop: "var(--space-2)" }}>
               {[{ l: "P", v: dm.p || 0, max: 60 }, { l: "C", v: dm.c || 0, max: 200 }, { l: "F", v: dm.f || 0, max: 60 }, { l: "Fb", v: dm.fb || 0, max: 25 }].map(b => (

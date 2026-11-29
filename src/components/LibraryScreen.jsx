@@ -48,7 +48,7 @@ export default function LibraryScreen({
               <FoodImg meal={meal} style={{ width: 52, height: 52 }} />
               <span className="meal-body">
                 <span className="meal-name" style={{ display: "block", fontSize: "var(--text-body-size)" }}>{meal.name}{meal.tags.includes("spicy") ? " 🌶️🌶️🌶️" : meal.tags.includes("medium") ? " 🌶️🌶️" : meal.tags.includes("mild") ? " 🌶️" : ""}</span>
-                <span className="small muted num">~{meal.macros.cal}kcal · ~{meal.macros.p}g P · {meal.effort}m · {meal.region}</span>
+                <span className="small muted num">{meal.macros ? `~${meal.macros.cal}kcal · ~${meal.macros.p}g P` : "No estimate"} · {meal.effort}m · {meal.region}</span>
               </span>
             </button>
             <div style={{ display: "flex", gap: "var(--space-2)", flexShrink: 0 }}>

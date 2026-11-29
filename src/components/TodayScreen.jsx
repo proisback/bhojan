@@ -83,6 +83,7 @@ export default function TodayScreen({
           ))}
         </dl>
         <p className="small" style={{ margin: "var(--space-4) 0 0" }}>Adds up the listed values for today's meals. A rough guide, not a measurement.</p>
+        {dm.missing > 0 && <p className="small" style={{ margin: "var(--space-2) 0 0" }}>Covers {dm.meals - dm.missing} of {dm.meals} meals. {dm.missing === 1 ? "One dish has" : `${dm.missing} dishes have`} no estimate yet.</p>}
       </section>
 
       <button className="btn btn--primary btn--block" style={{ marginTop: "var(--space-8)" }} onClick={regen}><RefreshCw size={18} strokeWidth={3} aria-hidden="true" /> Plan a fresh week</button>
