@@ -845,7 +845,7 @@ export default function Bhojan() {
           <div key={meal.id} className="slide-in">
             <FoodImg className="postcard postcard--wide" src={meal.img} name={meal.name} style={{ height: 220 }} />
             <h2 className="title" style={{ marginTop: "var(--space-6)" }}>{meal.name}{spiceOf(meal)}</h2>
-            <p className="small muted" style={{ margin: "var(--space-1) 0 0" }}>{meal.region} · {meal.effort} min · {meal.macros.cal} kcal · {meal.macros.p}g protein</p>
+            <p className="small muted" style={{ margin: "var(--space-1) 0 0" }}>{meal.region} · {meal.effort} min · ~{meal.macros.cal} kcal · ~{meal.macros.p}g protein (estimates)</p>
             {meal.combo?.length > 0 && <p className="small" style={{ margin: "var(--space-1) 0 0" }}>+ {meal.combo.join(", ")}</p>}
           </div>
           <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-8)" }}>
@@ -882,7 +882,7 @@ export default function Bhojan() {
             <span className="label muted" style={{ display: "block" }}>{ML[mt]}</span>
             <span className="meal-name" style={{ display: "block" }}>{meal.name}{spiceOf(meal)}</span>
             {!compact && meal.combo?.length > 0 && <span className="small muted" style={{ display: "block" }}>+ {meal.combo.join(", ")}</span>}
-            {!compact && <span className="small num" style={{ display: "block", marginTop: "var(--space-1)" }}>{meal.effort} min · {meal.macros.p}g protein · {meal.macros.cal} kcal</span>}
+            {!compact && <span className="small num" style={{ display: "block", marginTop: "var(--space-1)" }}>{meal.effort} min · ~{meal.macros.p}g protein · ~{meal.macros.cal} kcal</span>}
           </span>
         </button>
         {!compact && !noActions && (
@@ -911,11 +911,13 @@ export default function Bhojan() {
           <p style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", margin: "var(--space-6) 0 0" }}>
             <span className="badge">{m.effort} min</span><span className="badge">{servings} ppl</span><span className="badge">{m.region}</span>
           </p>
-          <ul className="menu-list" style={{ marginTop: "var(--space-4)" }}>
+          <h3 className="label">Nutrition (estimate)</h3>
+          <ul className="menu-list">
             {[{ l: "Calories", v: m.macros.cal, u: " kcal" }, { l: "Protein", v: m.macros.p, u: "g" }, { l: "Carbs", v: m.macros.c, u: "g" }, { l: "Fat", v: m.macros.f, u: "g" }, { l: "Fiber", v: m.macros.fb, u: "g" }].map(mc => (
-              <li key={mc.l} className="menu-line"><span>{mc.l}</span><span className="leader" aria-hidden="true" /><span className="menu-value">{mc.v}{mc.u}</span></li>
+              <li key={mc.l} className="menu-line"><span>{mc.l}</span><span className="leader" aria-hidden="true" /><span className="menu-value">~{mc.v}{mc.u}</span></li>
             ))}
           </ul>
+          <p className="small muted" style={{ margin: "var(--space-2) 0 0" }}>Approximate values for this dish. A rough guide, not a measurement.</p>
           <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-6)" }}>
             <button className="chip" aria-pressed={isLiked} style={{ flex: 1 }} onClick={() => { setLiked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setDisliked(p => p.filter(x => x !== m.id)); }}>Show more like this</button>
             <button className="chip" aria-pressed={isDisliked} style={{ flex: 1 }} onClick={() => { setDisliked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setLiked(p => p.filter(x => x !== m.id)); }}>Don't suggest this</button>
@@ -936,7 +938,7 @@ export default function Bhojan() {
               {similar.map(sm => <button key={sm.id} onClick={() => setDetail(sm)} style={{ minWidth: 132, maxWidth: 132, flexShrink: 0, background: "none", border: 0, padding: 0, textAlign: "left", cursor: "pointer" }}>
                 <FoodImg src={sm.img} name={sm.name} style={{ width: 128, height: 80, aspectRatio: "auto" }} />
                 <span style={{ display: "block", fontWeight: 700, marginTop: "var(--space-2)", lineHeight: 1.3 }}>{sm.name}</span>
-                <span className="small muted">{sm.macros.cal}kcal · {sm.effort}m</span>
+                <span className="small muted">~{sm.macros.cal}kcal · {sm.effort}m</span>
               </button>)}
             </div></>}
         </div>
@@ -962,7 +964,7 @@ export default function Bhojan() {
                   <FoodImg src={meal.img} name={meal.name} style={{ width: 52, height: 52 }} />
                   <span className="meal-body">
                     <span className="meal-name" style={{ display: "block", fontSize: "var(--text-body-size)" }}>{meal.name}{spiceOf(meal)}</span>
-                    <span className="small muted num">{meal.macros.cal}kcal · {meal.macros.p}g P · {meal.effort}m</span>
+                    <span className="small muted num">~{meal.macros.cal}kcal · ~{meal.macros.p}g P · {meal.effort}m</span>
                   </span>
                   <span className="label" style={{ color: "var(--color-brick)", display: "inline-flex", alignItems: "center", gap: 4 }}>Pick <ArrowRight size={14} strokeWidth={3} aria-hidden="true" /></span>
                 </button>

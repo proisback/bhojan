@@ -73,15 +73,16 @@ export default function TodayScreen({
       </section>}
 
       <section className="band band--navy on-navy" aria-labelledby="today-nutrition" style={{ marginTop: hasBaby ? 0 : "var(--space-6)" }}>
-        <h2 className="label muted" id="today-nutrition" style={{ margin: "0 0 var(--space-4)" }}>Today's Nutrition</h2>
+        <h2 className="label muted" id="today-nutrition" style={{ margin: "0 0 var(--space-4)" }}>Today's Nutrition (estimate)</h2>
         <dl className="stats" style={{ gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--space-3)" }}>
           {[{ l: "Cal", v: dm.cal || 0 }, { l: "Protein", v: dm.p || 0, u: "g" }, { l: "Carbs", v: dm.c || 0, u: "g" }, { l: "Fiber", v: dm.fb || 0, u: "g" }].map(x => (
             <div key={x.l} className="stat">
               <dt className="small muted">{x.l}</dt>
-              <dd>{x.v}{x.u || ""}</dd>
+              <dd>~{x.v}{x.u || ""}</dd>
             </div>
           ))}
         </dl>
+        <p className="small" style={{ margin: "var(--space-4) 0 0" }}>Adds up the listed values for today's meals. A rough guide, not a measurement.</p>
       </section>
 
       <button className="btn btn--primary btn--block" style={{ marginTop: "var(--space-8)" }} onClick={regen}><RefreshCw size={18} strokeWidth={3} aria-hidden="true" /> Plan a fresh week</button>
