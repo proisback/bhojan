@@ -13,8 +13,10 @@ export default function LibraryScreen({
 }) {
   const [search, setSearch] = useState("");
   const [ft, setFt] = useState("all");
+  const [noOG, setNoOG] = useState(false);
   const filtered = DB.filter(m => {
     if (ft !== "all" && m.type !== ft) return false;
+    if (noOG && !m.noOG) return false;
     if (search) { const s = search.toLowerCase(); return m.name.toLowerCase().includes(s) || m.tags.some(t => t.includes(s)) || m.region.toLowerCase().includes(s); }
     return true;
   });
@@ -32,12 +34,15 @@ export default function LibraryScreen({
           <button key={f.k} className="seg-opt" aria-pressed={ft === f.k} onClick={() => setFt(f.k)}>{f.l}</button>
         ))}
       </div>
+      <div className="chips" style={{ marginBottom: "var(--space-4)" }}>
+        <button className="chip" aria-pressed={noOG} onClick={() => setNoOG(v => !v)}>No onion or garlic</button>
+      </div>
       <p className="label num" role="status" style={{ margin: "0 0 var(--space-2)" }}>{filtered.length} meals · 100% Vegetarian</p>
       {filtered.length === 0 && (
         <div className="empty">
           <p className="title">Nothing on the list for that.</p>
           <p className="small" style={{ margin: "0 0 var(--space-4)" }}>Try a dish name, a region like South, or a tag like quick.</p>
-          <button className="btn" onClick={() => { setSearch(""); setFt("all"); }}>Show all meals</button>
+          <button className="btn" onClick={() => { setSearch(""); setFt("all"); setNoOG(false); }}>Show all meals</button>
         </div>
       )}
       <div>

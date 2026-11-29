@@ -503,21 +503,23 @@ const shuf = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { c
 
 function genPlan(locked = {}, disliked = [], prefs = {}) {
   const season = getSeason(), plan = {}, used = new Set();
+  // "No onion or garlic" is a hard rule: it applies in every fallback, unlike taste filters.
+  const ogOk = m => !prefs.noOG || m.noOG;
   weekDates.forEach((date, idx) => {
     const ds = fmtD(date), fest = getFest(ds), isFast = fest?.type === "fast", isWknd = idx >= 5;
     plan[ds] = {};
     MT.forEach(mt => {
       const lk = `${ds}-${mt}`;
       if (locked[lk]) { plan[ds][mt] = locked[lk]; used.add(locked[lk].id); return; }
-      let c = DB.filter(m => m.type === mt && !used.has(m.id) && !disliked.includes(m.id));
+      let c = DB.filter(m => m.type === mt && ogOk(m) && !used.has(m.id) && !disliked.includes(m.id));
       c = c.filter(m => m.season === "all" || m.season === season);
       if (isFast) c = c.filter(m => m.noOG || m.tags.includes("fasting"));
       if (!isWknd) c = c.filter(m => m.effort <= 35);
       if (prefs.regions?.length) c = c.filter(m => prefs.regions.includes(m.region) || m.region === "Fusion");
       if (prefs.maxEffort) c = c.filter(m => m.effort <= prefs.maxEffort);
       if (prefs.spice) c = c.filter(m => m.tags.includes(prefs.spice) || (prefs.spice !== "medium" && m.tags.includes("medium")));
-      if (!c.length) c = DB.filter(m => m.type === mt && !disliked.includes(m.id) && (!prefs.spice || m.tags.includes(prefs.spice) || (prefs.spice !== "medium" && m.tags.includes("medium"))));
-      if (!c.length) c = DB.filter(m => m.type === mt && !disliked.includes(m.id));
+      if (!c.length) c = DB.filter(m => m.type === mt && ogOk(m) && !disliked.includes(m.id) && (!prefs.spice || m.tags.includes(prefs.spice) || (prefs.spice !== "medium" && m.tags.includes("medium"))));
+      if (!c.length) c = DB.filter(m => m.type === mt && ogOk(m) && !disliked.includes(m.id));
       const pick = shuf(c)[0];
       if (pick) { plan[ds][mt] = pick; used.add(pick.id); }
     });
@@ -614,7 +616,7 @@ export default function Bhojan() {
   const [members, setMembers] = useState(saved?.members ?? [{ id: 1, name: "", role: "Mother" }, { id: 2, name: "", role: "Father" }]);
   const [servings, setServings] = useState(saved?.servings ?? 6);
   const [hasBaby, setHasBaby] = useState(saved?.hasBaby ?? false);
-  const [prefs, setPrefs] = useState(saved?.prefs ?? { regions: [], spice: "medium", maxEffort: 45 });
+  const [prefs, setPrefs] = useState(saved?.prefs ?? { regions: [], spice: "medium", maxEffort: 45, noOG: false });
   const [eatingToday, setEatingToday] = useState({});
   const [plan, setPlan] = useState(saved?.plan ?? null);
   const [locked, setLocked] = useState(saved?.locked ?? {});
@@ -890,6 +892,10 @@ export default function Bhojan() {
                   ))}
                 </div>
               </div>
+              <button role="switch" aria-checked={!!prefs.noOG} className="switch-row" onClick={() => setPrefs(p => ({ ...p, noOG: !p.noOG }))} style={fieldGap}>
+                <span style={{ flex: 1 }}>No onion or garlic<span className="small muted" style={{ display: "block", fontWeight: 400 }}>Only dishes cooked without either.</span></span>
+                <span className="switch" aria-hidden="true" />
+              </button>
               <div style={{ display: "flex", gap: "var(--space-3)" }}>
                 <button className="btn" style={{ flex: 1 }} onClick={() => setObStep(0)}><ArrowLeft size={18} strokeWidth={3} aria-hidden="true" /> Back</button>
                 <button className="btn btn--primary" style={{ flex: 2 }} onClick={() => setStep("taste")}>Next: taste test <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
@@ -985,7 +991,7 @@ export default function Bhojan() {
           </div>
           <FoodImg className="postcard postcard--wide" meal={m} style={{ height: 200 }} />
           <p style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", margin: "var(--space-6) 0 0" }}>
-            <span className="badge">{m.effort} min</span><span className="badge">{servings} ppl</span><span className="badge">{m.region}</span>
+            <span className="badge">{m.effort} min</span><span className="badge">{servings} ppl</span><span className="badge">{m.region}</span>{m.noOG && <span className="badge">No onion or garlic</span>}
           </p>
           <h3 className="label">Nutrition (estimate)</h3>
           {m.macros ? <>
@@ -1027,7 +1033,7 @@ export default function Bhojan() {
   // ── Swap ──
   const SwapModal = () => {
     if (!swapT) return null;
-    const alts = shuf(DB.filter(m => m.type === swapT.mt && !disliked.includes(m.id))).slice(0, 6);
+    const alts = shuf(DB.filter(m => m.type === swapT.mt && !disliked.includes(m.id) && (!prefs.noOG || m.noOG))).slice(0, 6);
     return (
       <div className="scrim" onClick={() => setSwapT(null)} onKeyDown={e => { if (e.key === "Escape") setSwapT(null); }}>
         <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="swap-title" style={{ maxHeight: "75vh" }} onClick={e => e.stopPropagation()}>
