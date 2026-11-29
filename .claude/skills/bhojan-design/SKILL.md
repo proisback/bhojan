@@ -8,12 +8,12 @@ description: Use when changing any Bhojan screen, component, style or microcopy,
 ## Source of truth
 - Tokens: CSS variables at the top of `src/index.css`. Take every colour, size, space, radius, shadow, duration and easing from them. Never hard-code a hex in JSX.
 - `C` in `src/App.jsx` maps legacy names to those variables; prefer classes over `C` in new code.
-- Shared pieces: `src/components/Brand.jsx` (Awning, ScriptTitle, Bowl) and the classes in `src/index.css`.
+- Shared pieces: `src/components/Brand.jsx` (Awning, ScriptTitle), `src/components/PrefFields.jsx` (family and food fields used by onboarding and Settings) and the classes in `src/index.css`.
 - Fonts: Yellowtail (script) and Bitter 400/600/700, loaded by the Google Fonts link in `index.html`.
 
 ## Rules
 - Ground is butter; flour for sheets and highlighted bands; navy for text, 3px outlines and short stat bands.
-- Script (`ScriptTitle`) only for screen titles of five words or fewer, never uppercase. Everything else is Bitter.
+- Script (`ScriptTitle`) only for screen titles of five words or fewer, never uppercase, and never with a text-shadow (an offset shadow on the thin Yellowtail strokes makes titles unreadable). Everything else is Bitter.
 - Labels: `.label` (13px bold tracked caps). Body 18px; meta `.small` 15px.
 - No cards. Lists are menu rows (`.meal`, `.menu-list`, `.menu-line` with `.leader` dotted leaders).
 - Only physical objects get an outline plus a solid offset shade: buttons (`.btn`), chips, segmented controls, postcards (dish photos), sheets.
@@ -29,13 +29,15 @@ description: Use when changing any Bhojan screen, component, style or microcopy,
 
 ## Adding dishes
 - Ingredients are for 4 servings with quantities the grocery parser reads (`g`, `kg`, `ml`, `L`, `pcs`).
-- Leave `macros` out unless the numbers come from an approved source; the UI says "Nutrition not estimated yet" and totals state their coverage.
+- Give every dish hand-estimated per-serving `macros`, calibrated against the closest existing dish (e.g. a dal + rice lunch sits around 370-440 kcal). The UI shows them as `~` estimates; a dish without `macros` says "Nutrition not estimated yet".
 - `noOG: true` only if the recipe uses neither onion nor garlic; the "No onion or garlic" preference trusts it in every plan path.
 - Map every new id to a family in `src/components/MealArt.jsx`.
+- `similar` may only list ids that exist. Ingredient names must match across dishes (no "(for raita)" qualifiers) or the grocery list splits them.
+- Cooking time: `prefs.maxEffort` (20/35/60) caps weekdays; weekends allow up to 60 min.
 - Suggestions land in the write-only `suggestions` table (read them in the Supabase dashboard).
 
 ## Voice
 Short, specific, kitchen-counter plain. No adjectives selling the food, no exclamation marks. Nutrition figures always carry `~` and an estimate label, because macros are hand-entered per dish.
 
 ## Primary flow (verify end to end)
-Login (or "Continue without signing in") → family setup → cuisines, spice, time → taste test → Today (swap, lock, detail) → Week (swap, share on WhatsApp, new week) → Grocery (check items, servings, share) → Health → Library (filter, search, empty state) → Review.
+Login (or "Continue without signing in") → family setup → cuisines, spice, time → taste test → Today (swap, lock, detail, Settings) → Week (swap, share on WhatsApp, new week) → Grocery (check items, servings, share) → Health → Library (filter, search, empty state) → Review.
