@@ -9,6 +9,7 @@ import LibraryScreen from "./components/LibraryScreen.jsx";
 import ReviewScreen from "./components/ReviewScreen.jsx";
 import { Awning, ScriptTitle } from "./components/Brand.jsx";
 import MealArt from "./components/MealArt.jsx";
+import SuggestSheet from "./components/SuggestSheet.jsx";
 import { House, CalendarDays, ShoppingBasket, HeartPulse, BookOpen, ClipboardCheck, RefreshCw, Lock, Pin, X, ArrowRight, ArrowLeft, ThumbsUp, ThumbsDown, Plus } from "lucide-react";
 
 // ═════════════════════════════════════════════════════════════
@@ -628,6 +629,7 @@ export default function Bhojan() {
   const [swapT, setSwapT] = useState(null);
   const [detail, setDetail] = useState(null);
   const [tasteIdx, setTasteIdx] = useState(0);
+  const [suggest, setSuggest] = useState(null); // { kind, text } while the suggestion sheet is open
 
   const today = fmtD(new Date());
 
@@ -1068,11 +1070,12 @@ export default function Bhojan() {
       <Awning />
       <div className="app-col">
         <main key={screen} className="enter">
-          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingToday={eatingToday} setEatingToday={setEatingToday} setServings={setServings} setGrocery={setGrocery} genGrocery={genGrocery} plan={plan} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} weekMacros={weekMacros} regen={regen} MealCard={MealCard} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} setGrocery={setGrocery} plan={plan} shareGrocWA={shareGrocWA} genGrocery={genGrocery} C={C} />}
-          {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={setDetail} FoodImg={FoodImg} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
+          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingToday={eatingToday} setEatingToday={setEatingToday} setServings={setServings} setGrocery={setGrocery} genGrocery={genGrocery} plan={plan} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} weekMacros={weekMacros} regen={regen} MealCard={MealCard} onSuggest={setSuggest} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} setGrocery={setGrocery} plan={plan} shareGrocWA={shareGrocWA} genGrocery={genGrocery} C={C} />}
+          {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={setDetail} FoodImg={FoodImg} onSuggest={setSuggest} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
         </main>
       </div>
       {SwapModal()}{DetailModal()}
+      {suggest && <SuggestSheet initialKind={suggest.kind} initialText={suggest.text} onClose={() => setSuggest(null)} />}
       <nav className="tabbar" aria-label="Main">
         {nav.map(n => <button key={n.k} className="tab" aria-current={screen === n.k ? "page" : undefined} onClick={() => setScreen(n.k)}>
           <span className="tab-icon"><n.I size={20} strokeWidth={2.5} aria-hidden="true" /></span>

@@ -24,6 +24,7 @@ export default function TodayScreen({
   weekMacros,
   regen,
   MealCard,
+  onSuggest,
 }) {
   const dm = weekMacros.days[todayDs] || {};
   return (
@@ -87,6 +88,9 @@ export default function TodayScreen({
       </section>
 
       <button className="btn btn--primary btn--block" style={{ marginTop: "var(--space-8)" }} onClick={regen}><RefreshCw size={18} strokeWidth={3} aria-hidden="true" /> Plan a fresh week</button>
+      <p style={{ textAlign: "center", margin: "var(--space-6) 0 0" }}>
+        <button className="link" onClick={() => onSuggest({ kind: "feature", text: "" })}>Missing a dish or feature? Tell us</button>
+      </p>
     </div>
   );
 }

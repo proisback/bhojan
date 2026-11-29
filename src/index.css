@@ -326,3 +326,13 @@ button, input, select { font: inherit; color: inherit; }
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Multi-line field on a paper surface */
+.field-area {
+  display: block; width: 100%; min-height: 128px; margin-top: var(--space-2); padding: var(--space-3);
+  background: var(--color-flour); border: var(--line); border-radius: var(--radius-md); resize: vertical;
+  font-size: var(--text-body-size); line-height: 1.5; color: var(--fg); outline: none;
+}
+.field-area:focus { border-color: var(--color-brick); }
+.field-area:focus-visible { box-shadow: var(--shadow-sm); }
+.field-area[aria-invalid="true"] { border-color: var(--color-stamp); }

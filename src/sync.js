@@ -202,3 +202,17 @@ async function saveNow(userId, householdId, state) {
     return householdId;
   }
 }
+
+// ── SUGGESTIONS: write-only box for dish, cuisine and feature requests ──
+// Readable only from the Supabase dashboard (no select policy). Returns true on success.
+export async function sendSuggestion(kind, message) {
+  if (!supabase) return false;
+  try {
+    const { error } = await supabase.from("suggestions").insert({ kind, message: message.trim() });
+    if (error) throw error;
+    return true;
+  } catch (err) {
+    console.warn("Suggestion not sent:", err?.message || err);
+    return false;
+  }
+}

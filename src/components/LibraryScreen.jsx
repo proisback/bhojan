@@ -10,6 +10,7 @@ export default function LibraryScreen({
   setLiked,
   setDetail,
   FoodImg,
+  onSuggest,
 }) {
   const [search, setSearch] = useState("");
   const [ft, setFt] = useState("all");
@@ -24,6 +25,7 @@ export default function LibraryScreen({
     <div className="screen">
       <div className="screen-head">
         <ScriptTitle>Meal Library</ScriptTitle>
+        <button className="link" onClick={() => onSuggest({ kind: "dish", text: "" })}>Suggest a dish or cuisine</button>
       </div>
       <label className="field" style={{ marginBottom: "var(--space-4)" }}>
         <span className="label">Search</span>
@@ -42,7 +44,10 @@ export default function LibraryScreen({
         <div className="empty">
           <p className="title">Nothing on the list for that.</p>
           <p className="small" style={{ margin: "0 0 var(--space-4)" }}>Try a dish name, a region like South, or a tag like quick.</p>
-          <button className="btn" onClick={() => { setSearch(""); setFt("all"); setNoOG(false); }}>Show all meals</button>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)" }}>
+            <button className="btn" onClick={() => { setSearch(""); setFt("all"); setNoOG(false); }}>Show all meals</button>
+            <button className="btn btn--primary" onClick={() => onSuggest({ kind: "dish", text: search.trim() })}>Suggest this dish</button>
+          </div>
         </div>
       )}
       <div>
