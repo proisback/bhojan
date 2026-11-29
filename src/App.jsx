@@ -13,7 +13,7 @@ import { House, CalendarDays, ShoppingBasket, HeartPulse, BookOpen, ClipboardChe
 
 // ═════════════════════════════════════════════════════════════
 // BHOJAN v3 — Indian Vegetarian Family Meal Planner
-// 58 Meals · Deep Onboarding · KG Grocery
+// 72 Meals · Deep Onboarding · KG Grocery
 // ═════════════════════════════════════════════════════════════
 
 // Palette points at the design tokens in index.css; never hard-code a colour here.
@@ -24,7 +24,7 @@ const MT = ["breakfast", "lunch", "dinner"];
 const ML = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
 const MI = { breakfast: "🌅", lunch: "☀️", dinner: "🌙" };
 
-// ═══ MEAL DATABASE — 58 MEALS (20 breakfast, 15 lunch, 23 dinner) ═══
+// ═══ MEAL DATABASE — 72 MEALS (23 breakfast, 23 lunch, 26 dinner) ═══
 // Each has: ingredients with QTY in metric (4 servings), steps, and optional macros.
 // Leave macros out rather than guess; the UI then says "not estimated yet". Add `img` only with a verified, licensed asset.
 const DB = [
@@ -381,6 +381,91 @@ const DB = [
     tags: ["tangy", "south-indian", "medium"], noOG: true, macros: { cal: 340, p: 8, c: 54, f: 11, fb: 3 },
     steps: ["Extract thick tamarind juice.", "Roast peanuts, sesame. Make masala paste.", "Make tadka, add tamarind, jaggery, masala. Cook thick.", "Mix with rice. Each grain coated.", "Serve with papad and curd."], similar: ["d22", "d12"]
   },
+  // ── ADDED: East Indian region and more lunches. No macros yet (not estimated). ──
+  {
+    id: "b23", name: "Luchi + Niramish Aloor Dom", type: "breakfast", region: "East", effort: 40, season: "all", combo: ["Pickle"],
+    ingredients: [{ n: "Maida", q: "400g" }, { n: "Ghee", q: "30g" }, { n: "Oil", q: "400ml" }, { n: "Baby potatoes", q: "600g" }, { n: "Tomato", q: "150g" }, { n: "Ginger", q: "20g" }, { n: "Cumin seeds", q: "5g" }, { n: "Bay leaf", q: "2 pcs" }, { n: "Turmeric", q: "3g" }, { n: "Kashmiri chili powder", q: "5g" }, { n: "Sugar", q: "10g" }, { n: "Garam masala", q: "3g" }, { n: "Salt", q: "10g" }],
+    tags: ["weekend", "festive", "mild"], noOG: true,
+    steps: ["Rub ghee and a pinch of salt into the maida, knead a stiff dough with water and rest it 20 min.", "Boil and peel the baby potatoes. Fry them lightly in a little oil till the skins blister.", "Temper cumin and bay leaf in oil, add grated ginger and tomato, then turmeric, chili powder, sugar and salt. Cook till the oil separates.", "Add the potatoes and half a cup of water, simmer 8 min till the gravy coats them, finish with garam masala.", "Roll small rounds and deep fry in hot oil, pressing gently so each luchi puffs. Serve hot with the aloor dom."], similar: ["b15", "b21"]
+  },
+  {
+    id: "b24", name: "Chura Doi", type: "breakfast", region: "East", effort: 5, season: "all", combo: ["Banana"],
+    ingredients: [{ n: "Flattened rice (thick)", q: "200g" }, { n: "Curd", q: "600g" }, { n: "Jaggery", q: "80g" }, { n: "Banana", q: "2 pcs" }],
+    tags: ["quick", "cooling", "kid-friendly", "mild"], noOG: true,
+    steps: ["Rinse the flattened rice once in a sieve and let it drain for 2 min so it softens without going mushy.", "Whisk the curd smooth and grate or crumble the jaggery.", "Mix the rice into the curd, sweeten with jaggery to taste.", "Top with sliced banana and serve straight away."], similar: ["b02", "b22"]
+  },
+  {
+    id: "b25", name: "Ghugni", type: "breakfast", region: "East", effort: 30, season: "all", combo: ["Bread", "Chopped onion"],
+    ingredients: [{ n: "Dried yellow peas", q: "250g" }, { n: "Onion", q: "150g" }, { n: "Tomato", q: "150g" }, { n: "Ginger-garlic paste", q: "20g" }, { n: "Cumin seeds", q: "5g" }, { n: "Turmeric", q: "3g" }, { n: "Chili powder", q: "5g" }, { n: "Garam masala", q: "5g" }, { n: "Coriander leaves", q: "20g" }, { n: "Lemon", q: "1 pcs" }, { n: "Oil", q: "30ml" }, { n: "Salt", q: "8g" }],
+    tags: ["protein", "street-food", "medium"], noOG: false,
+    steps: ["Soak the dried peas overnight, then pressure cook with salt and turmeric for 3 whistles till soft but whole.", "Heat oil, crackle cumin, fry chopped onion till golden, add ginger-garlic paste.", "Add tomato, chili powder and garam masala, cook till jammy.", "Tip in the peas with their water and simmer 10 min till thick, mashing a few for body.", "Finish with lemon juice and coriander. Serve with bread and chopped onion."], similar: ["b20"]
+  },
+  {
+    id: "l26", name: "Dalma + Rice", type: "lunch", region: "East", effort: 35, season: "all", combo: ["Papad"],
+    ingredients: [{ n: "Toor dal", q: "200g" }, { n: "Raw banana", q: "1 pcs" }, { n: "Pumpkin", q: "150g" }, { n: "Brinjal", q: "100g" }, { n: "Potato", q: "100g" }, { n: "Ginger", q: "15g" }, { n: "Panch phoron", q: "5g" }, { n: "Dry red chili", q: "2 pcs" }, { n: "Turmeric", q: "3g" }, { n: "Grated coconut", q: "30g" }, { n: "Ghee", q: "20g" }, { n: "Rice", q: "300g" }, { n: "Salt", q: "8g" }],
+    tags: ["protein", "comfort", "everyday", "mild"], noOG: true,
+    steps: ["Pressure cook toor dal with turmeric, salt and grated ginger for 2 whistles.", "Add the chopped raw banana, pumpkin, brinjal and potato with a cup of water and cook till the vegetables are tender.", "Heat ghee, crackle panch phoron and dry red chili, pour the tempering over the dal.", "Stir in the grated coconut and simmer 2 min.", "Serve with steamed rice and papad."], similar: ["l12", "l19"]
+  },
+  {
+    id: "l27", name: "Shukto + Rice", type: "lunch", region: "East", effort: 35, season: "all", combo: ["Dal"],
+    ingredients: [{ n: "Bitter gourd", q: "100g" }, { n: "Raw banana", q: "1 pcs" }, { n: "Sweet potato", q: "150g" }, { n: "Brinjal", q: "100g" }, { n: "Drumstick", q: "2 pcs" }, { n: "Ginger", q: "15g" }, { n: "Mustard seeds", q: "15g" }, { n: "Poppy seeds", q: "10g" }, { n: "Panch phoron", q: "5g" }, { n: "Milk", q: "100ml" }, { n: "Ghee", q: "15g" }, { n: "Sugar", q: "5g" }, { n: "Rice", q: "300g" }, { n: "Salt", q: "8g" }],
+    tags: ["healthy", "light", "mild"], noOG: true,
+    steps: ["Grind mustard and poppy seeds with a little water into a smooth paste.", "Fry the sliced bitter gourd lightly in ghee and set it aside.", "Temper panch phoron in ghee, add the other vegetables and grated ginger, sauté 5 min.", "Add the paste, salt, sugar and a cup of water, cover and cook till the vegetables are just soft.", "Return the bitter gourd, pour in the milk and simmer 2 min. Serve as the first course with rice."], similar: ["l26", "l32"]
+  },
+  {
+    id: "l28", name: "Dhokar Dalna + Rice", type: "lunch", region: "East", effort: 60, season: "all", combo: ["Salad"],
+    ingredients: [{ n: "Chana dal", q: "250g" }, { n: "Ginger", q: "20g" }, { n: "Green chili", q: "3 pcs" }, { n: "Potato", q: "200g" }, { n: "Tomato", q: "150g" }, { n: "Cumin seeds", q: "5g" }, { n: "Bay leaf", q: "2 pcs" }, { n: "Turmeric", q: "3g" }, { n: "Chili powder", q: "5g" }, { n: "Garam masala", q: "3g" }, { n: "Ghee", q: "15g" }, { n: "Oil", q: "60ml" }, { n: "Rice", q: "300g" }, { n: "Salt", q: "10g" }],
+    tags: ["weekend", "rich", "festive", "medium"], noOG: true,
+    steps: ["Soak chana dal 4 hours, then grind it coarse with ginger and green chili, adding as little water as possible.", "Cook the paste in a pan with salt and a spoon of oil, stirring till it leaves the sides. Spread on a greased plate, cool and cut into diamonds.", "Shallow fry the diamonds (dhoka) till golden and keep aside.", "Temper cumin and bay leaf, add cubed potato, tomato, turmeric and chili powder, then water, and cook till the potato is done.", "Slide in the dhoka, simmer 3 min, finish with ghee and garam masala. Serve with rice."], similar: ["l29"]
+  },
+  {
+    id: "l29", name: "Cholar Dal + Rice", type: "lunch", region: "East", effort: 40, season: "all", combo: ["Fried brinjal"],
+    ingredients: [{ n: "Chana dal", q: "250g" }, { n: "Grated coconut", q: "40g" }, { n: "Raisins", q: "20g" }, { n: "Ginger", q: "15g" }, { n: "Cumin seeds", q: "5g" }, { n: "Bay leaf", q: "2 pcs" }, { n: "Dry red chili", q: "2 pcs" }, { n: "Turmeric", q: "3g" }, { n: "Sugar", q: "10g" }, { n: "Garam masala", q: "3g" }, { n: "Ghee", q: "20g" }, { n: "Rice", q: "300g" }, { n: "Salt", q: "8g" }],
+    tags: ["protein", "festive", "mild"], noOG: true,
+    steps: ["Soak chana dal 1 hour, then pressure cook with turmeric and salt till soft but holding shape.", "Heat ghee, fry the coconut till light golden, then add cumin, bay leaf and dry red chili.", "Add grated ginger and the raisins, stir for a minute.", "Pour in the dal, add sugar and simmer 5 min till thick.", "Finish with garam masala and a little ghee. Serve with rice."], similar: ["l28", "l26"]
+  },
+  {
+    id: "l30", name: "Aloo Pitika + Masoor Dal + Rice", type: "lunch", region: "East", effort: 30, season: "all", combo: ["Lemon wedge"],
+    ingredients: [{ n: "Potato", q: "400g" }, { n: "Onion", q: "80g" }, { n: "Green chili", q: "3 pcs" }, { n: "Mustard oil", q: "30ml" }, { n: "Coriander leaves", q: "20g" }, { n: "Masoor dal", q: "200g" }, { n: "Cumin seeds", q: "5g" }, { n: "Turmeric", q: "3g" }, { n: "Rice", q: "300g" }, { n: "Salt", q: "10g" }],
+    tags: ["comfort", "everyday", "medium"], noOG: false,
+    steps: ["Boil the potatoes and cook masoor dal with turmeric and salt till soft.", "Mash the potatoes with finely chopped onion, green chili, coriander, salt and a spoon of raw mustard oil.", "Temper cumin in a little mustard oil and pour it over the dal.", "Serve the pitika, dal and rice together, with a lemon wedge."], similar: ["l26", "d26"]
+  },
+  {
+    id: "l31", name: "Gujarati Dal + Bhaat", type: "lunch", region: "West", effort: 35, season: "all", combo: ["Papad", "Pickle"],
+    ingredients: [{ n: "Toor dal", q: "200g" }, { n: "Tomato", q: "100g" }, { n: "Jaggery", q: "25g" }, { n: "Lemon", q: "1 pcs" }, { n: "Peanuts", q: "30g" }, { n: "Ginger", q: "15g" }, { n: "Green chili", q: "2 pcs" }, { n: "Mustard seeds", q: "5g" }, { n: "Cumin seeds", q: "3g" }, { n: "Curry leaves", q: "10 pcs" }, { n: "Asafoetida", q: "1g" }, { n: "Turmeric", q: "3g" }, { n: "Ghee", q: "20g" }, { n: "Rice", q: "300g" }, { n: "Salt", q: "8g" }],
+    tags: ["everyday", "tangy", "mild"], noOG: true,
+    steps: ["Pressure cook toor dal with turmeric and the peanuts for 3 whistles, then whisk smooth with water to a thin pouring dal.", "Add chopped tomato, grated ginger, slit green chili, jaggery and salt, and simmer 10 min.", "Heat ghee, crackle mustard and cumin, add curry leaves and asafoetida, pour over the dal.", "Finish with lemon juice so it tastes sweet, sour and gently hot.", "Serve over steamed rice with papad and pickle."], similar: ["l12", "l04"]
+  },
+  {
+    id: "l32", name: "Avial + Rice", type: "lunch", region: "South", effort: 35, season: "all", combo: ["Papad"],
+    ingredients: [{ n: "Raw banana", q: "1 pcs" }, { n: "Carrot", q: "100g" }, { n: "Ash gourd", q: "150g" }, { n: "French beans", q: "100g" }, { n: "Drumstick", q: "2 pcs" }, { n: "Grated coconut", q: "100g" }, { n: "Cumin seeds", q: "5g" }, { n: "Green chili", q: "3 pcs" }, { n: "Curd", q: "150g" }, { n: "Coconut oil", q: "20ml" }, { n: "Curry leaves", q: "10 pcs" }, { n: "Turmeric", q: "2g" }, { n: "Rice", q: "300g" }, { n: "Salt", q: "8g" }],
+    tags: ["healthy", "south-indian", "mild"], noOG: true,
+    steps: ["Cut all the vegetables into finger-length batons.", "Cook them with turmeric, salt and half a cup of water till just tender, not soft.", "Grind coconut, cumin and green chili coarsely with a splash of water and add to the vegetables.", "Take off the heat, fold in whisked curd.", "Drizzle coconut oil and crushed curry leaves on top. Serve with rice."], similar: ["l06", "l27"]
+  },
+  {
+    id: "l33", name: "Bisi Bele Bath", type: "lunch", region: "South", effort: 45, season: "all", combo: ["Boondi raita", "Papad"],
+    ingredients: [{ n: "Rice", q: "200g" }, { n: "Toor dal", q: "150g" }, { n: "Mixed vegetables", q: "300g" }, { n: "Tamarind", q: "20g" }, { n: "Bisi bele bath powder", q: "30g" }, { n: "Jaggery", q: "10g" }, { n: "Ghee", q: "30g" }, { n: "Cashew", q: "20g" }, { n: "Curry leaves", q: "10 pcs" }, { n: "Mustard seeds", q: "5g" }, { n: "Asafoetida", q: "1g" }, { n: "Turmeric", q: "2g" }, { n: "Salt", q: "10g" }],
+    tags: ["one-pot", "comfort", "medium"], noOG: true,
+    steps: ["Pressure cook rice and toor dal together with turmeric and plenty of water till very soft.", "Cook the vegetables in tamarind water with salt, jaggery and the bisi bele bath powder.", "Combine with the rice and dal, adding hot water to a loose, porridge-like consistency.", "Fry cashews, mustard seeds, curry leaves and asafoetida in ghee and pour over.", "Serve hot with raita and papad; it thickens as it stands."], similar: ["l06", "d05"]
+  },
+  {
+    id: "d24", name: "Litti Chokha", type: "dinner", region: "East", effort: 60, season: "all", combo: ["Green chutney"],
+    ingredients: [{ n: "Wheat flour", q: "400g" }, { n: "Sattu", q: "200g" }, { n: "Ajwain", q: "3g" }, { n: "Nigella seeds", q: "3g" }, { n: "Lemon", q: "1 pcs" }, { n: "Ginger", q: "15g" }, { n: "Green chili", q: "3 pcs" }, { n: "Mustard oil", q: "40ml" }, { n: "Ghee", q: "60g" }, { n: "Brinjal", q: "400g" }, { n: "Tomato", q: "250g" }, { n: "Potato", q: "200g" }, { n: "Garlic", q: "15g" }, { n: "Onion", q: "80g" }, { n: "Coriander leaves", q: "20g" }, { n: "Salt", q: "12g" }],
+    tags: ["weekend", "filling", "medium"], noOG: false,
+    steps: ["Knead the wheat flour with salt, ajwain and water into a firm dough and rest it.", "Mix sattu with ginger, green chili, nigella, lemon juice, mustard oil and salt into a crumbly filling.", "Stuff balls of dough with the filling, seal, and bake at 200°C for 25-30 min, turning once, till cracked and golden.", "Roast the brinjal, tomato and potato over a flame or in the oven, peel and mash with garlic, onion, coriander, mustard oil and salt for the chokha.", "Break each litti, dip it in ghee and serve with the chokha."], similar: ["d13", "d20"]
+  },
+  {
+    id: "d25", name: "Santula + Roti", type: "dinner", region: "East", effort: 25, season: "all", combo: ["Curd"],
+    ingredients: [{ n: "Potato", q: "150g" }, { n: "Raw papaya", q: "150g" }, { n: "Brinjal", q: "100g" }, { n: "Pumpkin", q: "150g" }, { n: "French beans", q: "80g" }, { n: "Panch phoron", q: "5g" }, { n: "Green chili", q: "2 pcs" }, { n: "Ginger", q: "10g" }, { n: "Turmeric", q: "2g" }, { n: "Oil", q: "15ml" }, { n: "Wheat flour", q: "300g" }, { n: "Salt", q: "8g" }],
+    tags: ["light", "healthy", "mild"], noOG: true,
+    steps: ["Chop all the vegetables into even cubes.", "Heat a little oil, crackle panch phoron with slit green chili and grated ginger.", "Add the vegetables, turmeric and salt with a splash of water, cover and cook till soft, about 15 min.", "Mash lightly so it holds together; it should taste mild and fresh.", "Serve with hot rotis and curd."], similar: ["d26", "l27"]
+  },
+  {
+    id: "d26", name: "Begun Bhaja + Masoor Dal + Rice", type: "dinner", region: "East", effort: 30, season: "all", combo: ["Lemon wedge"],
+    ingredients: [{ n: "Brinjal", q: "300g" }, { n: "Turmeric", q: "4g" }, { n: "Chili powder", q: "4g" }, { n: "Mustard oil", q: "60ml" }, { n: "Masoor dal", q: "200g" }, { n: "Nigella seeds", q: "3g" }, { n: "Green chili", q: "3 pcs" }, { n: "Tomato", q: "80g" }, { n: "Rice", q: "300g" }, { n: "Salt", q: "10g" }],
+    tags: ["everyday", "comfort", "mild"], noOG: true,
+    steps: ["Slice the brinjal into rounds, rub with turmeric, chili powder and salt, rest 10 min.", "Cook masoor dal with turmeric, salt and chopped tomato till soft and whisk it smooth.", "Temper nigella seeds and slit green chili in mustard oil and pour over the dal.", "Shallow fry the brinjal slices in mustard oil till soft inside and browned outside.", "Serve the dal and begun bhaja with rice and a lemon wedge."], similar: ["l30", "d25"]
+  },
 ];
 
 // ═══ DISH IMAGE ═══
@@ -469,11 +554,12 @@ function genGrocery(plan, servings = 6) {
   });
   const cats = { "🥬 Vegetables": [], "🫘 Dals & Pulses": [], "🧈 Dairy": [], "🌾 Grains & Flour": [], "🫙 Spices & Masala": [], "🥫 Other": [] };
   const rules = [
-    [/potato|onion|tomato|capsicum|cauliflower|spinach|brinjal|bhindi|peas|carrot|cabbage|mushroom|gourd|fenugreek|coriander|radish|drumstick|vegetable|chili|curry leaves|ginger|garlic|mint|mustard green|bathua|spring onion|cucumber|corn|pomegranate|lemon/, "🥬 Vegetables"],
+    [/dried yellow peas/, "🫘 Dals & Pulses"],
+    [/potato|onion|tomato|capsicum|cauliflower|spinach|brinjal|bhindi|peas|carrot|cabbage|mushroom|gourd|fenugreek|coriander|radish|drumstick|vegetable|chili|curry leaves|ginger|garlic|mint|mustard green|bathua|spring onion|cucumber|corn|pomegranate|lemon|raw banana|raw papaya|pumpkin|french beans/, "🥬 Vegetables"],
     [/dal|rajma|chickpea|moong|toor|masoor|urad|chana|peanut|cashew|sprout|lentil|kidney/, "🫘 Dals & Pulses"],
     [/paneer|cream|butter|ghee|curd|yogurt|milk|cheese/, "🧈 Dairy"],
-    [/rice|wheat|maida|besan|semolina|oats|vermicelli|noodle|bread|pav|basmati|poha|sabudana|buckwheat|maize|cornflour|batter|pasta|flattened/, "🌾 Grains & Flour"],
-    [/spice|cumin|mustard seed|turmeric|chili powder|pepper|cardamom|saffron|bay leaf|masala|amchur|salt|eno|soy sauce|vinegar|tamarind|kasuri|garam|italian herb|chili flake|chili sauce|jaggery|sugar|sambhar powder|pickle|sesame|ajwain/, "🫙 Spices & Masala"],
+    [/rice|wheat|maida|besan|semolina|oats|vermicelli|noodle|bread|pav|basmati|poha|sabudana|buckwheat|maize|cornflour|batter|pasta|flattened|sattu/, "🌾 Grains & Flour"],
+    [/spice|cumin|mustard seed|turmeric|chili powder|pepper|cardamom|saffron|bay leaf|masala|amchur|salt|eno|soy sauce|vinegar|tamarind|kasuri|garam|italian herb|chili flake|chili sauce|jaggery|sugar|sambhar powder|pickle|sesame|ajwain|panch phoron|asafoetida|nigella|poppy|bath powder/, "🫙 Spices & Masala"],
   ];
   Object.values(map).forEach(item => {
     const k = item.name.toLowerCase();
@@ -780,7 +866,7 @@ export default function Bhojan() {
                 <p className="lede" style={{ marginTop: "var(--space-3)" }}>Pick all that apply. We plan from these first, with a few fusion dishes mixed in.</p>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-3)", ...fieldGap }}>
-                {[{ k: "North", eg: "Paratha, Dal Makhani, Chole" }, { k: "South", eg: "Dosa, Sambhar, Rasam" }, { k: "West", eg: "Dhokla, Pav Bhaji, Misal" }, { k: "Fusion", eg: "Pasta, Noodles, Wraps" }].map(r => (
+                {[{ k: "North", eg: "Paratha, Dal Makhani, Chole" }, { k: "South", eg: "Dosa, Sambhar, Rasam" }, { k: "West", eg: "Dhokla, Pav Bhaji, Misal" }, { k: "East", eg: "Luchi, Dalma, Litti Chokha" }, { k: "Fusion", eg: "Pasta, Noodles, Wraps" }].map(r => (
                   <button key={r.k} className="chip" aria-pressed={prefs.regions.includes(r.k)} style={{ textAlign: "left", padding: "var(--space-3)" }}
                     onClick={() => setPrefs(p => ({ ...p, regions: p.regions.includes(r.k) ? p.regions.filter(x => x !== r.k) : [...p.regions, r.k] }))}>
                     <span style={{ display: "block", fontSize: "var(--text-body-size)" }}>{r.k} Indian</span>
