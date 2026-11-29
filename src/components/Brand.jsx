@@ -38,14 +38,6 @@ export function ScriptTitle({ as, size = "lg", children, id }) {
   );
 }
 
-export function Star({ style }) {
-  return (
-    <svg className="star" viewBox="0 0 24 24" aria-hidden="true" style={style}>
-      <path fill="currentColor" d="M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.6l-6.6 3.9 1.7-7.4-5.6-5 7.4-.7z" />
-    </svg>
-  );
-}
-
 // Flat two-tone bowl used wherever a dish photo is missing.
 export function Bowl() {
   return (

@@ -254,9 +254,6 @@ button, input, select { font: inherit; color: inherit; }
 .badge--warm { background: var(--color-crust); }
 .badge--ink { background: var(--color-navy); color: var(--color-flour); }
 
-/* Ornament star */
-.star { display: inline-block; width: 0.9em; height: 0.9em; vertical-align: -0.1em; color: var(--color-tomato); }
-
 /* Progress rail */
 .rail { height: 12px; border: var(--line); border-radius: var(--radius-sm); background: var(--color-flour); overflow: hidden; }
 .rail-fill { height: 100%; background: var(--color-navy); transform-origin: 0 50%; transition: transform var(--dur-flip) var(--ease-settle); }
