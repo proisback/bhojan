@@ -10,7 +10,7 @@ import ReviewScreen from "./components/ReviewScreen.jsx";
 
 // ═════════════════════════════════════════════════════════════
 // BHOJAN v3 — Indian Vegetarian Family Meal Planner
-// Real Images · 100+ Meals · Deep Onboarding · KG Grocery
+// Real Images · 58 Meals · Deep Onboarding · KG Grocery
 // ═════════════════════════════════════════════════════════════
 
 // Wikimedia Commons + reliable image URLs for Indian dishes
@@ -57,7 +57,7 @@ const MT = ["breakfast", "lunch", "dinner"];
 const ML = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
 const MI = { breakfast: "🌅", lunch: "☀️", dinner: "🌙" };
 
-// ═══ EXPANDED MEAL DATABASE — 100+ MEALS ═══
+// ═══ MEAL DATABASE — 58 MEALS (20 breakfast, 15 lunch, 23 dinner) ═══
 // Each has: macros, ingredients with QTY in metric, steps, image
 const DB = [
   // ── BREAKFAST (30+) ──

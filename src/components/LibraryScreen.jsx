@@ -28,7 +28,7 @@ export default function LibraryScreen({
         ))}
       </div>
       <p style={{ fontSize: 10, color: C.brownL, marginBottom: 8 }}>{filtered.length} meals · 100% Vegetarian</p>
-      {filtered.slice(0, 30).map(meal => {
+      {filtered.map(meal => {
         const isD = disliked.includes(meal.id);
         return (<div key={meal.id} onClick={() => setDetail(meal)} style={{ display: "flex", alignItems: "center", background: C.card, borderRadius: 12, border: `1.5px solid ${C.border}`, overflow: "hidden", cursor: "pointer", marginBottom: 6, opacity: isD ? 0.4 : 1 }}>
           <FoodImg src={meal.img} name={meal.name} style={{ width: 50, height: 50, flexShrink: 0 }} />
