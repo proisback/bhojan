@@ -502,6 +502,10 @@ const nutLine = m => m.macros ? `~${m.macros.cal} kcal · ~${m.macros.p}g protei
 const waLink = msg => `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
 const shuf = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = 0 | Math.random() * (i + 1);[b[i], b[j]] = [b[j], b[i]]; } return b; };
 
+const EFFORT_OPTS = [20, 35, 60];
+// Older saves used 45 minutes, which no option matches; map anything unknown to the 35-minute default.
+const normPrefs = p => ({ regions: [], spice: "medium", noOG: false, ...p, maxEffort: EFFORT_OPTS.includes(p?.maxEffort) ? p.maxEffort : 35 });
+
 function genPlan(locked = {}, disliked = [], prefs = {}) {
   const season = getSeason(), plan = {}, used = new Set();
   // "No onion or garlic" is a hard rule: it applies in every fallback, unlike taste filters.
@@ -515,9 +519,9 @@ function genPlan(locked = {}, disliked = [], prefs = {}) {
       let c = DB.filter(m => m.type === mt && ogOk(m) && !used.has(m.id) && !disliked.includes(m.id));
       c = c.filter(m => m.season === "all" || m.season === season);
       if (isFast) c = c.filter(m => m.noOG || m.tags.includes("fasting"));
-      if (!isWknd) c = c.filter(m => m.effort <= 35);
+      // The cooking-time preference caps weekdays; weekends allow the longer dishes.
+      c = c.filter(m => m.effort <= (isWknd ? 60 : prefs.maxEffort || 35));
       if (prefs.regions?.length) c = c.filter(m => prefs.regions.includes(m.region) || m.region === "Fusion");
-      if (prefs.maxEffort) c = c.filter(m => m.effort <= prefs.maxEffort);
       if (prefs.spice) c = c.filter(m => m.tags.includes(prefs.spice) || (prefs.spice !== "medium" && m.tags.includes("medium")));
       if (!c.length) c = DB.filter(m => m.type === mt && ogOk(m) && !disliked.includes(m.id) && (!prefs.spice || m.tags.includes(prefs.spice) || (prefs.spice !== "medium" && m.tags.includes("medium"))));
       if (!c.length) c = DB.filter(m => m.type === mt && ogOk(m) && !disliked.includes(m.id));
@@ -617,7 +621,7 @@ export default function Bhojan() {
   const [members, setMembers] = useState(saved?.members ?? [{ id: 1, name: "", role: "Mother" }, { id: 2, name: "", role: "Father" }]);
   const [servings, setServings] = useState(saved?.servings ?? 6);
   const [hasBaby, setHasBaby] = useState(saved?.hasBaby ?? false);
-  const [prefs, setPrefs] = useState(saved?.prefs ?? { regions: [], spice: "medium", maxEffort: 45, noOG: false });
+  const [prefs, setPrefs] = useState(() => normPrefs(saved?.prefs));
   const [eatingToday, setEatingToday] = useState({});
   const [plan, setPlan] = useState(saved?.plan ?? null);
   const [locked, setLocked] = useState(saved?.locked ?? {});
@@ -658,7 +662,7 @@ export default function Bhojan() {
         if (cloud.members?.length) setMembers(cloud.members);
         if (cloud.servings) setServings(cloud.servings);
         if (cloud.hasBaby !== undefined) setHasBaby(cloud.hasBaby);
-        if (cloud.prefs) setPrefs(cloud.prefs);
+        if (cloud.prefs) setPrefs(normPrefs(cloud.prefs));
         if (cloud.liked?.length) setLiked(cloud.liked);
         if (cloud.disliked?.length) setDisliked(cloud.disliked);
         if (cloud.plan) setPlan(cloud.plan);

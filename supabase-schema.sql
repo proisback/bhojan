@@ -57,7 +57,7 @@ create table preferences (
   household_id uuid primary key references households(id) on delete cascade,
   regions text[] not null default '{}',
   spice text not null default 'medium',
-  max_effort int not null default 45,
+  max_effort int not null default 35,
   no_og boolean not null default false,
   liked_meals text[] not null default '{}',
   disliked_meals text[] not null default '{}',
