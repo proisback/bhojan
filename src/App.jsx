@@ -503,7 +503,8 @@ const FESTS = [
 
 const getSeason = () => { const m = new Date().getMonth(); if (m >= 2 && m <= 5) return "summer"; if (m >= 6 && m <= 8) return "monsoon"; return "winter"; };
 const weekDates = (() => { const d = new Date(), day = d.getDay(), diff = day === 0 ? -6 : 1 - day; d.setDate(d.getDate() + diff); return Array.from({ length: 7 }, (_, i) => { const x = new Date(d); x.setDate(d.getDate() + i); return x; }); })();
-const fmtD = d => d.toISOString().split("T")[0];
+// Local calendar date. toISOString() is UTC, which in India gives yesterday's date before 5:30 am.
+const fmtD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const getFest = ds => FESTS.find(f => f.date === ds);
 // wa.me redirects to api.whatsapp.com and turns every emoji into the U+FFFD replacement character,
 // so share links go straight to the send endpoint, which keeps them intact.
