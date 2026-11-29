@@ -516,6 +516,15 @@ const EFFORT_OPTS = [20, 35, 60];
 // Older saves used 45 minutes, which no option matches; map anything unknown to the 35-minute default.
 const normPrefs = p => ({ regions: [], spice: "medium", noOG: false, ...p, maxEffort: EFFORT_OPTS.includes(p?.maxEffort) ? p.maxEffort : 35 });
 
+// Up to 20 dishes for the taste test that match the chosen cuisines and the onion/garlic rule, alternating meal types.
+function pickTaste(prefs) {
+  const ok = m => (!prefs.regions?.length || prefs.regions.includes(m.region) || m.region === "Fusion") && (!prefs.noOG || m.noOG);
+  const byType = MT.map(mt => shuf(DB.filter(m => m.type === mt && ok(m))));
+  const out = [];
+  for (let i = 0; out.length < 20 && byType.some(l => l[i]); i++) byType.forEach(l => { if (l[i] && out.length < 20) out.push(l[i]); });
+  return out;
+}
+
 function genPlan(locked = {}, disliked = [], prefs = {}) {
   const season = getSeason(), plan = {}, used = new Set();
   // "No onion or garlic" is a hard rule: it applies in every fallback, unlike taste filters.
@@ -811,7 +820,9 @@ export default function Bhojan() {
     return { ...t, days };
   }, [plan]);
 
-  const tasteMeals = useMemo(() => shuf(DB).slice(0, 20), []);
+  // Drawn when the taste test starts, from the cuisines and onion/garlic choice just made (Fusion is mixed in, as in planning).
+  const [tasteMeals, setTasteMeals] = useState(() => saved?.step === "taste" ? pickTaste(normPrefs(saved?.prefs)) : []);
+  const startTaste = () => { setTasteMeals(pickTaste(prefs)); setTasteIdx(0); setStep("taste"); };
 
   const spiceOf = m => m.tags.includes("spicy") ? " 🌶️🌶️🌶️" : m.tags.includes("medium") ? " 🌶️🌶️" : m.tags.includes("mild") ? " 🌶️" : "";
 
@@ -879,7 +890,7 @@ export default function Bhojan() {
               <FoodFields prefs={prefs} setPrefs={setPrefs} />
               <div style={{ display: "flex", gap: "var(--space-3)" }}>
                 <button className="btn" style={{ flex: 1 }} onClick={() => setObStep(0)}><ArrowLeft size={18} strokeWidth={3} aria-hidden="true" /> Back</button>
-                <button className="btn btn--primary" style={{ flex: 2 }} onClick={() => setStep("taste")}>Next: taste test <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
+                <button className="btn btn--primary" style={{ flex: 2 }} onClick={startTaste}>Next: taste test <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
               </div>
             </div>
           )}
