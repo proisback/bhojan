@@ -12,6 +12,7 @@ import MealArt from "./components/MealArt.jsx";
 import SuggestSheet from "./components/SuggestSheet.jsx";
 import SettingsScreen from "./components/SettingsScreen.jsx";
 import { BABY_KEYS } from "./babyMeals.js";
+import { allergenOk, dishAllergens, ALLERGENS } from "./allergens.js";
 import { FamilyFields, FoodFields } from "./components/PrefFields.jsx";
 import { House, CalendarDays, ShoppingBasket, HeartPulse, BookOpen, ClipboardCheck, RefreshCw, Lock, Pin, X, ArrowRight, ArrowLeft, ThumbsUp, ThumbsDown } from "lucide-react";
 
@@ -548,11 +549,11 @@ const shuf = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { c
 
 const EFFORT_OPTS = [20, 35, 60];
 // Older saves used 45 minutes, which no option matches; map anything unknown to the 35-minute default.
-const normPrefs = p => ({ regions: [], spice: "medium", noOG: false, ekadashi: false, ...p, maxEffort: EFFORT_OPTS.includes(p?.maxEffort) ? p.maxEffort : 35 });
+const normPrefs = p => ({ regions: [], spice: "medium", noOG: false, ekadashi: false, ...p, avoid: (p?.avoid || []).filter(k => ALLERGENS.some(a => a.k === k)), maxEffort: EFFORT_OPTS.includes(p?.maxEffort) ? p.maxEffort : 35 });
 
 // Up to 20 dishes for the taste test that match the chosen cuisines and the onion/garlic rule, alternating meal types.
 function pickTaste(prefs) {
-  const ok = m => (!prefs.regions?.length || prefs.regions.includes(m.region) || m.region === "Fusion") && (!prefs.noOG || m.noOG);
+  const ok = m => (!prefs.regions?.length || prefs.regions.includes(m.region) || m.region === "Fusion") && (!prefs.noOG || m.noOG) && allergenOk(m, prefs.avoid);
   const byType = MT.map(mt => shuf(DB.filter(m => m.type === mt && ok(m))));
   const out = [];
   for (let i = 0; out.length < 20 && byType.some(l => l[i]); i++) byType.forEach(l => { if (l[i] && out.length < 20) out.push(l[i]); });
@@ -562,7 +563,7 @@ function pickTaste(prefs) {
 function genPlan(locked = {}, disliked = [], prefs = {}) {
   const season = getSeason(), plan = {}, used = new Set();
   // "No onion or garlic" is a hard rule: it applies in every fallback, unlike taste filters.
-  const ogOk = m => !prefs.noOG || m.noOG;
+  const ogOk = m => (!prefs.noOG || m.noOG) && allergenOk(m, prefs.avoid);
   weekDates.forEach((date, idx) => {
     const ds = fmtD(date), fest = getFest(ds, prefs), isFast = fest?.type === "fast", isWknd = idx >= 5;
     plan[ds] = {};
@@ -859,6 +860,8 @@ export default function Bhojan() {
 
   // Drawn when the taste test starts, from the cuisines and onion/garlic choice just made (Fusion is mixed in, as in planning).
   const [tasteMeals, setTasteMeals] = useState(() => saved?.step === "taste" ? pickTaste(normPrefs(saved?.prefs)) : []);
+  // How many dishes per meal survive the hard rules (onion/garlic and allergies), to warn when the week will repeat.
+  const matchCounts = useMemo(() => MT.map(t => ({ t, n: DB.filter(m => m.type === t && (!prefs.noOG || m.noOG) && allergenOk(m, prefs.avoid)).length })), [prefs.noOG, prefs.avoid]);
   const startTaste = () => { setTasteMeals(pickTaste(prefs)); setTasteIdx(0); setStep("taste"); };
 
   const spiceOf = m => m.tags.includes("spicy") ? " 🌶️🌶️🌶️" : m.tags.includes("medium") ? " 🌶️🌶️" : m.tags.includes("mild") ? " 🌶️" : "";
@@ -924,7 +927,7 @@ export default function Bhojan() {
                 <ScriptTitle as="h2">Which cuisines?</ScriptTitle>
                 <p className="lede" style={{ marginTop: "var(--space-3)" }}>Pick all that apply. We plan from these first, with a few fusion dishes mixed in.</p>
               </div>
-              <FoodFields prefs={prefs} setPrefs={setPrefs} />
+              <FoodFields prefs={prefs} setPrefs={setPrefs} matchCounts={matchCounts} />
               <div style={{ display: "flex", gap: "var(--space-3)" }}>
                 <button className="btn" style={{ flex: 1 }} onClick={() => setObStep(0)}><ArrowLeft size={18} strokeWidth={3} aria-hidden="true" /> Back</button>
                 <button className="btn btn--primary" style={{ flex: 2 }} onClick={startTaste}>Next: taste test <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
@@ -1024,6 +1027,7 @@ export default function Bhojan() {
           <p style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", margin: "var(--space-6) 0 0" }}>
             <span className="badge">{m.effort} min</span><span className="badge">{ppl} ppl</span><span className="badge">{m.region}</span>{m.noOG && <span className="badge">No onion or garlic</span>}
           </p>
+          {(() => { const a = [...dishAllergens(m)].filter(k => k !== "unknown"); return <p className="small" style={{ margin: "var(--space-3) 0 0" }}>{a.length ? <>Contains or may contain: {ALLERGENS.filter(x => a.includes(x.k)).map(x => x.l).join(", ")}.</> : <>No common allergens in the listed ingredients.</>} Sides and packaged items can differ; check labels.</p>; })()}
           <h3 className="label">Nutrition (estimate)</h3>
           {m.macros ? <>
           <ul className="menu-list">
@@ -1064,7 +1068,7 @@ export default function Bhojan() {
   // ── Swap ──
   const SwapModal = () => {
     if (!swapT) return null;
-    const alts = shuf(DB.filter(m => m.type === swapT.mt && !disliked.includes(m.id) && (!prefs.noOG || m.noOG))).slice(0, 6);
+    const alts = shuf(DB.filter(m => m.type === swapT.mt && !disliked.includes(m.id) && (!prefs.noOG || m.noOG) && allergenOk(m, prefs.avoid))).slice(0, 6);
     return (
       <div className="scrim" onClick={() => setSwapT(null)} onKeyDown={e => { if (e.key === "Escape") setSwapT(null); }}>
         <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="swap-title" style={{ maxHeight: "75vh" }} onClick={e => e.stopPropagation()}>
@@ -1103,7 +1107,7 @@ export default function Bhojan() {
           {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={m => { setDetail(m); setDetailDs(null); }} FoodImg={FoodImg} onSuggest={setSuggest} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
           {screen === "settings" && <SettingsScreen
             family={{ familyName, setFamilyName, members, setMembers, servings, setServings, hasBaby, setHasBaby, babyAge, setBabyAge }}
-            prefs={prefs} setPrefs={setPrefs} onReplan={() => { regen(); setScreen("week"); }} onBack={() => setScreen("today")}
+            prefs={prefs} setPrefs={setPrefs} matchCounts={matchCounts} onReplan={() => { regen(); setScreen("week"); }} onBack={() => setScreen("today")}
             user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} />}
         </main>
       </div>

@@ -61,6 +61,7 @@ create table preferences (
   max_effort int not null default 35,
   no_og boolean not null default false,
   ekadashi boolean not null default false,
+  avoid text[] not null default '{}' check (avoid <@ array['milk','gluten','peanut','treenut','sesame','soy']::text[]),
   liked_meals text[] not null default '{}',
   disliked_meals text[] not null default '{}',
   updated_at timestamptz not null default now()

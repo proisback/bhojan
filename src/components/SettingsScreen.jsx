@@ -4,7 +4,7 @@ import { FamilyFields, FoodFields } from "./PrefFields.jsx";
 
 // Edits save as they change (same as everywhere else). Food changes shape the next plan,
 // so the page offers to re-plan instead of silently rewriting the current week.
-export default function SettingsScreen({ family, prefs, setPrefs, onReplan, onBack, user, supabase, signOut, signInWithGoogle }) {
+export default function SettingsScreen({ family, prefs, setPrefs, matchCounts, onReplan, onBack, user, supabase, signOut, signInWithGoogle }) {
   return (
     <div className="screen">
       <div className="screen-head">
@@ -22,7 +22,7 @@ export default function SettingsScreen({ family, prefs, setPrefs, onReplan, onBa
 
       <section aria-labelledby="settings-food">
         <h2 className="label" id="settings-food" style={{ margin: "0 0 var(--space-4)" }}>Food</h2>
-        <FoodFields prefs={prefs} setPrefs={setPrefs} />
+        <FoodFields prefs={prefs} setPrefs={setPrefs} matchCounts={matchCounts} />
       </section>
 
       <section className="band band--flour" aria-labelledby="settings-replan">

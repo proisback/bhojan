@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Plus, X } from "lucide-react";
 import { BABY_BANDS } from "../babyMeals.js";
+import { ALLERGENS } from "../allergens.js";
 
 // Shared by onboarding and Settings so both always edit the same fields the same way.
 const gap = { marginBottom: "var(--space-8)" };
@@ -66,7 +67,7 @@ export function FamilyFields({ familyName, setFamilyName, members, setMembers, s
   );
 }
 
-export function FoodFields({ prefs, setPrefs }) {
+export function FoodFields({ prefs, setPrefs, matchCounts }) {
   return (
     <>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-3)", ...gap }}>
@@ -102,6 +103,21 @@ export function FoodFields({ prefs, setPrefs }) {
         <span style={{ flex: 1 }}>We fast on Ekadashi<span className="small muted" style={{ display: "block", fontWeight: 400 }}>Plans vrat dishes on Ekadashi (Drik Panchang dates).</span></span>
         <span className="switch" aria-hidden="true" />
       </button>
+      <div role="group" aria-labelledby="avoid-label" style={gap}>
+        <span className="label" id="avoid-label" style={{ display: "block", marginBottom: "var(--space-2)" }}>Allergies: leave out dishes with</span>
+        <div className="chips">
+          {ALLERGENS.map(a => (
+            <button key={a.k} className="chip" aria-pressed={(prefs.avoid || []).includes(a.k)}
+              onClick={() => setPrefs(p => { const v = p.avoid || []; return { ...p, avoid: v.includes(a.k) ? v.filter(x => x !== a.k) : [...v, a.k] }; })}>{a.l}</button>
+          ))}
+        </div>
+        {matchCounts && matchCounts.some(c => c.n < 7) && (
+          <p className="error-text" role="status" style={{ margin: "var(--space-2) 0 0" }}>
+            {matchCounts.filter(c => c.n < 7).map(c => c.n === 0 ? `No ${c.t} fits these choices, so ${c.t} will be left empty.` : `Only ${c.n} ${c.t} ${c.n === 1 ? "dish fits" : "dishes fit"}, so ${c.n === 1 ? "it" : "some"} will repeat in the week.`).join(" ")}
+          </p>
+        )}
+        <p className="small muted" style={{ margin: "var(--space-2) 0 0" }}>Matched on each recipe's ingredients. Dishes using hing, sauces, farsan, chutney or pickle are left out too, as these often hide allergens. Always check packaged food labels.</p>
+      </div>
     </>
   );
 }
