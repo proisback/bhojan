@@ -212,14 +212,26 @@ async function saveNow(userId, householdId, state) {
 
 // ── SUGGESTIONS: write-only box for dish, cuisine and feature requests ──
 // Readable only from the Supabase dashboard (no select policy). Returns true on success.
+// Per-device limit (5 an hour). The database enforces its own limit per sender; this one spares a wasted request.
+const SENT_KEY = "bhojan_suggest_sent";
+const HOUR = 60 * 60 * 1000, PER_HOUR = 5;
+const recentSends = () => {
+  try { return (JSON.parse(localStorage.getItem(SENT_KEY)) || []).filter(t => Date.now() - t < HOUR); } catch { return []; }
+};
+
+// Returns "sent", "limited" (too many in the last hour) or "error".
 export async function sendSuggestion(kind, message) {
-  if (!supabase) return false;
+  if (!supabase) return "error";
+  const recent = recentSends();
+  if (recent.length >= PER_HOUR) return "limited";
   try {
     const { error } = await supabase.from("suggestions").insert({ kind, message: message.trim() });
     if (error) throw error;
-    return true;
+    try { localStorage.setItem(SENT_KEY, JSON.stringify([...recent, Date.now()])); } catch { /* storage full or blocked: skip */ }
+    return "sent";
   } catch (err) {
+    if (/rate_limited/.test(err?.message || "")) return "limited";
     console.warn("Suggestion not sent:", err?.message || err);
-    return false;
+    return "error";
   }
 }

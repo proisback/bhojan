@@ -15,7 +15,7 @@ const MAX = 500;
 export default function SuggestSheet({ initialKind = "dish", initialText = "", onClose }) {
   const [kind, setKind] = useState(initialKind);
   const [text, setText] = useState(initialText);
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error | limited
   const [tooShort, setTooShort] = useState(false);
   const hint = KINDS.find(x => x.k === kind).hint;
 
@@ -23,7 +23,7 @@ export default function SuggestSheet({ initialKind = "dish", initialText = "", o
     e.preventDefault();
     if (text.trim().length < 3) { setTooShort(true); return; }
     setStatus("sending");
-    setStatus(await sendSuggestion(kind, text) ? "sent" : "error");
+    setStatus(await sendSuggestion(kind, text));
   };
 
   return (
@@ -60,6 +60,7 @@ export default function SuggestSheet({ initialKind = "dish", initialText = "", o
               <span className={tooShort ? "error-text" : "small muted"}>{tooShort ? "Write a few words first." : "Sent without your name or number. If you're signed in, it's linked to your account."}</span>
               <span className="small muted num" style={{ flexShrink: 0 }}>{text.length}/{MAX}</span>
             </div>
+            {status === "limited" && <p className="error-text" role="alert" style={{ margin: "var(--space-4) 0 0" }}>You've sent several suggestions in the last hour. Please try again later; your text is still here.</p>}
             {status === "error" && <p className="error-text" role="alert" style={{ margin: "var(--space-4) 0 0" }}>That didn't send. Check your connection and try again; your text is still here.</p>}
             <button type="submit" className="btn btn--primary btn--block" style={{ marginTop: "var(--space-6)" }} disabled={status === "sending"}>
               {status === "sending" ? "Sending…" : "Send suggestion"}
