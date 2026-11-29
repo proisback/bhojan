@@ -492,6 +492,13 @@ const FESTS = [
   { date: "2026-03-30", name: "Gudi Padwa", type: "festival" }, { date: "2026-04-02", name: "Ram Navami", type: "fast" },
   { date: "2026-08-14", name: "Janmashtami", type: "fast" }, { date: "2026-10-01", name: "Navratri", type: "fast" },
   { date: "2026-10-10", name: "Dussehra", type: "festival" }, { date: "2026-10-31", name: "Diwali", type: "festival" },
+  // 2027, from Drik Panchang (New Delhi). Dates can differ by a day in other regional calendars.
+  { date: "2027-01-15", name: "Makar Sankranti", type: "festival" }, { date: "2027-03-06", name: "Maha Shivaratri", type: "fast" },
+  { date: "2027-03-22", name: "Holi", type: "festival" }, { date: "2027-04-07", name: "Gudi Padwa", type: "festival" },
+  { date: "2027-04-15", name: "Ram Navami", type: "fast" }, { date: "2027-08-17", name: "Raksha Bandhan", type: "festival" },
+  { date: "2027-08-25", name: "Janmashtami", type: "fast" }, { date: "2027-09-04", name: "Ganesh Chaturthi", type: "festival" },
+  { date: "2027-09-30", name: "Navratri", type: "fast" }, { date: "2027-10-09", name: "Dussehra", type: "festival" },
+  { date: "2027-10-29", name: "Diwali", type: "festival" },
 ];
 
 const getSeason = () => { const m = new Date().getMonth(); if (m >= 2 && m <= 5) return "summer"; if (m >= 6 && m <= 8) return "monsoon"; return "winter"; };
