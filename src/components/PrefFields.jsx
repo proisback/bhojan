@@ -98,6 +98,10 @@ export function FoodFields({ prefs, setPrefs }) {
         <span style={{ flex: 1 }}>No onion or garlic<span className="small muted" style={{ display: "block", fontWeight: 400 }}>Only dishes cooked without either.</span></span>
         <span className="switch" aria-hidden="true" />
       </button>
+      <button role="switch" aria-checked={!!prefs.ekadashi} className="switch-row" onClick={() => setPrefs(p => ({ ...p, ekadashi: !p.ekadashi }))} style={gap}>
+        <span style={{ flex: 1 }}>We fast on Ekadashi<span className="small muted" style={{ display: "block", fontWeight: 400 }}>Plans vrat dishes on Ekadashi (Drik Panchang dates).</span></span>
+        <span className="switch" aria-hidden="true" />
+      </button>
     </>
   );
 }

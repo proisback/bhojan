@@ -46,6 +46,7 @@ export async function loadFromSupabase(userId) {
       spice: prefsRes.data.spice || "medium",
       maxEffort: prefsRes.data.max_effort || 35,
       noOG: !!prefsRes.data.no_og,
+      ekadashi: !!prefsRes.data.ekadashi,
     } : null;
 
     const liked = prefsRes.data?.liked_meals || [];
@@ -153,6 +154,7 @@ async function saveNow(userId, householdId, state) {
       spice: state.prefs?.spice || "medium",
       max_effort: state.prefs?.maxEffort || 35,
       no_og: !!state.prefs?.noOG,
+      ekadashi: !!state.prefs?.ekadashi,
       liked_meals: state.liked || [],
       disliked_meals: state.disliked || [],
     }, { onConflict: "household_id" });

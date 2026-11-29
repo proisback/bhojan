@@ -470,6 +470,30 @@ const DB = [
     tags: ["everyday", "comfort", "mild"], noOG: true, macros: { cal: 430, p: 15, c: 64, f: 13, fb: 9 },
     steps: ["Slice the brinjal into rounds, rub with turmeric, chili powder and salt, rest 10 min.", "Cook masoor dal with turmeric, salt and chopped tomato till soft and whisk it smooth.", "Temper nigella seeds and slit green chili in mustard oil and pour over the dal.", "Shallow fry the brinjal slices in mustard oil till soft inside and browned outside.", "Serve the dal and begun bhaja with rice and a lemon wedge."], similar: ["l30", "d25"]
   },
+  {
+    id: "l34", name: "Samak Rice Pulao + Curd", type: "lunch", region: "West", effort: 25, season: "all", combo: ["Curd"],
+    ingredients: [{ n: "Samak rice", q: "300g" }, { n: "Potato", q: "200g" }, { n: "Peanuts", q: "40g" }, { n: "Ghee", q: "30g" }, { n: "Cumin seeds", q: "5g" }, { n: "Green chili", q: "3 pcs" }, { n: "Ginger", q: "10g" }, { n: "Rock salt", q: "8g" }, { n: "Coriander leaves", q: "15g" }, { n: "Curd", q: "400g" }],
+    tags: ["fasting", "light", "mild"], noOG: true, macros: { cal: 390, p: 10, c: 58, f: 14, fb: 4 },
+    steps: ["Wash samak rice and soak 15 min.", "Heat ghee, add cumin, ginger, green chili and cubed potato. Cook 5 min.", "Add crushed roasted peanuts and the drained samak.", "Add 2.5 cups water and rock salt. Cover and cook on low 10 min.", "Rest 5 min, fluff, top with coriander. Serve with curd."], similar: ["d28"]
+  },
+  {
+    id: "l35", name: "Rajgira Roti + Vrat Aloo", type: "lunch", region: "North", effort: 30, season: "all", combo: ["Curd"],
+    ingredients: [{ n: "Rajgira flour", q: "300g" }, { n: "Potato", q: "500g" }, { n: "Ghee", q: "40g" }, { n: "Cumin seeds", q: "5g" }, { n: "Green chili", q: "3 pcs" }, { n: "Ginger", q: "10g" }, { n: "Rock salt", q: "10g" }, { n: "Coriander leaves", q: "15g" }, { n: "Curd", q: "300g" }],
+    tags: ["fasting", "filling", "mild"], noOG: true, macros: { cal: 400, p: 10, c: 62, f: 13, fb: 6 },
+    steps: ["Boil and peel the potatoes. Mash 150g of them for the dough.", "Knead rajgira flour with the mashed potato, a pinch of rock salt and warm water.", "Roll thick rotis between sheets and cook on a tawa with ghee.", "For the aloo, temper cumin, ginger and chili in ghee, add the rest of the potato, cubed, and rock salt.", "Top with coriander. Serve with curd."], similar: ["d27"]
+  },
+  {
+    id: "d27", name: "Kuttu Roti + Lauki Sabzi", type: "dinner", region: "North", effort: 30, season: "all", combo: ["Curd"],
+    ingredients: [{ n: "Buckwheat flour", q: "300g" }, { n: "Potato", q: "150g" }, { n: "Bottle gourd", q: "600g" }, { n: "Ghee", q: "30g" }, { n: "Cumin seeds", q: "5g" }, { n: "Green chili", q: "2 pcs" }, { n: "Ginger", q: "10g" }, { n: "Rock salt", q: "10g" }, { n: "Coriander leaves", q: "15g" }],
+    tags: ["fasting", "light", "mild"], noOG: true, macros: { cal: 340, p: 10, c: 56, f: 10, fb: 7 },
+    steps: ["Boil and mash the potato. Knead with buckwheat flour, rock salt and water.", "Peel and cube the lauki.", "Temper cumin, ginger and chili in ghee, add lauki and rock salt. Cover and cook 12 min till soft.", "Roll small rotis and cook on a tawa with ghee.", "Top the sabzi with coriander and serve."], similar: ["l35"]
+  },
+  {
+    id: "d28", name: "Sabudana Khichdi Dinner + Curd", type: "dinner", region: "West", effort: 20, season: "all", combo: ["Curd"],
+    ingredients: [{ n: "Sabudana (sago)", q: "250g" }, { n: "Peanuts", q: "60g" }, { n: "Potato", q: "200g" }, { n: "Green chili", q: "2 pcs" }, { n: "Cumin seeds", q: "5g" }, { n: "Rock salt", q: "8g" }, { n: "Ghee", q: "20g" }, { n: "Lemon", q: "1 pcs" }, { n: "Curd", q: "400g" }],
+    tags: ["fasting", "filling", "mild"], noOG: true, macros: { cal: 380, p: 10, c: 58, f: 12, fb: 2 },
+    steps: ["Soak sabudana for 4 hours or overnight. Drain completely.", "Heat ghee, add cumin, chili and cubed potato. Cook till soft.", "Add crushed roasted peanuts, then the sabudana and rock salt.", "Toss gently on low heat 5 min till the pearls turn clear.", "Squeeze lemon. Serve with curd."], similar: ["l34"]
+  },
 ];
 
 // ═══ DISH IMAGE ═══
@@ -488,7 +512,6 @@ function FoodImg({ meal, style, className = "postcard" }) {
 }
 
 const FESTS = [
-  { date: "2026-03-14", name: "Ekadashi", type: "fast" }, { date: "2026-03-28", name: "Ekadashi", type: "fast" },
   { date: "2026-03-30", name: "Gudi Padwa", type: "festival" }, { date: "2026-04-02", name: "Ram Navami", type: "fast" },
   { date: "2026-08-14", name: "Janmashtami", type: "fast" }, { date: "2026-10-01", name: "Navratri", type: "fast" },
   { date: "2026-10-10", name: "Dussehra", type: "festival" }, { date: "2026-10-31", name: "Diwali", type: "festival" },
@@ -499,13 +522,23 @@ const FESTS = [
   { date: "2027-08-25", name: "Janmashtami", type: "fast" }, { date: "2027-09-04", name: "Ganesh Chaturthi", type: "festival" },
   { date: "2027-09-30", name: "Navratri", type: "fast" }, { date: "2027-10-09", name: "Dussehra", type: "festival" },
   { date: "2027-10-29", name: "Diwali", type: "festival" },
+  // Ekadashi (Drik Panchang, New Delhi, main fasting day). Only applied when the family says they observe it.
+  ...[
+    ["2026-12-04", "Utpanna"], ["2026-12-20", "Mokshada"], ["2027-01-03", "Saphala"], ["2027-01-18", "Pausha Putrada"],
+    ["2027-02-02", "Shattila"], ["2027-02-17", "Jaya"], ["2027-03-04", "Vijaya"], ["2027-03-18", "Amalaki"],
+    ["2027-04-02", "Papamochani"], ["2027-04-17", "Kamada"], ["2027-05-02", "Varuthini"], ["2027-05-16", "Mohini"],
+    ["2027-06-01", "Apara"], ["2027-06-14", "Nirjala"], ["2027-06-30", "Yogini"], ["2027-07-14", "Devshayani"],
+    ["2027-07-29", "Kamika"], ["2027-08-12", "Shravana Putrada"], ["2027-08-28", "Aja"], ["2027-09-11", "Parsva"],
+    ["2027-09-26", "Indira"], ["2027-10-11", "Papankusha"], ["2027-10-25", "Rama"], ["2027-11-10", "Devutthana"],
+    ["2027-11-24", "Utpanna"], ["2027-12-09", "Mokshada"], ["2027-12-23", "Saphala"],
+  ].map(([date, n]) => ({ date, name: `${n} Ekadashi`, type: "fast", ekadashi: true })),
 ];
 
 const getSeason = () => { const m = new Date().getMonth(); if (m >= 2 && m <= 5) return "summer"; if (m >= 6 && m <= 8) return "monsoon"; return "winter"; };
 const weekDates = (() => { const d = new Date(), day = d.getDay(), diff = day === 0 ? -6 : 1 - day; d.setDate(d.getDate() + diff); return Array.from({ length: 7 }, (_, i) => { const x = new Date(d); x.setDate(d.getDate() + i); return x; }); })();
 // Local calendar date. toISOString() is UTC, which in India gives yesterday's date before 5:30 am.
 const fmtD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const getFest = ds => FESTS.find(f => f.date === ds);
+const getFest = (ds, prefs) => FESTS.find(f => f.date === ds && (!f.ekadashi || prefs?.ekadashi));
 // wa.me redirects to api.whatsapp.com and turns every emoji into the U+FFFD replacement character,
 // so share links go straight to the send endpoint, which keeps them intact.
 // Short nutrition line for lists; dishes without an estimate say so instead of showing numbers.
@@ -515,7 +548,7 @@ const shuf = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { c
 
 const EFFORT_OPTS = [20, 35, 60];
 // Older saves used 45 minutes, which no option matches; map anything unknown to the 35-minute default.
-const normPrefs = p => ({ regions: [], spice: "medium", noOG: false, ...p, maxEffort: EFFORT_OPTS.includes(p?.maxEffort) ? p.maxEffort : 35 });
+const normPrefs = p => ({ regions: [], spice: "medium", noOG: false, ekadashi: false, ...p, maxEffort: EFFORT_OPTS.includes(p?.maxEffort) ? p.maxEffort : 35 });
 
 // Up to 20 dishes for the taste test that match the chosen cuisines and the onion/garlic rule, alternating meal types.
 function pickTaste(prefs) {
@@ -531,11 +564,14 @@ function genPlan(locked = {}, disliked = [], prefs = {}) {
   // "No onion or garlic" is a hard rule: it applies in every fallback, unlike taste filters.
   const ogOk = m => !prefs.noOG || m.noOG;
   weekDates.forEach((date, idx) => {
-    const ds = fmtD(date), fest = getFest(ds), isFast = fest?.type === "fast", isWknd = idx >= 5;
+    const ds = fmtD(date), fest = getFest(ds, prefs), isFast = fest?.type === "fast", isWknd = idx >= 5;
     plan[ds] = {};
     MT.forEach(mt => {
       const lk = `${ds}-${mt}`;
       if (locked[lk]) { plan[ds][mt] = locked[lk]; used.add(locked[lk].id); return; }
+      // Fast days use vrat dishes regardless of cuisine, spice or time limits; other days filter as usual.
+      const vrat = isFast ? DB.filter(m => m.type === mt && m.tags.includes("fasting") && ogOk(m) && !disliked.includes(m.id)) : [];
+      if (vrat.length) { const pick = shuf(vrat.filter(m => !used.has(m.id)))[0] || shuf(vrat)[0]; plan[ds][mt] = pick; used.add(pick.id); return; }
       let c = DB.filter(m => m.type === mt && ogOk(m) && !used.has(m.id) && !disliked.includes(m.id));
       c = c.filter(m => m.season === "all" || m.season === season);
       if (isFast) c = c.filter(m => m.noOG || m.tags.includes("fasting"));
@@ -599,7 +635,7 @@ function genGrocery(plan, servings = 6, dayServings = {}) {
     [/dried yellow peas|chickpea/, "🫘 Dals & Pulses"],
     [/spice|cumin|mustard seed|fenugreek seed|turmeric|chili powder|chili flake|chili sauce|dry red chili|pepper|cardamom|saffron|bay leaf|masala|amchur|salt|eno|soy sauce|vinegar|tamarind|kasuri|garam|italian herb|jaggery|sugar|sambhar powder|pickle|sesame|ajwain|panch phoron|asafoetida|nigella|poppy|bath powder/, "🫙 Spices & Masala"],
     [/cashew|peanut|raisin|almond/, "🥜 Nuts & Dry Fruit"],
-    [/rice|wheat|maida|besan|semolina|oats|vermicelli|noodle|bread|pav|basmati|poha|sabudana|buckwheat|maize|cornflour|batter|pasta|flattened|sattu/, "🌾 Grains & Flour"],
+    [/rice|wheat|maida|besan|semolina|oats|vermicelli|noodle|bread|pav|basmati|poha|sabudana|buckwheat|maize|cornflour|batter|pasta|flattened|sattu|rajgira|samak/, "🌾 Grains & Flour"],
     [/potato|onion|tomato|capsicum|cauliflower|spinach|brinjal|bhindi|peas|carrot|cabbage|mushroom|gourd|fenugreek|coriander|radish|drumstick|vegetable|chili|curry leaves|ginger|garlic|mint|mustard green|bathua|spring onion|cucumber|corn|pomegranate|lemon|banana|raw papaya|pumpkin|french beans|grated coconut/, "🥬 Vegetables"],
     [/dal|rajma|chickpea|moong|toor|masoor|urad|chana|sprout|lentil|kidney/, "🫘 Dals & Pulses"],
     [/paneer|cream|butter|ghee|curd|milk|cheese/, "🧈 Dairy"],
@@ -788,7 +824,7 @@ export default function Bhojan() {
     if (!plan) return;
     let msg = `📋 *${familyName || "Our"} Weekly Meal Plan*\n👥 ${servings} people\n\n`;
     weekDates.forEach((d, i) => {
-      const ds = fmtD(d), dp = plan[ds], fest = getFest(ds);
+      const ds = fmtD(d), dp = plan[ds], fest = getFest(ds, prefs);
       msg += `*${FDAYS[i]}*`; if (fest) msg += ` ${fest.type === "fast" ? "🪔" : "🎉"} ${fest.name}`; msg += `\n`;
       MT.forEach(mt => { if (dp?.[mt]) msg += `${MI[mt]} ${dp[mt].name}${dp[mt].combo?.length ? ` + ${dp[mt].combo.join(", ")}` : ""}\n`; });
       msg += `\n`;
@@ -941,7 +977,7 @@ export default function Bhojan() {
   if (!plan) return null;
   const todayPlan = plan[today] || plan[Object.keys(plan)[0]];
   const todayDs = today in plan ? today : Object.keys(plan)[0];
-  const todayFest = getFest(todayDs);
+  const todayFest = getFest(todayDs, prefs);
   // Members count as eating unless switched off, so people added in Settings are included.
 
   // ── Meal row ──
@@ -1063,7 +1099,7 @@ export default function Bhojan() {
       <Awning />
       <div className="app-col">
         <main key={screen} className="enter">
-          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingOff={eatingOff} setEatingOff={setEatingOff} servings={servings} todayServings={todayServings} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} babyAge={babyAge} weekMacros={weekMacros} regen={regen} MealCard={MealCard} onSuggest={setSuggest} onSettings={() => setScreen("settings")} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} todayServings={plan[today] ? todayServings : servings} shareGrocWA={shareGrocWA} C={C} />}
+          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingOff={eatingOff} setEatingOff={setEatingOff} servings={servings} todayServings={todayServings} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} babyAge={babyAge} weekMacros={weekMacros} regen={regen} MealCard={MealCard} onSuggest={setSuggest} onSettings={() => setScreen("settings")} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={ds => getFest(ds, prefs)} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} todayServings={plan[today] ? todayServings : servings} shareGrocWA={shareGrocWA} C={C} />}
           {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={m => { setDetail(m); setDetailDs(null); }} FoodImg={FoodImg} onSuggest={setSuggest} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
           {screen === "settings" && <SettingsScreen
             family={{ familyName, setFamilyName, members, setMembers, servings, setServings, hasBaby, setHasBaby, babyAge, setBabyAge }}

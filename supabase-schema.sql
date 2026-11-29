@@ -60,6 +60,7 @@ create table preferences (
   spice text not null default 'medium',
   max_effort int not null default 35,
   no_og boolean not null default false,
+  ekadashi boolean not null default false,
   liked_meals text[] not null default '{}',
   disliked_meals text[] not null default '{}',
   updated_at timestamptz not null default now()
