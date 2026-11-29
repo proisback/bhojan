@@ -36,6 +36,12 @@ description: Use when changing any Bhojan screen, component, style or microcopy,
 - Cooking time: `prefs.maxEffort` (20/35/60) caps weekdays; weekends allow up to 60 min.
 - Suggestions land in the write-only `suggestions` table (read them in the Supabase dashboard).
 
+## Fasting, allergies, dates
+- Ekadashi dates (Drik Panchang, New Delhi, main fasting day) live in `FESTS` with `ekadashi: true` and only apply when `prefs.ekadashi` is on. Major fasts always apply.
+- On a fast day the planner uses dishes tagged `fasting` (vrat rules: rock salt, no grains, pulses, onion or garlic), ignoring cuisine, spice and time limits. Keep at least two per meal type.
+- Allergies: `src/allergens.js` maps every ingredient name to its allergens. A new ingredient must be added there (the test fails otherwise). Packaged items that often hide allergens (hing, sauces, farsan, chutney, pickle, kuttu, oats) count as containing them. The avoid list is a hard rule like onion/garlic, in every plan path, Swap and the taste test.
+- Dates are local: always build date keys with `fmtD` (local calendar date), never `toISOString()`.
+
 ## Baby meals
 - Data lives in `src/babyMeals.js`: four bands (6–8, 9–11, 12–24, 24–36 months), each with a 7-day rotation of [breakfast, lunch, dinner] and a guidance note. Today shows the row for today's weekday.
 - Sources: IAP IYCF Guidelines 2016, ICMR-NIN Dietary Guidelines 2024, WHO complementary feeding guideline 2023, NHS foods to avoid, AAP HealthyChildren. Any new line must trace to them.
