@@ -1,0 +1,29 @@
+---
+name: bhojan-design
+description: Use when changing any Bhojan screen, component, style or microcopy, so new work matches the app's design system (tokens, type, components, voice).
+---
+
+# Bhojan design system
+
+## Source of truth
+- Tokens: CSS variables at the top of `src/index.css`. Take every colour, size, space, radius, shadow, duration and easing from them. Never hard-code a hex in JSX.
+- `C` in `src/App.jsx` maps legacy names to those variables; prefer classes over `C` in new code.
+- Shared pieces: `src/components/Brand.jsx` (Awning, ScriptTitle, Bowl) and the classes in `src/index.css`.
+- Fonts: Yellowtail (script) and Bitter 400/600/700, loaded by the Google Fonts link in `index.html`.
+
+## Rules
+- Ground is butter; flour for sheets and highlighted bands; navy for text, 3px outlines and short stat bands.
+- Script (`ScriptTitle`) only for screen titles of five words or fewer, never uppercase. Everything else is Bitter.
+- Labels: `.label` (13px bold tracked caps). Body 18px; meta `.small` 15px.
+- No cards. Lists are menu rows (`.meal`, `.menu-list`, `.menu-line` with `.leader` dotted leaders).
+- Only physical objects get an outline plus a solid offset shade: buttons (`.btn`), chips, segmented controls, postcards (dish photos), sheets.
+- Red text: brick (`--color-brick`) only on flour or as large script. On butter, links and small text are navy. Tomato is never text.
+- No blur, gradients, pills, or extra hues (no greens, blues, purples). Shadows are solid 3px or 6px offsets.
+- Controls expose state: `aria-pressed` (chips, toggles), `role="radio"` + `aria-checked` (segmented), `role="switch"`, `role="checkbox"`. Focus ring is 3px navy, offset 4px.
+- Motion only inside `prefers-reduced-motion: no-preference`; animate transform, opacity, mask or clip-path.
+
+## Voice
+Short, specific, kitchen-counter plain. No adjectives selling the food, no exclamation marks. Nutrition figures always carry `~` and an estimate label, because macros are hand-entered per dish.
+
+## Primary flow (verify end to end)
+Login (or "Continue without signing in") → family setup → cuisines, spice, time → taste test → Today (swap, lock, detail) → Week (swap, share on WhatsApp, new week) → Grocery (check items, servings, share) → Health → Library (filter, search, empty state) → Review.
