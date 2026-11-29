@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { supabase } from "./supabase";
 import { loadFromSupabase, saveToSupabase } from "./sync";
 import GroceryScreen from "./components/GroceryScreen.jsx";
@@ -538,7 +538,7 @@ export default function Bhojan() {
 
   // ── Auth listener ──
   useEffect(() => {
-    if (!supabase) { setAuthLoading(false); return; }
+    if (!supabase) return; // authLoading already starts false without Supabase
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
       setAuthLoading(false);
@@ -589,6 +589,8 @@ export default function Bhojan() {
         if (hId) setHouseholdId(hId);
       }
     });
+    // Runs once per sign-in; the state it reads is the snapshot to upload, not a trigger.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   // ── Plan init ──
@@ -601,6 +603,8 @@ export default function Bhojan() {
       setGrocery(genGrocery(plan, servings));
       const eat = {}; members.forEach(m => { eat[m.id] = true; }); setEatingToday(eat);
     }
+    // Only step and plan should trigger setup; adding the rest would regenerate on every edit.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, plan]);
 
   // ── Save to localStorage (immediate) + Supabase (debounced) ──
@@ -617,6 +621,8 @@ export default function Bhojan() {
       setSyncStatus(hId ? "saved" : "offline");
       setTimeout(() => setSyncStatus(null), 2000);
     }, 1500);
+    // Saves on data changes only; user and householdId are read at save time.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, familyName, members, servings, hasBaby, prefs, plan, locked, disliked, liked, grocCheck, ratings]);
 
   const signInWithGoogle = async () => {

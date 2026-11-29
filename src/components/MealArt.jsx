@@ -74,7 +74,7 @@ const FAMILY = {
   noodles: ["d07", "d08"],
   handheld: ["d09", "d21"],
 };
-export const ART_BY_ID = Object.fromEntries(Object.entries(FAMILY).flatMap(([fam, ids]) => ids.map(id => [id, fam])));
+const ART_BY_ID = Object.fromEntries(Object.entries(FAMILY).flatMap(([fam, ids]) => ids.map(id => [id, fam])));
 
 export default function MealArt({ id }) {
   return <svg viewBox="0 0 64 64" aria-hidden="true">{ART[ART_BY_ID[id]] ?? ART.curry}</svg>;
