@@ -22,6 +22,11 @@ description: Use when changing any Bhojan screen, component, style or microcopy,
 - Controls expose state: `aria-pressed` (chips, toggles), `role="radio"` + `aria-checked` (segmented), `role="switch"`, `role="checkbox"`. Focus ring is 3px navy, offset 4px.
 - Motion only inside `prefers-reduced-motion: no-preference`; animate transform, opacity, mask or clip-path.
 
+## Dish images
+- `FoodImg` (module scope in `src/App.jsx`) resolves a photo from the catalogue by meal id, never from a saved plan's copy of the meal. With no `img`, or after one failed load, it shows the flat `Bowl` at the same size.
+- No meal has an `img` today. Add one only for an asset whose source and licence are verified, that shows that exact dish, and that is vegetarian. Self-host it; CC BY and CC BY-SA need visible credit.
+- Never declare components inside the app component; it remounts them on every render and makes images and sheets flash.
+
 ## Voice
 Short, specific, kitchen-counter plain. No adjectives selling the food, no exclamation marks. Nutrition figures always carry `~` and an estimate label, because macros are hand-entered per dish.
 
