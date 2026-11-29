@@ -29,14 +29,17 @@ export async function loadFromSupabase(userId) {
 
     // Parallel fetches
     const [membersRes, prefsRes, planRes] = await Promise.all([
-      supabase.from("family_members").select("*").eq("household_id", household.id).order("sort_order"),
+      supabase.from("family_members").select("*").eq("household_id", household.id).order("sort_order").order("created_at", { ascending: false }),
       supabase.from("preferences").select("*").eq("household_id", household.id).maybeSingle(),
       supabase.from("weekly_plans").select("*").eq("household_id", household.id).order("week_start", { ascending: false }).limit(1).maybeSingle(),
     ]);
 
-    const members = (membersRes.data || []).map((m, i) => ({
-      id: m.id, name: m.name, role: m.role,
-    }));
+    // Each save writes members with sort_order 0..n-1, so rows sharing a
+    // sort_order are copies left by overlapping saves. Keep the newest one.
+    const seen = new Set();
+    const members = (membersRes.data || [])
+      .filter(m => !seen.has(m.sort_order) && seen.add(m.sort_order))
+      .map(m => ({ id: m.id, name: m.name, role: m.role }));
 
     const prefs = prefsRes.data ? {
       regions: prefsRes.data.regions || [],
@@ -82,7 +85,16 @@ export async function loadFromSupabase(userId) {
 }
 
 // ── SAVE: Push full state to Supabase ──
-export async function saveToSupabase(userId, householdId, state) {
+// Saves run one at a time. Members are written as delete-then-insert, so two
+// overlapping saves would each insert a full copy and duplicate every member.
+let saveQueue = Promise.resolve();
+export function saveToSupabase(userId, householdId, state) {
+  const run = saveQueue.then(() => saveNow(userId, householdId, state));
+  saveQueue = run.catch(() => {});
+  return run;
+}
+
+async function saveNow(userId, householdId, state) {
   if (!supabase) return householdId;
   try {
     // Upsert household
@@ -116,9 +128,10 @@ export async function saveToSupabase(userId, householdId, state) {
     }
 
     // Upsert members — delete and re-insert for simplicity
-    await supabase.from("family_members").delete().eq("household_id", hId);
+    const { error: delErr } = await supabase.from("family_members").delete().eq("household_id", hId);
+    if (delErr) throw delErr;
     if (state.members?.length) {
-      await supabase.from("family_members").insert(
+      const { error: insErr } = await supabase.from("family_members").insert(
         state.members.map((m, i) => ({
           household_id: hId,
           name: m.name || "",
@@ -126,6 +139,7 @@ export async function saveToSupabase(userId, householdId, state) {
           sort_order: i,
         }))
       );
+      if (insErr) throw insErr;
     }
 
     // Upsert preferences
