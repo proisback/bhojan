@@ -27,6 +27,13 @@ description: Use when changing any Bhojan screen, component, style or microcopy,
 - No meal has an `img` today. Add one only for an asset whose source and licence are verified, that shows that exact dish, and that is vegetarian. Self-host it; CC BY and CC BY-SA need visible credit.
 - Never declare components inside the app component; it remounts them on every render and makes images and sheets flash.
 
+## Adding dishes
+- Ingredients are for 4 servings with quantities the grocery parser reads (`g`, `kg`, `ml`, `L`, `pcs`).
+- Leave `macros` out unless the numbers come from an approved source; the UI says "Nutrition not estimated yet" and totals state their coverage.
+- `noOG: true` only if the recipe uses neither onion nor garlic; the "No onion or garlic" preference trusts it in every plan path.
+- Map every new id to a family in `src/components/MealArt.jsx`.
+- Suggestions land in the write-only `suggestions` table (read them in the Supabase dashboard).
+
 ## Voice
 Short, specific, kitchen-counter plain. No adjectives selling the food, no exclamation marks. Nutrition figures always carry `~` and an estimate label, because macros are hand-entered per dish.
 
