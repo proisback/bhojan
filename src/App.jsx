@@ -408,6 +408,9 @@ const getSeason = () => { const m = new Date().getMonth(); if (m >= 2 && m <= 5)
 const weekDates = (() => { const d = new Date(), day = d.getDay(), diff = day === 0 ? -6 : 1 - day; d.setDate(d.getDate() + diff); return Array.from({ length: 7 }, (_, i) => { const x = new Date(d); x.setDate(d.getDate() + i); return x; }); })();
 const fmtD = d => d.toISOString().split("T")[0];
 const getFest = ds => FESTS.find(f => f.date === ds);
+// wa.me redirects to api.whatsapp.com and turns every emoji into the U+FFFD replacement character,
+// so share links go straight to the send endpoint, which keeps them intact.
+const waLink = msg => `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
 const shuf = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = 0 | Math.random() * (i + 1);[b[i], b[j]] = [b[j], b[i]]; } return b; };
 
 function genPlan(locked = {}, disliked = [], prefs = {}) {
@@ -652,7 +655,7 @@ export default function Bhojan() {
       msg += `\n`;
     });
     msg += `_Bhojan 🍲_`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    window.open(waLink(msg), "_blank");
   };
 
   const shareGrocWA = () => {
@@ -666,7 +669,7 @@ export default function Bhojan() {
       msg += `\n`;
     });
     msg += `_Bhojan 🍲_`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    window.open(waLink(msg), "_blank");
   };
 
   const weekMacros = useMemo(() => {
