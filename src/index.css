@@ -87,14 +87,12 @@ button, input, select { font: inherit; color: inherit; }
   font-weight: 400;
   letter-spacing: 0;
   color: var(--color-brick);
-  text-shadow: 3px 3px 0 var(--color-navy);
   margin: 0;
   line-height: 1.1;
 }
 .script--lg { font-size: var(--text-display-lg-size); }
 .script--md { font-size: var(--text-display-md-size); line-height: 1.15; }
-.on-navy .script { color: var(--color-butter); text-shadow: 3px 3px 0 var(--color-tomato); }
-@media (max-width: 480px) { .script { text-shadow: 2px 2px 0 var(--color-navy); } .on-navy .script { text-shadow: 2px 2px 0 var(--color-tomato); } }
+.on-navy .script { color: var(--color-butter); }
 
 .swash { display: block; width: min(4.2em, 70%); height: auto; overflow: visible; margin-top: -2px; }
 .swash path { fill: none; stroke-width: 9; stroke-linecap: round; }
