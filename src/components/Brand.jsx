@@ -37,16 +37,3 @@ export function ScriptTitle({ as, size = "lg", children, id }) {
     </Tag>
   );
 }
-
-// Flat two-tone bowl used wherever a dish photo is missing.
-export function Bowl() {
-  return (
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M20 18c0-5 4-6 3-11M32 16c0-5 4-6 3-11M44 18c0-5 4-6 3-11" fill="none" stroke="#1D2A4D" strokeWidth="3" strokeLinecap="round" />
-      <path d="M6 30h52c-1 14-12 24-26 24S7 44 6 30z" fill="#FFF6E3" stroke="#1D2A4D" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M12 38c6 9 30 10 40 0-3 9-11 14-20 14s-17-5-20-14z" fill="#E0A21A" />
-      <path d="M6 30h52c-1 14-12 24-26 24S7 44 6 30z" fill="none" stroke="#1D2A4D" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M22 58h20" stroke="#1D2A4D" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
-}

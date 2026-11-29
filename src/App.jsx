@@ -7,7 +7,8 @@ import WeekScreen from "./components/WeekScreen.jsx";
 import AnalyticsScreen from "./components/AnalyticsScreen.jsx";
 import LibraryScreen from "./components/LibraryScreen.jsx";
 import ReviewScreen from "./components/ReviewScreen.jsx";
-import { Awning, ScriptTitle, Bowl } from "./components/Brand.jsx";
+import { Awning, ScriptTitle } from "./components/Brand.jsx";
+import MealArt from "./components/MealArt.jsx";
 import { House, CalendarDays, ShoppingBasket, HeartPulse, BookOpen, ClipboardCheck, RefreshCw, Lock, Pin, X, ArrowRight, ArrowLeft, ThumbsUp, ThumbsDown, Plus } from "lucide-react";
 
 // ═════════════════════════════════════════════════════════════
@@ -388,11 +389,11 @@ const MEAL_IMG = Object.fromEntries(DB.filter(m => m.img).map(m => [m.id, m.img]
 
 // Declared at module scope so React keeps the same element across app re-renders
 // (no remount, no re-request, no flash). A failed src is remembered per src and
-// falls back once to the flat bowl; the box keeps its size while loading.
+// falls back once to the dish-family illustration; the box keeps its size.
 function FoodImg({ meal, style, className = "postcard" }) {
   const src = MEAL_IMG[meal.id];
   const [failedSrc, setFailedSrc] = useState(null);
-  if (!src || failedSrc === src) return <div className={`${className} placeholder`} style={style} role="img" aria-label={meal.name}><Bowl /></div>;
+  if (!src || failedSrc === src) return <div className={`${className} placeholder`} style={style} role="img" aria-label={meal.name}><MealArt id={meal.id} /></div>;
   return <img className={className} src={src} alt={meal.name} onError={() => setFailedSrc(src)} style={{ ...style, objectFit: "cover" }} loading="lazy" decoding="async" />;
 }
 
