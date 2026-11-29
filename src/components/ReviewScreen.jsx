@@ -16,7 +16,7 @@ export default function ReviewScreen({
   return (
     <div className="screen">
       <div className="screen-head">
-        <ScriptTitle>Weekly Review</ScriptTitle>
+        <ScriptTitle>How did it go?</ScriptTitle>
       </div>
       <div className="rail" role="progressbar" aria-label="Meals reviewed" aria-valuemin={0} aria-valuemax={all.length} aria-valuenow={rated} style={{ marginBottom: "var(--space-6)" }}>
         <div className="rail-fill" style={{ transform: `scaleX(${all.length ? Math.min(1, rated / all.length) : 0})` }} />
@@ -32,7 +32,7 @@ export default function ReviewScreen({
             </div>
           </div>
           <div className="seg" role="group" aria-label={`How was ${m.name}?`}>
-            {[{ l: "Cooked", v: "cooked" }, { l: "Skipped", v: "skipped" }, { l: "Repeat", v: "repeat" }].map(o => (
+            {[{ l: "Cooked", v: "cooked" }, { l: "Skipped", v: "skipped" }, { l: "Make again", v: "repeat" }].map(o => (
               <button key={o.v} className="seg-opt" aria-pressed={r === o.v} onClick={() => setRatings(p => ({ ...p, [rk]: o.v }))}>{o.l}</button>
             ))}
           </div>

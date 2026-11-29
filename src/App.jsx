@@ -707,7 +707,7 @@ export default function Bhojan() {
         <Awning />
         <div className="center-screen" role="status">
           <p className="script script--lg"><span className="paint" style={{ display: "inline-block" }}>Bhojan</span></p>
-          <p className="lede" style={{ marginTop: "var(--space-4)" }}>Loading...</p>
+          <p className="lede" style={{ marginTop: "var(--space-4)" }}>Setting the table…</p>
         </div>
       </div>
     );
@@ -779,7 +779,7 @@ export default function Bhojan() {
                 <span style={{ flex: 1 }}>Baby/toddler under 3</span>
                 <span className="switch" aria-hidden="true" />
               </button>
-              <button className="btn btn--primary btn--block" onClick={() => setObStep(1)}>Next: Cuisine Preferences <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
+              <button className="btn btn--primary btn--block" onClick={() => setObStep(1)}>Next: cuisines <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
             </div>
           )}
 
@@ -787,7 +787,7 @@ export default function Bhojan() {
             <div className="enter">
               <div className="screen-head">
                 <ScriptTitle as="h2">Which cuisines?</ScriptTitle>
-                <p className="lede" style={{ marginTop: "var(--space-3)" }}>Pick all that apply. This helps us suggest meals you'll love.</p>
+                <p className="lede" style={{ marginTop: "var(--space-3)" }}>Pick all that apply. We plan from these first, with a few fusion dishes mixed in.</p>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-3)", ...fieldGap }}>
                 {[{ k: "North", eg: "Paratha, Dal Makhani, Chole" }, { k: "South", eg: "Dosa, Sambhar, Rasam" }, { k: "West", eg: "Dhokla, Pav Bhaji, Misal" }, { k: "Fusion", eg: "Pasta, Noodles, Wraps" }].map(r => (
@@ -816,7 +816,7 @@ export default function Bhojan() {
               </div>
               <div style={{ display: "flex", gap: "var(--space-3)" }}>
                 <button className="btn" style={{ flex: 1 }} onClick={() => setObStep(0)}><ArrowLeft size={18} strokeWidth={3} aria-hidden="true" /> Back</button>
-                <button className="btn btn--primary" style={{ flex: 2 }} onClick={() => setStep("taste")}>Next: Taste Test <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
+                <button className="btn btn--primary" style={{ flex: 2 }} onClick={() => setStep("taste")}>Next: taste test <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
               </div>
             </div>
           )}
@@ -830,15 +830,15 @@ export default function Bhojan() {
     const meal = tasteMeals[tasteIdx];
     if (!meal || tasteIdx >= tasteMeals.length) { setStep("main"); return null; }
     const votes = [
-      { l: "Dislike", I: ThumbsDown, act: () => { setDisliked(p => [...p, meal.id]); setTasteIdx(i => i + 1); } },
-      { l: "Neutral", I: null, act: () => setTasteIdx(i => i + 1) },
-      { l: "Like", I: ThumbsUp, act: () => { setLiked(p => [...p, meal.id]); setTasteIdx(i => i + 1); } },
+      { l: "Not for us", I: ThumbsDown, act: () => { setDisliked(p => [...p, meal.id]); setTasteIdx(i => i + 1); } },
+      { l: "Not sure", I: null, act: () => setTasteIdx(i => i + 1) },
+      { l: "We'd eat it", I: ThumbsUp, act: () => { setLiked(p => [...p, meal.id]); setTasteIdx(i => i + 1); } },
     ];
     return (
       <div className="app">
         <Awning />
         <main className="app-col screen" style={{ paddingBottom: "var(--space-12)" }}>
-          <p className="label" style={{ margin: "0 0 var(--space-2)" }}>{tasteIdx + 1}/{tasteMeals.length}: Like, Neutral, or Dislike</p>
+          <p className="label" style={{ margin: "0 0 var(--space-2)" }}>Meal {tasteIdx + 1} of {tasteMeals.length}. Would your family eat it?</p>
           <div className="rail" role="progressbar" aria-valuemin={0} aria-valuemax={tasteMeals.length} aria-valuenow={tasteIdx + 1} aria-label="Taste test progress" style={{ marginBottom: "var(--space-6)" }}>
             <div className="rail-fill" style={{ transform: `scaleX(${(tasteIdx + 1) / tasteMeals.length})` }} />
           </div>
@@ -850,13 +850,13 @@ export default function Bhojan() {
           </div>
           <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-8)" }}>
             {votes.map(v => (
-              <button key={v.l} className={`btn${v.l === "Like" ? " btn--primary" : ""}`} style={{ flex: 1, paddingInline: "var(--space-2)" }} onClick={v.act}>
+              <button key={v.l} className={`btn${v.I === ThumbsUp ? " btn--primary" : ""}`} style={{ flex: 1, paddingInline: "var(--space-2)" }} onClick={v.act}>
                 {v.I && <v.I size={18} strokeWidth={3} aria-hidden="true" />}{v.l}
               </button>
             ))}
           </div>
           <div style={{ textAlign: "center", marginTop: "var(--space-4)" }}>
-            <button className="link" onClick={() => setStep("main")}>Skip: Generate my plan</button>
+            <button className="link" onClick={() => setStep("main")}>Skip and plan my week</button>
           </div>
         </main>
       </div>
@@ -918,7 +918,7 @@ export default function Bhojan() {
           </ul>
           <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-6)" }}>
             <button className="chip" aria-pressed={isLiked} style={{ flex: 1 }} onClick={() => { setLiked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setDisliked(p => p.filter(x => x !== m.id)); }}>Show more like this</button>
-            <button className="chip" aria-pressed={isDisliked} style={{ flex: 1 }} onClick={() => { setDisliked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setLiked(p => p.filter(x => x !== m.id)); }}>Don't show this</button>
+            <button className="chip" aria-pressed={isDisliked} style={{ flex: 1 }} onClick={() => { setDisliked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setLiked(p => p.filter(x => x !== m.id)); }}>Don't suggest this</button>
           </div>
           <h3 className="label">Ingredients ({servings} servings)</h3>
           <ul className="menu-list">

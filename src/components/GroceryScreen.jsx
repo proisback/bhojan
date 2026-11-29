@@ -15,14 +15,22 @@ export default function GroceryScreen({
   shareGrocWA,
   genGrocery,
 }) {
-  if (!grocery) return null;
+  if (!grocery) return (
+    <div className="screen">
+      <div className="screen-head"><ScriptTitle>Grocery</ScriptTitle></div>
+      <div className="empty">
+        <p className="title">No list yet.</p>
+        <p className="small" style={{ margin: 0 }}>It fills in from this week's plan as soon as the plan is made.</p>
+      </div>
+    </div>
+  );
   const total = Object.values(grocery).flat().length;
   const checked = Object.values(grocCheck).filter(Boolean).length;
   return (
     <div className="screen">
       <div className="screen-head">
         <ScriptTitle>Grocery</ScriptTitle>
-        <span className="label num">{servings} servings · {checked}/{total} have at home</span>
+        <span className="label num">{servings} servings · {checked} of {total} already at home</span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)", alignItems: "center", justifyContent: "space-between", marginBottom: "var(--space-4)" }}>
         <label style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
@@ -31,7 +39,7 @@ export default function GroceryScreen({
             {[2, 3, 4, 5, 6, 7, 8, 10].map(n => <option key={n} value={n}>{n}</option>)}
           </select>
         </label>
-        <button className="btn btn--primary" onClick={shareGrocWA}><MessageCircle size={18} strokeWidth={3} aria-hidden="true" /> Share (unchecked only)</button>
+        <button className="btn btn--primary" onClick={shareGrocWA}><MessageCircle size={18} strokeWidth={3} aria-hidden="true" /> Share what's missing</button>
       </div>
       <div className="rail" role="progressbar" aria-label="Items already at home" aria-valuemin={0} aria-valuemax={total} aria-valuenow={checked} style={{ marginBottom: "var(--space-6)" }}>
         <div className="rail-fill" style={{ transform: `scaleX(${total ? checked / total : 0})` }} />

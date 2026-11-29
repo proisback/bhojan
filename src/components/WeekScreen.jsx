@@ -21,8 +21,8 @@ export default function WeekScreen({
       <div className="screen-head">
         <ScriptTitle>Week Plan</ScriptTitle>
         <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-4)" }}>
-          <button className="btn btn--primary" style={{ flex: 1 }} onClick={shareWA}><MessageCircle size={18} strokeWidth={3} aria-hidden="true" /> Share</button>
-          <button className="btn" style={{ flex: 1 }} onClick={regen}><RefreshCw size={18} strokeWidth={3} aria-hidden="true" /> New</button>
+          <button className="btn btn--primary" style={{ flex: 1 }} onClick={shareWA}><MessageCircle size={18} strokeWidth={3} aria-hidden="true" /> Share on WhatsApp</button>
+          <button className="btn" style={{ flex: 1 }} onClick={regen}><RefreshCw size={18} strokeWidth={3} aria-hidden="true" /> New week</button>
         </div>
       </div>
       {weekDates.map((date, idx) => {

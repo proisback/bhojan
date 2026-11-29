@@ -40,7 +40,7 @@ export default function TodayScreen({
             <button className="btn btn--sm" onClick={signInWithGoogle}>Sign in</button>
           ) : null}
           <span role="status" className="small" style={{ fontWeight: 700, color: syncStatus === "offline" ? "var(--color-stamp)" : "var(--fg)" }}>
-            {syncStatus === "saving" ? "Syncing..." : syncStatus === "saved" ? "Synced" : syncStatus === "offline" ? "Offline" : ""}
+            {syncStatus === "saving" ? "Saving…" : syncStatus === "saved" ? "Saved" : syncStatus === "offline" ? "Offline. Kept on this device." : ""}
           </span>
         </div>
       </div>
@@ -84,7 +84,7 @@ export default function TodayScreen({
         </dl>
       </section>
 
-      <button className="btn btn--primary btn--block" style={{ marginTop: "var(--space-8)" }} onClick={regen}><RefreshCw size={18} strokeWidth={3} aria-hidden="true" /> Regenerate Week</button>
+      <button className="btn btn--primary btn--block" style={{ marginTop: "var(--space-8)" }} onClick={regen}><RefreshCw size={18} strokeWidth={3} aria-hidden="true" /> Plan a fresh week</button>
     </div>
   );
 }

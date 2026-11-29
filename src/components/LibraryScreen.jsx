@@ -25,7 +25,7 @@ export default function LibraryScreen({
       </div>
       <label className="field" style={{ marginBottom: "var(--space-4)" }}>
         <span className="label">Search</span>
-        <input className="field-input" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search..." />
+        <input className="field-input" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Dish, region or tag" />
       </label>
       <div className="seg" role="group" aria-label="Meal type" style={{ marginBottom: "var(--space-4)" }}>
         {[{ k: "all", l: "All" }, { k: "breakfast", l: "Breakfast" }, { k: "lunch", l: "Lunch" }, { k: "dinner", l: "Dinner" }].map(f => (
@@ -33,6 +33,13 @@ export default function LibraryScreen({
         ))}
       </div>
       <p className="label num" role="status" style={{ margin: "0 0 var(--space-2)" }}>{filtered.length} meals · 100% Vegetarian</p>
+      {filtered.length === 0 && (
+        <div className="empty">
+          <p className="title">Nothing on the list for that.</p>
+          <p className="small" style={{ margin: "0 0 var(--space-4)" }}>Try a dish name, a region like South, or a tag like quick.</p>
+          <button className="btn" onClick={() => { setSearch(""); setFt("all"); }}>Show all meals</button>
+        </div>
+      )}
       <div>
         {filtered.map(meal => {
           const isD = disliked.includes(meal.id), isL = liked.includes(meal.id);
