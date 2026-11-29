@@ -36,7 +36,7 @@ export default function WeekScreen({
             {fest && <span className={`badge${fest.type === "fast" ? " badge--warm" : ""}`}>{fest.name}</span>}
           </div>
           {MT.map(mt => dp?.[mt] && <div key={mt} style={{ display: "flex", gap: "var(--space-3)", alignItems: "center" }}>
-            <div style={{ flex: 1, minWidth: 0 }}><MealCard meal={dp[mt]} ds={ds} mt={mt} compact /></div>
+            <div style={{ flex: 1, minWidth: 0 }}>{MealCard({ meal: dp[mt], ds, mt, compact: true })}</div>
             <button className="btn btn--icon btn--sm" aria-label={`Swap ${FDAYS[idx]} ${ML[mt]}`} onClick={() => setSwapT({ ds, mt })}><RefreshCw size={16} strokeWidth={2.75} aria-hidden="true" /></button>
           </div>)}
         </section>);

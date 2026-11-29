@@ -25,7 +25,7 @@ export default function ReviewScreen({
         const rk = `${m.ds}-${m.mt}-${m.id}`, r = ratings[rk];
         return (<div key={i} className="meal" style={{ flexDirection: "column", alignItems: "stretch", gap: "var(--space-3)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
-            <FoodImg src={m.img} name={m.name} style={{ width: 44, height: 44 }} />
+            <FoodImg meal={m} style={{ width: 44, height: 44 }} />
             <div style={{ minWidth: 0 }}>
               <span className="label muted" style={{ display: "block" }}>{DAYS[weekDates.findIndex(d => fmtD(d) === m.ds)]} · {ML[m.mt]}</span>
               <span className="meal-name" style={{ display: "block", fontSize: "var(--text-body-size)" }}>{m.name}{m.tags.includes("spicy") ? " 🌶️🌶️🌶️" : m.tags.includes("medium") ? " 🌶️🌶️" : m.tags.includes("mild") ? " 🌶️" : ""}</span>

@@ -60,7 +60,7 @@ export default function TodayScreen({
       {todayFest && <p style={{ margin: "0 0 var(--space-4)" }}><span className={`badge${todayFest.type === "fast" ? " badge--warm" : ""}`}>{todayFest.name}</span></p>}
 
       <div>
-        {MT.map(mt => <MealCard key={mt} meal={todayPlan?.[mt]} ds={todayDs} mt={mt} />)}
+        {MT.map(mt => MealCard({ key: mt, meal: todayPlan?.[mt], ds: todayDs, mt }))}
       </div>
 
       {hasBaby && <section className="band band--flour" aria-labelledby="baby-label" style={{ marginTop: "var(--space-6)" }}>

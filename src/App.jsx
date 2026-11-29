@@ -417,6 +417,21 @@ const DB = [
   },
 ];
 
+// ═══ DISH IMAGE ═══
+// Photos come from the current catalogue by meal id, never from a saved plan's
+// copy of the meal, so URLs stored in older plans are never requested.
+const MEAL_IMG = Object.fromEntries(DB.filter(m => m.img).map(m => [m.id, m.img]));
+
+// Declared at module scope so React keeps the same element across app re-renders
+// (no remount, no re-request, no flash). A failed src is remembered per src and
+// falls back once to the flat bowl; the box keeps its size while loading.
+function FoodImg({ meal, style, className = "postcard" }) {
+  const src = MEAL_IMG[meal.id];
+  const [failedSrc, setFailedSrc] = useState(null);
+  if (!src || failedSrc === src) return <div className={`${className} placeholder`} style={style} role="img" aria-label={meal.name}><Bowl /></div>;
+  return <img className={className} src={src} alt={meal.name} onError={() => setFailedSrc(src)} style={{ ...style, objectFit: "cover" }} loading="lazy" decoding="async" />;
+}
+
 const FESTS = [
   { date: "2026-03-14", name: "Ekadashi", type: "fast" }, { date: "2026-03-28", name: "Ekadashi", type: "fast" },
   { date: "2026-03-30", name: "Gudi Padwa", type: "festival" }, { date: "2026-04-02", name: "Ram Navami", type: "fast" },
@@ -691,13 +706,6 @@ export default function Bhojan() {
 
   const tasteMeals = useMemo(() => shuf(DB).slice(0, 20), []);
 
-  // ── FallbackImg ──
-  const FoodImg = ({ src, name, style: s, className = "postcard" }) => {
-    const [err, setErr] = useState(false);
-    if (err || !src) return <div className={`${className} placeholder`} style={s} role="img" aria-label={name}><Bowl /></div>;
-    return <img className={className} src={src} alt={name} onError={() => setErr(true)} style={{ ...s, objectFit: "cover" }} loading="lazy" />;
-  };
-
   const spiceOf = m => m.tags.includes("spicy") ? " 🌶️🌶️🌶️" : m.tags.includes("medium") ? " 🌶️🌶️" : m.tags.includes("mild") ? " 🌶️" : "";
 
   // ═══ AUTH LOADING ═══
@@ -843,7 +851,7 @@ export default function Bhojan() {
             <div className="rail-fill" style={{ transform: `scaleX(${(tasteIdx + 1) / tasteMeals.length})` }} />
           </div>
           <div key={meal.id} className="slide-in">
-            <FoodImg className="postcard postcard--wide" src={meal.img} name={meal.name} style={{ height: 220 }} />
+            <FoodImg className="postcard postcard--wide" meal={meal} style={{ height: 220 }} />
             <h2 className="title" style={{ marginTop: "var(--space-6)" }}>{meal.name}{spiceOf(meal)}</h2>
             <p className="small muted" style={{ margin: "var(--space-1) 0 0" }}>{meal.region} · {meal.effort} min · ~{meal.macros.cal} kcal · ~{meal.macros.p}g protein (estimates)</p>
             {meal.combo?.length > 0 && <p className="small" style={{ margin: "var(--space-1) 0 0" }}>+ {meal.combo.join(", ")}</p>}
@@ -870,14 +878,14 @@ export default function Bhojan() {
   const eatCount = Object.values(eatingToday).filter(Boolean).length;
 
   // ── Meal row ──
-  const MealCard = ({ meal, ds, mt, compact, noActions }) => {
+  const MealCard = ({ meal, ds, mt, compact, noActions, key }) => {
     if (!meal) return null;
     const isLk = !!locked[`${ds}-${mt}`];
     const size = compact ? 52 : 76;
     return (
-      <div className={`meal${compact ? " meal--compact" : ""}`}>
+      <div key={key} className={`meal${compact ? " meal--compact" : ""}`}>
         <button className="meal-open" onClick={() => setDetail(meal)}>
-          <FoodImg src={meal.img} name={meal.name} style={{ width: size, height: size }} />
+          <FoodImg meal={meal} style={{ width: size, height: size }} />
           <span className="meal-body">
             <span className="label muted" style={{ display: "block" }}>{ML[mt]}</span>
             <span className="meal-name" style={{ display: "block" }}>{meal.name}{spiceOf(meal)}</span>
@@ -907,7 +915,7 @@ export default function Bhojan() {
             <h2 id="detail-title" className="title">{m.name}{spiceOf(m)}</h2>
             <button className="btn btn--icon btn--sm" aria-label="Close" autoFocus onClick={() => setDetail(null)}><X size={20} strokeWidth={3} aria-hidden="true" /></button>
           </div>
-          <FoodImg className="postcard postcard--wide" src={m.img} name={m.name} style={{ height: 200 }} />
+          <FoodImg className="postcard postcard--wide" meal={m} style={{ height: 200 }} />
           <p style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", margin: "var(--space-6) 0 0" }}>
             <span className="badge">{m.effort} min</span><span className="badge">{servings} ppl</span><span className="badge">{m.region}</span>
           </p>
@@ -936,7 +944,7 @@ export default function Bhojan() {
           {similar.length > 0 && <><h3 className="label">Similar</h3>
             <div style={{ display: "flex", gap: "var(--space-4)", overflowX: "auto", padding: "var(--space-1) var(--space-1) var(--space-3)" }}>
               {similar.map(sm => <button key={sm.id} onClick={() => setDetail(sm)} style={{ minWidth: 132, maxWidth: 132, flexShrink: 0, background: "none", border: 0, padding: 0, textAlign: "left", cursor: "pointer" }}>
-                <FoodImg src={sm.img} name={sm.name} style={{ width: 128, height: 80, aspectRatio: "auto" }} />
+                <FoodImg meal={sm} style={{ width: 128, height: 80, aspectRatio: "auto" }} />
                 <span style={{ display: "block", fontWeight: 700, marginTop: "var(--space-2)", lineHeight: 1.3 }}>{sm.name}</span>
                 <span className="small muted">~{sm.macros.cal}kcal · {sm.effort}m</span>
               </button>)}
@@ -961,7 +969,7 @@ export default function Bhojan() {
             {alts.map(meal => (
               <li key={meal.id}>
                 <button className="meal-open" onClick={() => doSwap(meal)} style={{ width: "100%", alignItems: "center" }}>
-                  <FoodImg src={meal.img} name={meal.name} style={{ width: 52, height: 52 }} />
+                  <FoodImg meal={meal} style={{ width: 52, height: 52 }} />
                   <span className="meal-body">
                     <span className="meal-name" style={{ display: "block", fontSize: "var(--text-body-size)" }}>{meal.name}{spiceOf(meal)}</span>
                     <span className="small muted num">~{meal.macros.cal}kcal · ~{meal.macros.p}g P · {meal.effort}m</span>
@@ -988,7 +996,7 @@ export default function Bhojan() {
           {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={setDetail} FoodImg={FoodImg} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
         </main>
       </div>
-      <SwapModal /><DetailModal />
+      {SwapModal()}{DetailModal()}
       <nav className="tabbar" aria-label="Main">
         {nav.map(n => <button key={n.k} className="tab" aria-current={screen === n.k ? "page" : undefined} onClick={() => setScreen(n.k)}>
           <span className="tab-icon"><n.I size={20} strokeWidth={2.5} aria-hidden="true" /></span>

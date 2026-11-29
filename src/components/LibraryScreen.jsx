@@ -45,7 +45,7 @@ export default function LibraryScreen({
           const isD = disliked.includes(meal.id), isL = liked.includes(meal.id);
           return (<div key={meal.id} className="meal" style={{ alignItems: "center", opacity: isD ? 0.55 : 1 }}>
             <button className="meal-open" style={{ alignItems: "center" }} onClick={() => setDetail(meal)}>
-              <FoodImg src={meal.img} name={meal.name} style={{ width: 52, height: 52 }} />
+              <FoodImg meal={meal} style={{ width: 52, height: 52 }} />
               <span className="meal-body">
                 <span className="meal-name" style={{ display: "block", fontSize: "var(--text-body-size)" }}>{meal.name}{meal.tags.includes("spicy") ? " 🌶️🌶️🌶️" : meal.tags.includes("medium") ? " 🌶️🌶️" : meal.tags.includes("mild") ? " 🌶️" : ""}</span>
                 <span className="small muted num">~{meal.macros.cal}kcal · ~{meal.macros.p}g P · {meal.effort}m · {meal.region}</span>
