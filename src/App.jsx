@@ -850,7 +850,7 @@ export default function Bhojan() {
           </div>
           <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-8)" }}>
             {votes.map(v => (
-              <button key={v.l} className={`btn${v.I === ThumbsUp ? " btn--primary" : ""}`} style={{ flex: 1, paddingInline: "var(--space-2)" }} onClick={v.act}>
+              <button key={v.l} className={`btn${v.I === ThumbsUp ? " btn--primary" : ""}`} style={{ flex: 1, minWidth: 0, paddingInline: "var(--space-2)", gap: "var(--space-1)", letterSpacing: "0.08em" }} onClick={v.act}>
                 {v.I && <v.I size={18} strokeWidth={3} aria-hidden="true" />}{v.l}
               </button>
             ))}

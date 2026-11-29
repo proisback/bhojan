@@ -127,7 +127,7 @@ button, input, select { font: inherit; color: inherit; }
 .scallop-s:nth-child(even) { fill: var(--color-flour); }
 
 /* ═══ App shell ═══ */
-.app { min-height: 100vh; min-height: 100svh; }
+.app { min-height: 100vh; min-height: 100svh; overflow-x: clip; }
 .app-col { max-width: var(--app-max); margin: 0 auto; position: relative; }
 .screen { padding: var(--space-4) var(--space-4) calc(var(--nav-h) + var(--space-8)); }
 .screen-head { margin-bottom: var(--space-6); }
