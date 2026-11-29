@@ -1,4 +1,4 @@
-const CACHE = "bhojan-v1";
+const CACHE = "bhojan-v2";
 const SHELL = ["/", "/index.html", "/icon.svg", "/manifest.json"];
 
 self.addEventListener("install", (e) => {

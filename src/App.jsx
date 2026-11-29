@@ -477,9 +477,13 @@ function genGrocery(plan, servings = 6) {
 }
 
 // ═══ PERSISTENCE ═══
-const STORAGE_KEY = "bhojan_v1";
+// v2 resets every browser for launch: v1 copies could hold duplicated members
+// and plans that carry dead photo URLs, so they are discarded, not migrated.
+const STORAGE_KEY = "bhojan_v2";
+const OLD_STORAGE_KEYS = ["bhojan_v1"];
 function loadLocal() {
   try {
+    OLD_STORAGE_KEYS.forEach(k => localStorage.removeItem(k));
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const data = JSON.parse(raw);
