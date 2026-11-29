@@ -1,5 +1,7 @@
+import { RefreshCw } from "lucide-react";
+import { ScriptTitle } from "./Brand.jsx";
+
 export default function TodayScreen({
-  C,
   MT,
   familyName,
   syncStatus,
@@ -23,55 +25,66 @@ export default function TodayScreen({
   regen,
   MealCard,
 }) {
+  const dm = weekMacros.days[todayDs] || {};
   return (
-    <div style={{ padding: "14px 14px 100px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-        <div>
-          <h1 style={{ fontFamily: "'Outfit'", fontSize: 24, fontWeight: 900, color: C.brown, margin: "0 0 2px" }}>{familyName ? `${familyName}'s Kitchen` : "Today"} 🍲</h1>
-          <p style={{ color: C.brownL, fontSize: 12, margin: "0 0 12px" }}>{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}</p>
+    <div className="screen">
+      <div className="screen-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--space-3)" }}>
+        <div style={{ minWidth: 0 }}>
+          <ScriptTitle>{familyName ? `${familyName}'s Kitchen` : "Today"}</ScriptTitle>
+          <span className="label">{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}</span>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, paddingTop: 4 }}>
-          {syncStatus && <span style={{ fontSize: 9, color: syncStatus === "saved" ? C.green : syncStatus === "offline" ? C.red : C.brownL, fontWeight: 600 }}>{syncStatus === "saving" ? "Syncing..." : syncStatus === "saved" ? "Synced" : "Offline"}</span>}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "var(--space-2)", flexShrink: 0 }}>
           {user ? (
-            <button onClick={signOut} style={{ background: C.card, border: `1.5px solid ${C.border}`, borderRadius: 8, padding: "4px 8px", fontSize: 10, color: C.brownL, cursor: "pointer", fontWeight: 600 }}>Sign out</button>
+            <button className="btn btn--sm" onClick={signOut}>Sign out</button>
           ) : supabase ? (
-            <button onClick={signInWithGoogle} style={{ background: C.orangeL, border: `1.5px solid ${C.orange}`, borderRadius: 8, padding: "4px 8px", fontSize: 10, color: C.orange, cursor: "pointer", fontWeight: 600 }}>Sign in</button>
+            <button className="btn btn--sm" onClick={signInWithGoogle}>Sign in</button>
           ) : null}
+          <span role="status" className="small" style={{ fontWeight: 700, color: syncStatus === "offline" ? "var(--color-stamp)" : "var(--fg)" }}>
+            {syncStatus === "saving" ? "Syncing..." : syncStatus === "saved" ? "Synced" : syncStatus === "offline" ? "Offline" : ""}
+          </span>
         </div>
       </div>
-      <div style={{ background: C.card, borderRadius: 14, padding: 10, border: `1.5px solid ${C.border}`, marginBottom: 12 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-          <span style={{ fontSize: 12, fontWeight: 700, color: C.brownM }}>👥 Eating today: {eatCount}</span>
-          <button onClick={() => { setServings(eatCount); setGrocery(genGrocery(plan, eatCount)); }} style={{ fontSize: 10, color: C.orange, fontWeight: 600, background: C.orangeL, border: "none", borderRadius: 6, padding: "3px 8px", cursor: "pointer" }}>Update portions</button>
+
+      <section aria-labelledby="eating-label" style={{ marginBottom: "var(--space-6)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-3)", marginBottom: "var(--space-3)" }}>
+          <span className="label" id="eating-label">Eating today: <span className="num">{eatCount}</span></span>
+          <button className="btn btn--sm" onClick={() => { setServings(eatCount); setGrocery(genGrocery(plan, eatCount)); }}>Update portions</button>
         </div>
-        <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-          {members.map((m, i) => <button key={m.id} onClick={() => setEatingToday(p => ({ ...p, [m.id]: !p[m.id] }))}
-            style={{ padding: "4px 8px", borderRadius: 8, border: eatingToday[m.id] ? `1.5px solid ${C.green}` : `1.5px solid ${C.border}`, background: eatingToday[m.id] ? "#E8F5E9" : C.card, fontSize: 11, fontWeight: 600, cursor: "pointer", color: eatingToday[m.id] ? C.green : C.brownL }}>
-            {["👩", "👨", "👴", "👵", "👦", "👧", "👶", "🧑"][i % 8]} {m.name || `P${i + 1}`}
+        <div className="chips">
+          {members.map((m, i) => <button key={m.id} className="chip" aria-pressed={!!eatingToday[m.id]} onClick={() => setEatingToday(p => ({ ...p, [m.id]: !p[m.id] }))}>
+            {m.name || `P${i + 1}`}
           </button>)}
         </div>
-      </div>
-      {todayFest && <div style={{ background: todayFest.type === "fast" ? "#FFF3E0" : "#E8F5E9", borderRadius: 12, padding: "8px 12px", marginBottom: 12, border: todayFest.type === "fast" ? "1.5px solid #FFB74D" : "1.5px solid #81C784", fontSize: 12, fontWeight: 600, color: C.brown }}>
-        {todayFest.type === "fast" ? "🪔" : "🎉"} {todayFest.name}
-      </div>}
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      </section>
+
+      {todayFest && <p style={{ margin: "0 0 var(--space-4)" }}><span className={`badge${todayFest.type === "fast" ? " badge--warm" : ""}`}>{todayFest.name}</span></p>}
+
+      <div>
         {MT.map(mt => <MealCard key={mt} meal={todayPlan?.[mt]} ds={todayDs} mt={mt} />)}
       </div>
-      {hasBaby && <div style={{ marginTop: 12, background: "linear-gradient(135deg,#F3E5F5,#E1BEE7)", borderRadius: 14, padding: 12, border: "1.5px solid #CE93D8", fontSize: 12, color: "#6A1B9A", lineHeight: 1.5 }}>
-        <b>👶 Baby Meals:</b> 🌅 Ragi porridge + banana · ☀️ Khichdi mash · 🌙 Curd rice + steamed veggies
-      </div>}
-      <div style={{ marginTop: 12, background: C.card, borderRadius: 14, padding: 12, border: `1.5px solid ${C.border}` }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: C.brownM, marginBottom: 6 }}>📊 Today's Nutrition</div>
-        <div style={{ display: "flex", gap: 4 }}>
-          {[{ l: "Cal", v: weekMacros.days[todayDs]?.cal || 0, c: "#FF6F00" }, { l: "Protein", v: weekMacros.days[todayDs]?.p || 0, c: "#2E7D32", u: "g" }, { l: "Carbs", v: weekMacros.days[todayDs]?.c || 0, c: "#1565C0", u: "g" }, { l: "Fiber", v: weekMacros.days[todayDs]?.fb || 0, c: "#6A1B9A", u: "g" }].map(x => (
-            <div key={x.l} style={{ flex: 1, textAlign: "center", background: "#F8F4EE", borderRadius: 8, padding: "6px 2px" }}>
-              <div style={{ fontWeight: 800, fontSize: 15, color: x.c, fontFamily: "'Outfit'" }}>{x.v}{x.u || ""}</div>
-              <div style={{ fontSize: 9, color: C.brownL }}>{x.l}</div>
+
+      {hasBaby && <section className="band band--flour" aria-labelledby="baby-label" style={{ marginTop: "var(--space-6)" }}>
+        <h2 className="label" id="baby-label" style={{ margin: "0 0 var(--space-2)" }}>Baby Meals</h2>
+        <ul className="menu-list">
+          {[["Breakfast", "Ragi porridge + banana"], ["Lunch", "Khichdi mash"], ["Dinner", "Curd rice + steamed veggies"]].map(([t, v]) => (
+            <li key={t} className="menu-line"><span className="small muted">{t}</span><span className="leader" aria-hidden="true" /><span className="menu-value" style={{ whiteSpace: "normal" }}>{v}</span></li>
+          ))}
+        </ul>
+      </section>}
+
+      <section className="band band--navy on-navy" aria-labelledby="today-nutrition" style={{ marginTop: hasBaby ? 0 : "var(--space-6)" }}>
+        <h2 className="label muted" id="today-nutrition" style={{ margin: "0 0 var(--space-4)" }}>Today's Nutrition</h2>
+        <dl className="stats" style={{ gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--space-3)" }}>
+          {[{ l: "Cal", v: dm.cal || 0 }, { l: "Protein", v: dm.p || 0, u: "g" }, { l: "Carbs", v: dm.c || 0, u: "g" }, { l: "Fiber", v: dm.fb || 0, u: "g" }].map(x => (
+            <div key={x.l} className="stat">
+              <dt className="small muted">{x.l}</dt>
+              <dd>{x.v}{x.u || ""}</dd>
             </div>
           ))}
-        </div>
-      </div>
-      <button onClick={regen} style={{ marginTop: 14, width: "100%", background: `linear-gradient(135deg,${C.orange},#E8913A)`, color: "white", border: "none", borderRadius: 12, padding: "13px", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit'" }}>🔄 Regenerate Week</button>
+        </dl>
+      </section>
+
+      <button className="btn btn--primary btn--block" style={{ marginTop: "var(--space-8)" }} onClick={regen}><RefreshCw size={18} strokeWidth={3} aria-hidden="true" /> Regenerate Week</button>
     </div>
   );
 }

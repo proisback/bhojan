@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { ThumbsDown, ThumbsUp } from "lucide-react";
+import { ScriptTitle } from "./Brand.jsx";
 
 export default function LibraryScreen({
-  C,
   DB,
   disliked,
   setDisliked,
@@ -18,30 +19,38 @@ export default function LibraryScreen({
     return true;
   });
   return (
-    <div style={{ padding: "14px 14px 100px" }}>
-      <h2 style={{ fontFamily: "'Outfit'", fontSize: 20, fontWeight: 800, color: C.brown, margin: "0 0 8px" }}>Meal Library</h2>
-      <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search..."
-        style={{ width: "100%", padding: "9px 12px", borderRadius: 10, border: `2px solid ${C.border}`, fontSize: 13, outline: "none", boxSizing: "border-box", background: C.card, marginBottom: 8 }} />
-      <div style={{ display: "flex", gap: 4, marginBottom: 10, overflowX: "auto" }}>
-        {[{ k: "all", l: "All" }, { k: "breakfast", l: "🌅 B" }, { k: "lunch", l: "☀️ L" }, { k: "dinner", l: "🌙 D" }].map(f => (
-          <button key={f.k} onClick={() => setFt(f.k)} style={{ padding: "5px 10px", borderRadius: 7, border: ft === f.k ? `2px solid ${C.orange}` : `2px solid ${C.border}`, background: ft === f.k ? C.orangeL : C.card, fontSize: 11, fontWeight: 600, cursor: "pointer", color: ft === f.k ? C.orange : C.brownL }}>{f.l}</button>
+    <div className="screen">
+      <div className="screen-head">
+        <ScriptTitle>Meal Library</ScriptTitle>
+      </div>
+      <label className="field" style={{ marginBottom: "var(--space-4)" }}>
+        <span className="label">Search</span>
+        <input className="field-input" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search..." />
+      </label>
+      <div className="seg" role="group" aria-label="Meal type" style={{ marginBottom: "var(--space-4)" }}>
+        {[{ k: "all", l: "All" }, { k: "breakfast", l: "Breakfast" }, { k: "lunch", l: "Lunch" }, { k: "dinner", l: "Dinner" }].map(f => (
+          <button key={f.k} className="seg-opt" aria-pressed={ft === f.k} onClick={() => setFt(f.k)}>{f.l}</button>
         ))}
       </div>
-      <p style={{ fontSize: 10, color: C.brownL, marginBottom: 8 }}>{filtered.length} meals · 100% Vegetarian</p>
-      {filtered.map(meal => {
-        const isD = disliked.includes(meal.id);
-        return (<div key={meal.id} onClick={() => setDetail(meal)} style={{ display: "flex", alignItems: "center", background: C.card, borderRadius: 12, border: `1.5px solid ${C.border}`, overflow: "hidden", cursor: "pointer", marginBottom: 6, opacity: isD ? 0.4 : 1 }}>
-          <FoodImg src={meal.img} name={meal.name} style={{ width: 50, height: 50, flexShrink: 0 }} />
-          <div style={{ flex: 1, padding: "6px 8px", minWidth: 0 }}>
-            <div style={{ fontWeight: 600, color: C.brown, fontSize: 12 }}>{meal.name}{meal.tags.includes("spicy") ? " 🌶️🌶️🌶️" : meal.tags.includes("medium") ? " 🌶️🌶️" : meal.tags.includes("mild") ? " 🌶️" : ""}</div>
-            <div style={{ fontSize: 10, color: C.brownL }}>{meal.macros.cal}kcal · {meal.macros.p}g P · {meal.effort}m · {meal.region}</div>
-          </div>
-          <div style={{ display: "flex", gap: 2, padding: 4 }}>
-            <button onClick={e => { e.stopPropagation(); setLiked(p => p.includes(meal.id) ? p.filter(x => x !== meal.id) : [...p, meal.id]); }} style={{ width: 26, height: 26, borderRadius: 7, background: liked.includes(meal.id) ? "#E8F5E9" : "transparent", border: "none", cursor: "pointer", fontSize: 13 }}>👍</button>
-            <button onClick={e => { e.stopPropagation(); setDisliked(p => p.includes(meal.id) ? p.filter(x => x !== meal.id) : [...p, meal.id]); }} style={{ width: 26, height: 26, borderRadius: 7, background: isD ? "#FFEBEE" : "transparent", border: "none", cursor: "pointer", fontSize: 13 }}>👎</button>
-          </div>
-        </div>);
-      })}
+      <p className="label num" role="status" style={{ margin: "0 0 var(--space-2)" }}>{filtered.length} meals · 100% Vegetarian</p>
+      <div>
+        {filtered.map(meal => {
+          const isD = disliked.includes(meal.id), isL = liked.includes(meal.id);
+          return (<div key={meal.id} className="meal" style={{ alignItems: "center", opacity: isD ? 0.55 : 1 }}>
+            <button className="meal-open" style={{ alignItems: "center" }} onClick={() => setDetail(meal)}>
+              <FoodImg src={meal.img} name={meal.name} style={{ width: 52, height: 52 }} />
+              <span className="meal-body">
+                <span className="meal-name" style={{ display: "block", fontSize: "var(--text-body-size)" }}>{meal.name}{meal.tags.includes("spicy") ? " 🌶️🌶️🌶️" : meal.tags.includes("medium") ? " 🌶️🌶️" : meal.tags.includes("mild") ? " 🌶️" : ""}</span>
+                <span className="small muted num">{meal.macros.cal}kcal · {meal.macros.p}g P · {meal.effort}m · {meal.region}</span>
+              </span>
+            </button>
+            <div style={{ display: "flex", gap: "var(--space-2)", flexShrink: 0 }}>
+              <button className="btn btn--icon btn--sm" aria-pressed={isL} aria-label={`Like ${meal.name}`} onClick={() => setLiked(p => p.includes(meal.id) ? p.filter(x => x !== meal.id) : [...p, meal.id])}><ThumbsUp size={18} strokeWidth={2.75} aria-hidden="true" /></button>
+              <button className="btn btn--icon btn--sm" aria-pressed={isD} aria-label={`Dislike ${meal.name}`} onClick={() => setDisliked(p => p.includes(meal.id) ? p.filter(x => x !== meal.id) : [...p, meal.id])}><ThumbsDown size={18} strokeWidth={2.75} aria-hidden="true" /></button>
+            </div>
+          </div>);
+        })}
+      </div>
     </div>
   );
 }

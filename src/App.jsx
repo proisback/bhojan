@@ -7,6 +7,8 @@ import WeekScreen from "./components/WeekScreen.jsx";
 import AnalyticsScreen from "./components/AnalyticsScreen.jsx";
 import LibraryScreen from "./components/LibraryScreen.jsx";
 import ReviewScreen from "./components/ReviewScreen.jsx";
+import { Awning, ScriptTitle, Bowl } from "./components/Brand.jsx";
+import { House, CalendarDays, ShoppingBasket, HeartPulse, BookOpen, ClipboardCheck, RefreshCw, Lock, Pin, X, ArrowRight, ArrowLeft, ThumbsUp, ThumbsDown, Plus } from "lucide-react";
 
 // ═════════════════════════════════════════════════════════════
 // BHOJAN v3 — Indian Vegetarian Family Meal Planner
@@ -690,23 +692,22 @@ export default function Bhojan() {
   const tasteMeals = useMemo(() => shuf(DB).slice(0, 20), []);
 
   // ── FallbackImg ──
-  const FoodImg = ({ src, name, style: s }) => {
+  const FoodImg = ({ src, name, style: s, className = "postcard" }) => {
     const [err, setErr] = useState(false);
-    const vis = { paratha: "🫓", rice: "🍚", dal: "🥣", paneer: "🧀", sabzi: "🥬", dosa: "🫓", biryani: "🍛", noodle: "🍜", pasta: "🍝", soup: "🍲", wrap: "🌯", idli: "⚪", khichdi: "🍲", puri: "🫓", default: "🍽️" };
-    const em = (() => { const n = (name || "").toLowerCase(); for (const [k, v] of Object.entries(vis)) if (n.includes(k)) return v; return vis.default; })();
-    const grad = "linear-gradient(135deg,#FFE8C2,#FFDAA0)";
-    if (err) return <div style={{ ...s, background: grad, display: "flex", alignItems: "center", justifyContent: "center", fontSize: s?.height > 80 ? 48 : 28 }}>{em}</div>;
-    return <img src={src} alt={name} onError={() => setErr(true)} style={{ ...s, objectFit: "cover" }} loading="lazy" />;
+    if (err || !src) return <div className={`${className} placeholder`} style={s} role="img" aria-label={name}><Bowl /></div>;
+    return <img className={className} src={src} alt={name} onError={() => setErr(true)} style={{ ...s, objectFit: "cover" }} loading="lazy" />;
   };
+
+  const spiceOf = m => m.tags.includes("spicy") ? " 🌶️🌶️🌶️" : m.tags.includes("medium") ? " 🌶️🌶️" : m.tags.includes("mild") ? " 🌶️" : "";
 
   // ═══ AUTH LOADING ═══
   if (authLoading) {
     return (
-      <div style={{ fontFamily: "'Source Sans 3',sans-serif", minHeight: "100vh", background: C.bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        
-        <div style={{ textAlign: "center" }}>
-          <div style={{ fontSize: 48, marginBottom: 8 }}>🍲</div>
-          <div style={{ fontFamily: "'Outfit'", fontSize: 20, fontWeight: 700, color: C.brown }}>Loading...</div>
+      <div className="app">
+        <Awning />
+        <div className="center-screen" role="status">
+          <p className="script script--lg"><span className="paint" style={{ display: "inline-block" }}>Bhojan</span></p>
+          <p className="lede" style={{ marginTop: "var(--space-4)" }}>Loading...</p>
         </div>
       </div>
     );
@@ -715,117 +716,111 @@ export default function Bhojan() {
   // ═══ LOGIN SCREEN (only when Supabase is configured) ═══
   if (supabase && !user && step === "onboard" && !skipLogin) {
     return (
-      <div style={{ fontFamily: "'Source Sans 3',sans-serif", minHeight: "100vh", background: C.bg, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-        
-        <div style={{ textAlign: "center", maxWidth: 360 }}>
-          <div style={{ fontSize: 64, marginBottom: 8 }}>🍲</div>
-          <h1 style={{ fontFamily: "'Outfit'", fontSize: 36, fontWeight: 900, color: C.brown, margin: "0 0 4px", letterSpacing: "-0.03em" }}>Bhojan</h1>
-          <p style={{ color: C.brownL, fontSize: 14, margin: "0 0 32px" }}>Your family's weekly meal planner</p>
-          <button onClick={signInWithGoogle} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, width: "100%", padding: "14px 20px", borderRadius: 14, border: `2px solid ${C.border}`, background: C.card, fontSize: 15, fontWeight: 600, cursor: "pointer", color: C.brown, fontFamily: "'Source Sans 3'" }}>
-            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-            Sign in with Google
-          </button>
-          <p style={{ color: C.brownL, fontSize: 11, marginTop: 16 }}>Your meal plans sync across devices</p>
-          <button onClick={() => setSkipLogin(true)} style={{ marginTop: 12, background: "none", border: "none", color: C.brownL, fontSize: 12, cursor: "pointer", textDecoration: "underline" }}>Continue without signing in</button>
-        </div>
+      <div className="app">
+        <Awning />
+        <main className="center-screen">
+          <div style={{ maxWidth: 360, width: "100%" }}>
+            <ScriptTitle>Bhojan</ScriptTitle>
+            <p className="lede" style={{ margin: "var(--space-4) 0 var(--space-8)" }}>Your family's weekly meal planner</p>
+            <button className="btn btn--block" onClick={signInWithGoogle}>
+              <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+              Sign in with Google
+            </button>
+            <p className="small muted" style={{ marginTop: "var(--space-4)" }}>Your meal plans sync across devices</p>
+            <button className="link" onClick={() => setSkipLogin(true)}>Continue without signing in</button>
+          </div>
+        </main>
       </div>
     );
   }
 
-  // ═══ ONBOARDING (5 steps, ~5 min) ═══
+  // ═══ ONBOARDING (2 steps, then taste test) ═══
   if (step === "onboard") {
-    const regions = ["North", "South", "West", "Fusion"];
+    const fieldGap = { marginBottom: "var(--space-8)" };
     return (
-      <div style={{ fontFamily: "'Source Sans 3',sans-serif", minHeight: "100vh", background: C.bg, padding: 20, maxWidth: 440, margin: "0 auto" }}>
-        
-        <style>{`@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}`}</style>
+      <div className="app">
+        <Awning />
+        <main className="app-col screen" style={{ paddingBottom: "var(--space-12)" }}>
+          <div className="steps" aria-label={`Step ${obStep + 1} of 4`} role="img" style={{ marginBottom: "var(--space-8)" }}>
+            {[0, 1, 2, 3].map(i => <span key={i} data-on={i <= obStep} />)}
+          </div>
 
-        {/* Progress */}
-        <div style={{ display: "flex", gap: 4, marginBottom: 24 }}>
-          {[0, 1, 2, 3].map(i => <div key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i <= obStep ? C.orange : C.border, transition: "0.3s" }} />)}
-        </div>
-
-        {obStep === 0 && (
-          <div style={{ animation: "fadeIn 0.4s ease" }}>
-            <div style={{ textAlign: "center", marginBottom: 28 }}>
-              <div style={{ fontSize: 52, marginBottom: 6 }}>🍲</div>
-              <h1 style={{ fontFamily: "'Outfit'", fontSize: 30, fontWeight: 900, color: C.brown, margin: "0 0 4px", letterSpacing: "-0.03em" }}>Bhojan</h1>
-              <p style={{ color: C.brownL, fontSize: 14 }}>Your week's meals, decided in 60 seconds.</p>
-            </div>
-            <label style={{ display: "block", marginBottom: 16 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: C.brownM }}>Family Name</span>
-              <input value={familyName} onChange={e => setFamilyName(e.target.value)} placeholder="e.g., Sharma Parivar"
-                style={{ width: "100%", padding: "12px 14px", borderRadius: 12, border: `2px solid ${C.border}`, fontSize: 15, fontFamily: "'Source Sans 3'", outline: "none", boxSizing: "border-box", background: C.card, marginTop: 4 }} />
-            </label>
-            <div style={{ marginBottom: 16 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: C.brownM }}>Family Members</span>
-                <button onClick={() => setMembers(p => [...p, { id: Date.now(), name: "", role: "" }])} style={{ background: C.orangeL, border: "none", borderRadius: 6, padding: "3px 10px", fontSize: 11, fontWeight: 700, color: C.orange, cursor: "pointer" }}>+ Add</button>
+          {obStep === 0 && (
+            <div className="enter">
+              <div className="screen-head">
+                <ScriptTitle>Bhojan</ScriptTitle>
+                <p className="lede" style={{ marginTop: "var(--space-3)" }}>Your week's meals, decided in 60 seconds.</p>
               </div>
-              {members.map((m, i) => (
-                <div key={m.id} style={{ display: "flex", gap: 6, alignItems: "center", marginBottom: 6 }}>
-                  <span style={{ fontSize: 20 }}>{["👩", "👨", "👴", "👵", "👦", "👧", "👶", "🧑"][i % 8]}</span>
-                  <input value={m.name} onChange={e => setMembers(p => p.map(x => x.id === m.id ? { ...x, name: e.target.value } : x))} placeholder="Name"
-                    style={{ flex: 1, padding: "8px 10px", borderRadius: 8, border: `1.5px solid ${C.border}`, fontSize: 13, outline: "none", background: C.card }} />
-                  {members.length > 2 && <button onClick={() => setMembers(p => p.filter(x => x.id !== m.id))} style={{ background: "none", border: "none", fontSize: 14, cursor: "pointer", color: "#ccc" }}>✕</button>}
+              <label className="field" style={fieldGap}>
+                <span className="label">Family Name</span>
+                <input className="field-input" value={familyName} onChange={e => setFamilyName(e.target.value)} placeholder="e.g., Sharma Parivar" />
+              </label>
+              <div role="group" aria-labelledby="members-label" style={fieldGap}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span className="label" id="members-label">Family Members</span>
+                  <button className="btn btn--sm" onClick={() => setMembers(p => [...p, { id: Date.now(), name: "", role: "" }])}><Plus size={16} strokeWidth={3} aria-hidden="true" /> Add</button>
                 </div>
-              ))}
-            </div>
-            <div style={{ display: "flex", gap: 10, marginBottom: 16, alignItems: "center" }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: C.brownM }}>Default servings:</span>
-              <div style={{ display: "flex", gap: 4 }}>
-                {[3, 4, 5, 6, 7, 8].map(n => (
-                  <button key={n} onClick={() => setServings(n)} style={{ width: 36, height: 36, borderRadius: 8, border: servings === n ? `2px solid ${C.orange}` : `2px solid ${C.border}`, background: servings === n ? C.orangeL : C.card, fontSize: 15, fontWeight: 700, cursor: "pointer", color: servings === n ? C.orange : C.brownL }}>{n}</button>
+                {members.map((m, i) => (
+                  <div key={m.id} style={{ display: "flex", gap: "var(--space-3)", alignItems: "flex-end" }}>
+                    <input className="field-input" aria-label={`Member ${i + 1} name`} value={m.name} onChange={e => setMembers(p => p.map(x => x.id === m.id ? { ...x, name: e.target.value } : x))} placeholder="Name" style={{ flex: 1 }} />
+                    {members.length > 2 && <button className="btn btn--icon btn--sm" aria-label={`Remove member ${i + 1}`} onClick={() => setMembers(p => p.filter(x => x.id !== m.id))}><X size={18} strokeWidth={3} aria-hidden="true" /></button>}
+                  </div>
                 ))}
               </div>
+              <div style={fieldGap}>
+                <span className="label" id="servings-label" style={{ display: "block", marginBottom: "var(--space-2)" }}>Default servings</span>
+                <div className="seg" role="radiogroup" aria-labelledby="servings-label">
+                  {[3, 4, 5, 6, 7, 8].map(n => (
+                    <button key={n} role="radio" aria-checked={servings === n} className="seg-opt num" onClick={() => setServings(n)}>{n}</button>
+                  ))}
+                </div>
+              </div>
+              <button role="switch" aria-checked={hasBaby} className="switch-row" onClick={() => setHasBaby(!hasBaby)} style={fieldGap}>
+                <span style={{ flex: 1 }}>Baby/toddler under 3</span>
+                <span className="switch" aria-hidden="true" />
+              </button>
+              <button className="btn btn--primary btn--block" onClick={() => setObStep(1)}>Next: Cuisine Preferences <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
             </div>
-            <label style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", borderRadius: 10, border: `1.5px solid ${hasBaby ? C.orange : C.border}`, background: hasBaby ? C.orangeL : C.card, cursor: "pointer", marginBottom: 20 }} onClick={() => setHasBaby(!hasBaby)}>
-              <span style={{ fontSize: 20 }}>👶</span>
-              <span style={{ flex: 1, fontSize: 13, fontWeight: 500, color: C.brownM }}>Baby/toddler under 3</span>
-              <div style={{ width: 38, height: 20, borderRadius: 10, background: hasBaby ? C.orange : "#D4C5B0", position: "relative", transition: "0.3s" }}><div style={{ position: "absolute", top: 2, left: hasBaby ? 20 : 2, width: 16, height: 16, borderRadius: 8, background: "white", transition: "0.3s" }} /></div>
-            </label>
-            <button onClick={() => setObStep(1)} style={{ width: "100%", background: `linear-gradient(135deg,${C.orange},#E8913A)`, color: "white", border: "none", borderRadius: 14, padding: "14px", fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit'" }}>Next → Cuisine Preferences</button>
-          </div>
-        )}
+          )}
 
-        {obStep === 1 && (
-          <div style={{ animation: "fadeIn 0.4s ease" }}>
-            <h2 style={{ fontFamily: "'Outfit'", fontSize: 22, fontWeight: 800, color: C.brown, margin: "0 0 6px" }}>Which cuisines do you enjoy?</h2>
-            <p style={{ fontSize: 13, color: C.brownL, margin: "0 0 20px" }}>Pick all that apply. This helps us suggest meals you'll love.</p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 24 }}>
-              {[{ k: "North", em: "🫓", eg: "Paratha, Dal Makhani, Chole" }, { k: "South", em: "🫓", eg: "Dosa, Sambhar, Rasam" }, { k: "West", em: "🥘", eg: "Dhokla, Pav Bhaji, Misal" }, { k: "Fusion", em: "🍝", eg: "Pasta, Noodles, Wraps" }].map(r => (
-                <button key={r.k} onClick={() => setPrefs(p => ({ ...p, regions: p.regions.includes(r.k) ? p.regions.filter(x => x !== r.k) : [...p.regions, r.k] }))}
-                  style={{ padding: 14, borderRadius: 14, border: prefs.regions.includes(r.k) ? `2px solid ${C.orange}` : `2px solid ${C.border}`, background: prefs.regions.includes(r.k) ? C.orangeL : C.card, cursor: "pointer", textAlign: "left" }}>
-                  <div style={{ fontSize: 28, marginBottom: 4 }}>{r.em}</div>
-                  <div style={{ fontWeight: 700, color: C.brown, fontSize: 15 }}>{r.k} Indian</div>
-                  <div style={{ fontSize: 11, color: C.brownL }}>{r.eg}</div>
-                </button>
-              ))}
-            </div>
-            <div style={{ marginBottom: 24 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: C.brownM, display: "block", marginBottom: 8 }}>Spice Level</span>
-              <div style={{ display: "flex", gap: 6 }}>
-                {[{ k: "mild", l: "🌶️ Mild" }, { k: "medium", l: "🌶️🌶️ Medium" }, { k: "spicy", l: "🌶️🌶️🌶️ Spicy" }].map(s => (
-                  <button key={s.k} onClick={() => setPrefs(p => ({ ...p, spice: s.k }))}
-                    style={{ flex: 1, padding: "10px", borderRadius: 10, border: prefs.spice === s.k ? `2px solid ${C.orange}` : `2px solid ${C.border}`, background: prefs.spice === s.k ? C.orangeL : C.card, fontSize: 12, fontWeight: 600, cursor: "pointer", color: prefs.spice === s.k ? C.orange : C.brownL }}>{s.l}</button>
+          {obStep === 1 && (
+            <div className="enter">
+              <div className="screen-head">
+                <ScriptTitle as="h2">Which cuisines?</ScriptTitle>
+                <p className="lede" style={{ marginTop: "var(--space-3)" }}>Pick all that apply. This helps us suggest meals you'll love.</p>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-3)", ...fieldGap }}>
+                {[{ k: "North", eg: "Paratha, Dal Makhani, Chole" }, { k: "South", eg: "Dosa, Sambhar, Rasam" }, { k: "West", eg: "Dhokla, Pav Bhaji, Misal" }, { k: "Fusion", eg: "Pasta, Noodles, Wraps" }].map(r => (
+                  <button key={r.k} className="chip" aria-pressed={prefs.regions.includes(r.k)} style={{ textAlign: "left", padding: "var(--space-3)" }}
+                    onClick={() => setPrefs(p => ({ ...p, regions: p.regions.includes(r.k) ? p.regions.filter(x => x !== r.k) : [...p.regions, r.k] }))}>
+                    <span style={{ display: "block", fontSize: "var(--text-body-size)" }}>{r.k} Indian</span>
+                    <span className="small" style={{ display: "block", fontWeight: 400 }}>{r.eg}</span>
+                  </button>
                 ))}
               </div>
-            </div>
-            <div style={{ marginBottom: 24 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: C.brownM, display: "block", marginBottom: 8 }}>Weekday cooking time (per meal)</span>
-              <div style={{ display: "flex", gap: 6 }}>
-                {[{ k: 20, l: "⚡ Under 20 min" }, { k: 35, l: "🕐 Under 35 min" }, { k: 60, l: "👩‍🍳 No limit" }].map(t => (
-                  <button key={t.k} onClick={() => setPrefs(p => ({ ...p, maxEffort: t.k }))}
-                    style={{ flex: 1, padding: "10px", borderRadius: 10, border: prefs.maxEffort === t.k ? `2px solid ${C.orange}` : `2px solid ${C.border}`, background: prefs.maxEffort === t.k ? C.orangeL : C.card, fontSize: 11, fontWeight: 600, cursor: "pointer", color: prefs.maxEffort === t.k ? C.orange : C.brownL }}>{t.l}</button>
-                ))}
+              <div style={fieldGap}>
+                <span className="label" id="spice-label" style={{ display: "block", marginBottom: "var(--space-2)" }}>Spice Level</span>
+                <div className="seg" role="radiogroup" aria-labelledby="spice-label">
+                  {[{ k: "mild", l: "🌶️ Mild" }, { k: "medium", l: "🌶️🌶️ Medium" }, { k: "spicy", l: "🌶️🌶️🌶️ Spicy" }].map(s => (
+                    <button key={s.k} role="radio" aria-checked={prefs.spice === s.k} className="seg-opt" onClick={() => setPrefs(p => ({ ...p, spice: s.k }))}>{s.l}</button>
+                  ))}
+                </div>
+              </div>
+              <div style={fieldGap}>
+                <span className="label" id="time-label" style={{ display: "block", marginBottom: "var(--space-2)" }}>Weekday cooking time (per meal)</span>
+                <div className="seg" role="radiogroup" aria-labelledby="time-label">
+                  {[{ k: 20, l: "Under 20 min" }, { k: 35, l: "Under 35 min" }, { k: 60, l: "No limit" }].map(t => (
+                    <button key={t.k} role="radio" aria-checked={prefs.maxEffort === t.k} className="seg-opt" onClick={() => setPrefs(p => ({ ...p, maxEffort: t.k }))}>{t.l}</button>
+                  ))}
+                </div>
+              </div>
+              <div style={{ display: "flex", gap: "var(--space-3)" }}>
+                <button className="btn" style={{ flex: 1 }} onClick={() => setObStep(0)}><ArrowLeft size={18} strokeWidth={3} aria-hidden="true" /> Back</button>
+                <button className="btn btn--primary" style={{ flex: 2 }} onClick={() => setStep("taste")}>Next: Taste Test <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
               </div>
             </div>
-            <div style={{ display: "flex", gap: 8 }}>
-              <button onClick={() => setObStep(0)} style={{ flex: 1, padding: "14px", borderRadius: 14, border: `2px solid ${C.border}`, background: C.card, fontSize: 14, fontWeight: 600, cursor: "pointer", color: C.brownL }}>← Back</button>
-              <button onClick={() => setStep("taste")} style={{ flex: 2, background: `linear-gradient(135deg,${C.orange},#E8913A)`, color: "white", border: "none", borderRadius: 14, padding: "14px", fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "'Outfit'" }}>Next → Taste Test 🎯</button>
-            </div>
-          </div>
-        )}
+          )}
+        </main>
       </div>
     );
   }
@@ -834,32 +829,36 @@ export default function Bhojan() {
   if (step === "taste") {
     const meal = tasteMeals[tasteIdx];
     if (!meal || tasteIdx >= tasteMeals.length) { setStep("main"); return null; }
+    const votes = [
+      { l: "Dislike", I: ThumbsDown, act: () => { setDisliked(p => [...p, meal.id]); setTasteIdx(i => i + 1); } },
+      { l: "Neutral", I: null, act: () => setTasteIdx(i => i + 1) },
+      { l: "Like", I: ThumbsUp, act: () => { setLiked(p => [...p, meal.id]); setTasteIdx(i => i + 1); } },
+    ];
     return (
-      <div style={{ fontFamily: "'Source Sans 3',sans-serif", minHeight: "100vh", background: C.bg, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 20 }}>
-        
-        <style>{`@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}`}</style>
-        <p style={{ fontSize: 12, color: C.brownL, fontWeight: 600, marginBottom: 6 }}>{tasteIdx + 1}/{tasteMeals.length} — Like, Neutral, or Dislike</p>
-        <div style={{ width: "100%", maxWidth: 360, height: 4, borderRadius: 2, background: C.border, marginBottom: 20, overflow: "hidden" }}>
-          <div style={{ width: `${((tasteIdx + 1) / tasteMeals.length) * 100}%`, height: "100%", background: C.orange, borderRadius: 2, transition: "0.3s" }} />
-        </div>
-        <div key={meal.id} style={{ animation: "slideIn 0.3s ease", width: "100%", maxWidth: 360, borderRadius: 20, overflow: "hidden", boxShadow: "0 6px 30px rgba(0,0,0,0.08)", border: `1.5px solid ${C.border}` }}>
-          <FoodImg src={meal.img} name={meal.name} style={{ width: "100%", height: 180, display: "block" }} />
-          <div style={{ padding: 16, background: C.card }}>
-            <h2 style={{ fontFamily: "'Outfit'", fontSize: 20, fontWeight: 800, color: C.brown, margin: "0 0 2px" }}>{meal.name}{meal.tags.includes("spicy") ? " 🌶️🌶️🌶️" : meal.tags.includes("medium") ? " 🌶️🌶️" : meal.tags.includes("mild") ? " 🌶️" : ""}</h2>
-            <p style={{ fontSize: 12, color: C.brownL, margin: 0 }}>{meal.region} · {meal.effort} min · {meal.macros.cal} kcal · {meal.macros.p}g protein</p>
-            {meal.combo?.length > 0 && <p style={{ fontSize: 11, color: C.brownM, margin: "4px 0 0" }}>+ {meal.combo.join(", ")}</p>}
+      <div className="app">
+        <Awning />
+        <main className="app-col screen" style={{ paddingBottom: "var(--space-12)" }}>
+          <p className="label" style={{ margin: "0 0 var(--space-2)" }}>{tasteIdx + 1}/{tasteMeals.length}: Like, Neutral, or Dislike</p>
+          <div className="rail" role="progressbar" aria-valuemin={0} aria-valuemax={tasteMeals.length} aria-valuenow={tasteIdx + 1} aria-label="Taste test progress" style={{ marginBottom: "var(--space-6)" }}>
+            <div className="rail-fill" style={{ transform: `scaleX(${(tasteIdx + 1) / tasteMeals.length})` }} />
           </div>
-        </div>
-        <div style={{ display: "flex", gap: 10, marginTop: 20, width: "100%", maxWidth: 360 }}>
-          {[{ em: "👎", act: () => { setDisliked(p => [...p, meal.id]); setTasteIdx(i => i + 1); }, bg: "#FFF5F5", bc: "#FFCDD2" },
-          { em: "😐", act: () => setTasteIdx(i => i + 1), bg: C.card, bc: C.border },
-          { em: "👍", act: () => { setLiked(p => [...p, meal.id]); setTasteIdx(i => i + 1); }, bg: "#F1F8E9", bc: "#C8E6C9" }
-          ].map((b, i) => (
-            <button key={i} onClick={b.act} style={{ flex: 1, padding: 14, borderRadius: 14, border: `2px solid ${b.bc}`, background: b.bg, fontSize: 24, cursor: "pointer", transition: "transform 0.15s" }}
-              onMouseDown={e => e.target.style.transform = "scale(0.93)"} onMouseUp={e => e.target.style.transform = "scale(1)"}>{b.em}</button>
-          ))}
-        </div>
-        <button onClick={() => setStep("main")} style={{ marginTop: 14, background: "none", border: "none", color: C.brownL, fontSize: 12, cursor: "pointer", textDecoration: "underline" }}>Skip → Generate my plan</button>
+          <div key={meal.id} className="slide-in">
+            <FoodImg className="postcard postcard--wide" src={meal.img} name={meal.name} style={{ height: 220 }} />
+            <h2 className="title" style={{ marginTop: "var(--space-6)" }}>{meal.name}{spiceOf(meal)}</h2>
+            <p className="small muted" style={{ margin: "var(--space-1) 0 0" }}>{meal.region} · {meal.effort} min · {meal.macros.cal} kcal · {meal.macros.p}g protein</p>
+            {meal.combo?.length > 0 && <p className="small" style={{ margin: "var(--space-1) 0 0" }}>+ {meal.combo.join(", ")}</p>}
+          </div>
+          <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-8)" }}>
+            {votes.map(v => (
+              <button key={v.l} className={`btn${v.l === "Like" ? " btn--primary" : ""}`} style={{ flex: 1, paddingInline: "var(--space-2)" }} onClick={v.act}>
+                {v.I && <v.I size={18} strokeWidth={3} aria-hidden="true" />}{v.l}
+              </button>
+            ))}
+          </div>
+          <div style={{ textAlign: "center", marginTop: "var(--space-4)" }}>
+            <button className="link" onClick={() => setStep("main")}>Skip: Generate my plan</button>
+          </div>
+        </main>
       </div>
     );
   }
@@ -870,27 +869,26 @@ export default function Bhojan() {
   const todayFest = getFest(todayDs);
   const eatCount = Object.values(eatingToday).filter(Boolean).length;
 
-  // ── Card ──
+  // ── Meal row ──
   const MealCard = ({ meal, ds, mt, compact, noActions }) => {
     if (!meal) return null;
     const isLk = !!locked[`${ds}-${mt}`];
+    const size = compact ? 52 : 76;
     return (
-      <div onClick={() => setDetail(meal)} style={{ background: C.card, borderRadius: compact ? 12 : 16, border: `1.5px solid ${C.border}`, overflow: "hidden", cursor: "pointer", transition: "0.2s", display: "flex", alignItems: "stretch" }}>
-        <FoodImg src={meal.img} name={meal.name} style={{ width: compact ? 52 : 72, height: compact ? 52 : 72, flexShrink: 0 }} />
-        <div style={{ flex: 1, padding: compact ? "6px 8px" : "10px 12px", minWidth: 0 }}>
-          {!compact && <div style={{ fontSize: 10, color: C.brownL, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>{MI[mt]} {ML[mt]}</div>}
-          <div style={{ fontWeight: 700, color: C.brown, fontSize: compact ? 12 : 14, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{meal.name}{meal.tags.includes("spicy") ? " 🌶️🌶️🌶️" : meal.tags.includes("medium") ? " 🌶️🌶️" : meal.tags.includes("mild") ? " 🌶️" : ""}</div>
-          {!compact && meal.combo?.length > 0 && <div style={{ fontSize: 10, color: C.brownL, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>+ {meal.combo.join(", ")}</div>}
-          {!compact && <div style={{ display: "flex", gap: 3, marginTop: 4 }}>
-            <span style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, background: "#FFF3E0", color: "#E65100", fontWeight: 600 }}>⏱{meal.effort}m</span>
-            <span style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, background: "#E8F5E9", color: "#2E7D32", fontWeight: 600 }}>{meal.macros.p}g P</span>
-            <span style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, background: "#FFF8E1", color: "#F57F17", fontWeight: 600 }}>{meal.macros.cal}kcal</span>
-          </div>}
-        </div>
+      <div className={`meal${compact ? " meal--compact" : ""}`}>
+        <button className="meal-open" onClick={() => setDetail(meal)}>
+          <FoodImg src={meal.img} name={meal.name} style={{ width: size, height: size }} />
+          <span className="meal-body">
+            <span className="label muted" style={{ display: "block" }}>{ML[mt]}</span>
+            <span className="meal-name" style={{ display: "block" }}>{meal.name}{spiceOf(meal)}</span>
+            {!compact && meal.combo?.length > 0 && <span className="small muted" style={{ display: "block" }}>+ {meal.combo.join(", ")}</span>}
+            {!compact && <span className="small num" style={{ display: "block", marginTop: "var(--space-1)" }}>{meal.effort} min · {meal.macros.p}g protein · {meal.macros.cal} kcal</span>}
+          </span>
+        </button>
         {!compact && !noActions && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 3, padding: "6px", justifyContent: "center" }}>
-            <button onClick={e => { e.stopPropagation(); setSwapT({ ds, mt }); }} style={{ background: C.orangeL, border: "none", borderRadius: 7, width: 28, height: 28, cursor: "pointer", fontSize: 12 }}>🔄</button>
-            <button onClick={e => { e.stopPropagation(); toggleLock(ds, mt); }} style={{ background: isLk ? C.orange : "#F5EDE0", border: "none", borderRadius: 7, width: 28, height: 28, cursor: "pointer", fontSize: 12, color: isLk ? "white" : C.brownL }}>{isLk ? "🔒" : "📌"}</button>
+          <div className="meal-actions">
+            <button className="btn btn--icon btn--sm" aria-label={`Swap ${ML[mt]}`} onClick={() => setSwapT({ ds, mt })}><RefreshCw size={18} strokeWidth={2.75} aria-hidden="true" /></button>
+            <button className="btn btn--icon btn--sm" aria-pressed={isLk} aria-label={isLk ? `Unlock ${ML[mt]}` : `Lock ${ML[mt]}`} onClick={() => toggleLock(ds, mt)}>{isLk ? <Lock size={18} strokeWidth={2.75} aria-hidden="true" /> : <Pin size={18} strokeWidth={2.75} aria-hidden="true" />}</button>
           </div>
         )}
       </div>
@@ -901,56 +899,46 @@ export default function Bhojan() {
   const DetailModal = () => {
     if (!detail) return null;
     const m = detail, similar = (m.similar || []).map(id => DB.find(x => x.id === id)).filter(Boolean);
+    const isLiked = liked.includes(m.id), isDisliked = disliked.includes(m.id);
     return (
-      <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", alignItems: "flex-end", justifyContent: "center", backdropFilter: "blur(4px)" }} onClick={() => setDetail(null)}>
-        <div style={{ background: C.bg, borderRadius: "22px 22px 0 0", width: "100%", maxWidth: 480, maxHeight: "92vh", overflow: "auto" }} onClick={e => e.stopPropagation()}>
-          <div style={{ position: "relative" }}>
-            <FoodImg src={m.img} name={m.name} style={{ width: "100%", height: 200, display: "block" }} />
-            <button onClick={() => setDetail(null)} style={{ position: "absolute", top: 10, right: 10, background: "rgba(255,255,255,0.85)", border: "none", borderRadius: 10, width: 34, height: 34, fontSize: 16, cursor: "pointer" }}>✕</button>
-            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent,rgba(0,0,0,0.5))", padding: "30px 16px 10px" }}>
-              <h2 style={{ fontFamily: "'Outfit'", fontSize: 22, fontWeight: 800, color: "white", margin: 0, textShadow: "0 1px 4px rgba(0,0,0,0.3)" }}>{m.name}{m.tags.includes("spicy") ? " 🌶️🌶️🌶️" : m.tags.includes("medium") ? " 🌶️🌶️" : m.tags.includes("mild") ? " 🌶️" : ""}</h2>
-            </div>
+      <div className="scrim" onClick={() => setDetail(null)} onKeyDown={e => { if (e.key === "Escape") setDetail(null); }}>
+        <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={e => e.stopPropagation()}>
+          <div className="sheet-head">
+            <h2 id="detail-title" className="title">{m.name}{spiceOf(m)}</h2>
+            <button className="btn btn--icon btn--sm" aria-label="Close" autoFocus onClick={() => setDetail(null)}><X size={20} strokeWidth={3} aria-hidden="true" /></button>
           </div>
-          <div style={{ padding: "16px 16px 28px" }}>
-            <div style={{ display: "flex", gap: 6, marginBottom: 14 }}>
-              {[{ l: "Cal", v: m.macros.cal, u: "kcal", cl: "#FF6F00" }, { l: "Protein", v: m.macros.p, u: "g", cl: "#2E7D32" }, { l: "Carbs", v: m.macros.c, u: "g", cl: "#1565C0" }, { l: "Fat", v: m.macros.f, u: "g", cl: "#E65100" }, { l: "Fiber", v: m.macros.fb, u: "g", cl: "#6A1B9A" }].map(mc => (
-                <div key={mc.l} style={{ flex: 1, background: C.card, borderRadius: 10, padding: "8px 4px", textAlign: "center", border: `1.5px solid ${C.border}` }}>
-                  <div style={{ fontSize: 16, fontWeight: 800, color: mc.cl, fontFamily: "'Outfit'" }}>{mc.v}</div>
-                  <div style={{ fontSize: 8, color: C.brownL, fontWeight: 600 }}>{mc.u}</div>
-                  <div style={{ fontSize: 9, color: C.brownM }}>{mc.l}</div>
-                </div>
-              ))}
-            </div>
-            <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-              <div style={{ flex: 1, background: "#FFF3E0", borderRadius: 10, padding: 10, textAlign: "center" }}><div style={{ fontSize: 16 }}>⏱️</div><div style={{ fontWeight: 700, color: "#E65100", fontSize: 14 }}>{m.effort} min</div></div>
-              <div style={{ flex: 1, background: "#E8F5E9", borderRadius: 10, padding: 10, textAlign: "center" }}><div style={{ fontSize: 16 }}>👥</div><div style={{ fontWeight: 700, color: "#2E7D32", fontSize: 14 }}>{servings} ppl</div></div>
-              <div style={{ flex: 1, background: "#F3E5F5", borderRadius: 10, padding: 10, textAlign: "center" }}><div style={{ fontSize: 16 }}>📍</div><div style={{ fontWeight: 700, color: "#6A1B9A", fontSize: 14 }}>{m.region}</div></div>
-            </div>
-            <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
-              <button onClick={() => { setLiked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setDisliked(p => p.filter(x => x !== m.id)); }} style={{ flex: 1, padding: 10, borderRadius: 10, border: liked.includes(m.id) ? `2px solid #4CAF50` : `2px solid ${C.border}`, background: liked.includes(m.id) ? "#E8F5E9" : C.card, fontSize: 13, fontWeight: 600, cursor: "pointer", color: liked.includes(m.id) ? "#2E7D32" : C.brownL }}>👍 Show more like this</button>
-              <button onClick={() => { setDisliked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setLiked(p => p.filter(x => x !== m.id)); }} style={{ flex: 1, padding: 10, borderRadius: 10, border: disliked.includes(m.id) ? `2px solid #D32F2F` : `2px solid ${C.border}`, background: disliked.includes(m.id) ? "#FFEBEE" : C.card, fontSize: 13, fontWeight: 600, cursor: "pointer", color: disliked.includes(m.id) ? "#D32F2F" : C.brownL }}>👎 Don't show this</button>
-            </div>
-            <h3 style={{ fontFamily: "'Outfit'", fontSize: 14, fontWeight: 700, color: C.brown, margin: "0 0 6px" }}>🧾 Ingredients ({servings} servings)</h3>
-            <div style={{ background: C.card, borderRadius: 12, padding: 12, border: `1.5px solid ${C.border}`, marginBottom: 16 }}>
-              {m.ingredients.map((ig, i) => <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "5px 0", borderBottom: i < m.ingredients.length - 1 ? `1px solid ${C.border}` : "none", fontSize: 13 }}>
-                <span style={{ color: C.brownM }}>{ig.n}</span><span style={{ fontWeight: 600, color: C.orange }}>{ig.q}</span>
-              </div>)}
-            </div>
-            {m.steps && <><h3 style={{ fontFamily: "'Outfit'", fontSize: 14, fontWeight: 700, color: C.brown, margin: "0 0 6px" }}>👨‍🍳 Preparation</h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
-                {m.steps.map((s, i) => <div key={i} style={{ display: "flex", gap: 8 }}>
-                  <div style={{ width: 24, height: 24, borderRadius: 12, background: `linear-gradient(135deg,${C.orange},#E8913A)`, color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, flexShrink: 0 }}>{i + 1}</div>
-                  <p style={{ fontSize: 13, color: C.brownM, lineHeight: 1.5, margin: 0 }}>{s}</p>
-                </div>)}
-              </div></>}
-            {similar.length > 0 && <><h3 style={{ fontFamily: "'Outfit'", fontSize: 14, fontWeight: 700, color: C.brown, margin: "0 0 6px" }}>🔗 Similar</h3>
-              <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 6 }}>
-                {similar.map(sm => <div key={sm.id} onClick={() => setDetail(sm)} style={{ minWidth: 120, borderRadius: 12, border: `1.5px solid ${C.border}`, overflow: "hidden", cursor: "pointer", flexShrink: 0, background: C.card }}>
-                  <FoodImg src={sm.img} name={sm.name} style={{ width: 120, height: 70, display: "block" }} />
-                  <div style={{ padding: 6 }}><div style={{ fontWeight: 600, fontSize: 11, color: C.brown }}>{sm.name}</div><div style={{ fontSize: 9, color: C.brownL }}>{sm.macros.cal}kcal · {sm.effort}m</div></div>
-                </div>)}
-              </div></>}
+          <FoodImg className="postcard postcard--wide" src={m.img} name={m.name} style={{ height: 200 }} />
+          <p style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", margin: "var(--space-6) 0 0" }}>
+            <span className="badge">{m.effort} min</span><span className="badge">{servings} ppl</span><span className="badge">{m.region}</span>
+          </p>
+          <ul className="menu-list" style={{ marginTop: "var(--space-4)" }}>
+            {[{ l: "Calories", v: m.macros.cal, u: " kcal" }, { l: "Protein", v: m.macros.p, u: "g" }, { l: "Carbs", v: m.macros.c, u: "g" }, { l: "Fat", v: m.macros.f, u: "g" }, { l: "Fiber", v: m.macros.fb, u: "g" }].map(mc => (
+              <li key={mc.l} className="menu-line"><span>{mc.l}</span><span className="leader" aria-hidden="true" /><span className="menu-value">{mc.v}{mc.u}</span></li>
+            ))}
+          </ul>
+          <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-6)" }}>
+            <button className="chip" aria-pressed={isLiked} style={{ flex: 1 }} onClick={() => { setLiked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setDisliked(p => p.filter(x => x !== m.id)); }}>Show more like this</button>
+            <button className="chip" aria-pressed={isDisliked} style={{ flex: 1 }} onClick={() => { setDisliked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setLiked(p => p.filter(x => x !== m.id)); }}>Don't show this</button>
           </div>
+          <h3 className="label">Ingredients ({servings} servings)</h3>
+          <ul className="menu-list">
+            {m.ingredients.map((ig, i) => <li key={i} className="menu-line"><span>{ig.n}</span><span className="leader" aria-hidden="true" /><span className="menu-value">{ig.q}</span></li>)}
+          </ul>
+          {m.steps && <><h3 className="label">Preparation</h3>
+            <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              {m.steps.map((s, i) => <li key={i} style={{ display: "flex", gap: "var(--space-3)", padding: "var(--space-2) 0" }}>
+                <span className="badge badge--ink num" style={{ flexShrink: 0, alignSelf: "flex-start", marginTop: 2 }}>{i + 1}</span>
+                <span>{s}</span>
+              </li>)}
+            </ol></>}
+          {similar.length > 0 && <><h3 className="label">Similar</h3>
+            <div style={{ display: "flex", gap: "var(--space-4)", overflowX: "auto", padding: "var(--space-1) var(--space-1) var(--space-3)" }}>
+              {similar.map(sm => <button key={sm.id} onClick={() => setDetail(sm)} style={{ minWidth: 132, maxWidth: 132, flexShrink: 0, background: "none", border: 0, padding: 0, textAlign: "left", cursor: "pointer" }}>
+                <FoodImg src={sm.img} name={sm.name} style={{ width: 128, height: 80, aspectRatio: "auto" }} />
+                <span style={{ display: "block", fontWeight: 700, marginTop: "var(--space-2)", lineHeight: 1.3 }}>{sm.name}</span>
+                <span className="small muted">{sm.macros.cal}kcal · {sm.effort}m</span>
+              </button>)}
+            </div></>}
         </div>
       </div>
     );
@@ -961,44 +949,50 @@ export default function Bhojan() {
     if (!swapT) return null;
     const alts = shuf(DB.filter(m => m.type === swapT.mt && !disliked.includes(m.id))).slice(0, 6);
     return (
-      <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 150, display: "flex", alignItems: "flex-end", justifyContent: "center", backdropFilter: "blur(4px)" }} onClick={() => setSwapT(null)}>
-        <div style={{ background: C.bg, borderRadius: "22px 22px 0 0", width: "100%", maxWidth: 480, maxHeight: "65vh", overflow: "auto", padding: 18 }} onClick={e => e.stopPropagation()}>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
-            <h3 style={{ fontFamily: "'Outfit'", fontSize: 17, fontWeight: 700, color: C.brown, margin: 0 }}>Swap {ML[swapT.mt]}</h3>
-            <button onClick={() => setSwapT(null)} style={{ background: "none", border: "none", fontSize: 18, cursor: "pointer", color: C.brownL }}>✕</button>
+      <div className="scrim" onClick={() => setSwapT(null)} onKeyDown={e => { if (e.key === "Escape") setSwapT(null); }}>
+        <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="swap-title" style={{ maxHeight: "75vh" }} onClick={e => e.stopPropagation()}>
+          <div className="sheet-head">
+            <ScriptTitle as="h2" size="md" id="swap-title">Swap {ML[swapT.mt]}</ScriptTitle>
+            <button className="btn btn--icon btn--sm" aria-label="Close" autoFocus onClick={() => setSwapT(null)}><X size={20} strokeWidth={3} aria-hidden="true" /></button>
           </div>
-          {alts.map(meal => (
-            <button key={meal.id} onClick={() => doSwap(meal)} style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: 0, borderRadius: 12, border: `2px solid ${C.border}`, background: C.card, cursor: "pointer", textAlign: "left", overflow: "hidden", marginBottom: 6, transition: "0.2s" }}
-              onMouseOver={e => e.currentTarget.style.borderColor = C.orange} onMouseOut={e => e.currentTarget.style.borderColor = C.border}>
-              <FoodImg src={meal.img} name={meal.name} style={{ width: 50, height: 50, flexShrink: 0 }} />
-              <div style={{ flex: 1, padding: "6px 0" }}><div style={{ fontWeight: 600, color: C.brown, fontSize: 13 }}>{meal.name}{meal.tags.includes("spicy") ? " 🌶️🌶️🌶️" : meal.tags.includes("medium") ? " 🌶️🌶️" : meal.tags.includes("mild") ? " 🌶️" : ""}</div><div style={{ fontSize: 10, color: C.brownL }}>{meal.macros.cal}kcal · {meal.macros.p}g P · {meal.effort}m</div></div>
-              <span style={{ color: C.orange, fontWeight: 700, fontSize: 11, paddingRight: 10 }}>Pick →</span>
-            </button>
-          ))}
+          <ul className="menu-list menu-list--ruled">
+            {alts.map(meal => (
+              <li key={meal.id}>
+                <button className="meal-open" onClick={() => doSwap(meal)} style={{ width: "100%", alignItems: "center" }}>
+                  <FoodImg src={meal.img} name={meal.name} style={{ width: 52, height: 52 }} />
+                  <span className="meal-body">
+                    <span className="meal-name" style={{ display: "block", fontSize: "var(--text-body-size)" }}>{meal.name}{spiceOf(meal)}</span>
+                    <span className="small muted num">{meal.macros.cal}kcal · {meal.macros.p}g P · {meal.effort}m</span>
+                  </span>
+                  <span className="label" style={{ color: "var(--color-brick)", display: "inline-flex", alignItems: "center", gap: 4 }}>Pick <ArrowRight size={14} strokeWidth={3} aria-hidden="true" /></span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     );
   };
 
   // ═══ SCREENS ═══
-  const nav = [{ k: "today", i: "🏠", l: "Today" }, { k: "week", i: "📅", l: "Week" }, { k: "grocery", i: "🛒", l: "Grocery" }, { k: "analytics", i: "📊", l: "Health" }, { k: "library", i: "📚", l: "Library" }, { k: "review", i: "⭐", l: "Review" }];
+  const nav = [{ k: "today", I: House, l: "Today" }, { k: "week", I: CalendarDays, l: "Week" }, { k: "grocery", I: ShoppingBasket, l: "Grocery" }, { k: "analytics", I: HeartPulse, l: "Health" }, { k: "library", I: BookOpen, l: "Library" }, { k: "review", I: ClipboardCheck, l: "Review" }];
 
   return (
-    <div style={{ fontFamily: "'Source Sans 3',sans-serif", minHeight: "100vh", background: C.bg, maxWidth: 480, margin: "0 auto", position: "relative" }}>
-      
-      <style>{`@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}} *{box-sizing:border-box} ::-webkit-scrollbar{width:0}`}</style>
-      <div style={{ animation: "fadeIn 0.3s ease" }}>
-        {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingToday={eatingToday} setEatingToday={setEatingToday} setServings={setServings} setGrocery={setGrocery} genGrocery={genGrocery} plan={plan} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} weekMacros={weekMacros} regen={regen} MealCard={MealCard} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} setGrocery={setGrocery} plan={plan} shareGrocWA={shareGrocWA} genGrocery={genGrocery} C={C} />}
-        {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={setDetail} FoodImg={FoodImg} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
+    <div className="app">
+      <Awning />
+      <div className="app-col">
+        <main key={screen} className="enter">
+          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingToday={eatingToday} setEatingToday={setEatingToday} setServings={setServings} setGrocery={setGrocery} genGrocery={genGrocery} plan={plan} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} weekMacros={weekMacros} regen={regen} MealCard={MealCard} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} setGrocery={setGrocery} plan={plan} shareGrocWA={shareGrocWA} genGrocery={genGrocery} C={C} />}
+          {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={setDetail} FoodImg={FoodImg} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
+        </main>
       </div>
       <SwapModal /><DetailModal />
-      <div style={{ position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 480, background: "rgba(255,250,243,0.96)", backdropFilter: "blur(12px)", borderTop: `1px solid ${C.border}`, display: "flex", justifyContent: "space-around", padding: "5px 0 8px", zIndex: 50 }}>
-        {nav.map(n => <button key={n.k} onClick={() => setScreen(n.k)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 0, background: "none", border: "none", cursor: "pointer", padding: "2px 4px" }}>
-          <span style={{ fontSize: 18, filter: screen === n.k ? "none" : "grayscale(0.5)" }}>{n.i}</span>
-          <span style={{ fontSize: 8, fontWeight: screen === n.k ? 700 : 500, color: screen === n.k ? C.orange : C.brownL, fontFamily: "'Outfit'" }}>{n.l}</span>
-          {screen === n.k && <div style={{ width: 3, height: 3, borderRadius: 2, background: C.orange }} />}
+      <nav className="tabbar" aria-label="Main">
+        {nav.map(n => <button key={n.k} className="tab" aria-current={screen === n.k ? "page" : undefined} onClick={() => setScreen(n.k)}>
+          <span className="tab-icon"><n.I size={20} strokeWidth={2.5} aria-hidden="true" /></span>
+          <span>{n.l}</span>
         </button>)}
-      </div>
+      </nav>
     </div>
   );
 }

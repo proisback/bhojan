@@ -1,3 +1,9 @@
+import { Check, MessageCircle } from "lucide-react";
+import { ScriptTitle } from "./Brand.jsx";
+
+// Category keys carry an emoji prefix that the WhatsApp message keeps; strip it for display.
+const catLabel = cat => cat.replace(/^\S+\s+/, "");
+
 export default function GroceryScreen({
   grocery,
   grocCheck,
@@ -8,43 +14,47 @@ export default function GroceryScreen({
   plan,
   shareGrocWA,
   genGrocery,
-  C,
 }) {
   if (!grocery) return null;
   const total = Object.values(grocery).flat().length;
   const checked = Object.values(grocCheck).filter(Boolean).length;
   return (
-    <div style={{ padding: "14px 14px 100px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 2 }}>
-        <h2 style={{ fontFamily: "'Outfit'", fontSize: 20, fontWeight: 800, color: C.brown, margin: 0 }}>Grocery</h2>
-        <button onClick={shareGrocWA} style={{ background: "#25D366", border: "none", borderRadius: 8, padding: "6px 10px", fontSize: 11, fontWeight: 600, cursor: "pointer", color: "white" }}>💬 Share (unchecked only)</button>
+    <div className="screen">
+      <div className="screen-head">
+        <ScriptTitle>Grocery</ScriptTitle>
+        <span className="label num">{servings} servings · {checked}/{total} have at home</span>
       </div>
-      <p style={{ fontSize: 11, color: C.brownL, margin: "2px 0 10px" }}>{servings} servings · {checked}/{total} have at home</p>
-      <div style={{ display: "flex", gap: 6, marginBottom: 12, alignItems: "center" }}>
-        <span style={{ fontSize: 11, fontWeight: 600, color: C.brownM }}>Servings:</span>
-        <select value={servings} onChange={e => { setServings(+e.target.value); setGrocery(genGrocery(plan, +e.target.value)); }}
-          style={{ padding: "4px 8px", borderRadius: 6, border: `1.5px solid ${C.border}`, fontSize: 12, fontWeight: 600, color: C.orange, background: C.card }}>
-          {[2, 3, 4, 5, 6, 7, 8, 10].map(n => <option key={n} value={n}>{n}</option>)}
-        </select>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)", alignItems: "center", justifyContent: "space-between", marginBottom: "var(--space-4)" }}>
+        <label style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
+          <span className="label">Servings</span>
+          <select className="select num" value={servings} onChange={e => { setServings(+e.target.value); setGrocery(genGrocery(plan, +e.target.value)); }}>
+            {[2, 3, 4, 5, 6, 7, 8, 10].map(n => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+        <button className="btn btn--primary" onClick={shareGrocWA}><MessageCircle size={18} strokeWidth={3} aria-hidden="true" /> Share (unchecked only)</button>
       </div>
-      <div style={{ width: "100%", height: 4, borderRadius: 2, background: C.border, marginBottom: 14, overflow: "hidden" }}>
-        <div style={{ width: `${total ? (checked / total) * 100 : 0}%`, height: "100%", background: C.green, borderRadius: 2, transition: "0.3s" }} />
+      <div className="rail" role="progressbar" aria-label="Items already at home" aria-valuemin={0} aria-valuemax={total} aria-valuenow={checked} style={{ marginBottom: "var(--space-6)" }}>
+        <div className="rail-fill" style={{ transform: `scaleX(${total ? checked / total : 0})` }} />
       </div>
       {Object.entries(grocery).map(([cat, items]) => {
         if (!items.length) return null;
-        return (<div key={cat} style={{ marginBottom: 12 }}>
-          <h3 style={{ fontFamily: "'Outfit'", fontSize: 13, fontWeight: 700, color: C.brownM, margin: "0 0 4px", padding: "4px 0", borderBottom: `1px solid ${C.border}` }}>{cat}</h3>
-          {items.map(item => (
-            <label key={item.name} onClick={() => setGrocCheck(p => ({ ...p, [item.name]: !p[item.name] }))}
-              style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 8px", borderRadius: 6, cursor: "pointer", background: grocCheck[item.name] ? "#F5F5F0" : "transparent" }}>
-              <div style={{ width: 18, height: 18, borderRadius: 5, border: grocCheck[item.name] ? "none" : `2px solid #D4C5B0`, background: grocCheck[item.name] ? "#4CAF50" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                {grocCheck[item.name] && <span style={{ color: "white", fontSize: 11 }}>✓</span>}
-              </div>
-              <span style={{ flex: 1, fontSize: 13, color: grocCheck[item.name] ? "#aaa" : C.brown, textDecoration: grocCheck[item.name] ? "line-through" : "none" }}>{item.name}</span>
-              <span style={{ fontSize: 12, fontWeight: 700, color: grocCheck[item.name] ? "#ccc" : C.orange }}>{item.val} {item.unit}</span>
-            </label>
-          ))}
-        </div>);
+        return (<section key={cat} aria-label={catLabel(cat)} style={{ marginBottom: "var(--space-6)" }}>
+          <h2 className="label" style={{ margin: 0, padding: "var(--space-2) 0", borderBottom: "var(--line)" }}>{catLabel(cat)}</h2>
+          <ul className="menu-list menu-list--ruled">
+            {items.map(item => {
+              const on = !!grocCheck[item.name];
+              return (<li key={item.name} style={{ padding: 0 }}>
+                <button role="checkbox" aria-checked={on} onClick={() => setGrocCheck(p => ({ ...p, [item.name]: !p[item.name] }))}
+                  className="menu-line" style={{ width: "100%", minHeight: 48, padding: "var(--space-2) 0", background: "none", border: 0, cursor: "pointer", textAlign: "left", alignItems: "center" }}>
+                  <span className="check" data-on={on}>{on && <Check size={18} strokeWidth={3.5} aria-hidden="true" />}</span>
+                  <span className="menu-name" style={{ fontWeight: 400, color: on ? "var(--muted)" : "var(--fg)", textDecoration: on ? "line-through" : "none" }}>{item.name}</span>
+                  <span className="leader" aria-hidden="true" style={{ alignSelf: "center", marginBottom: 0 }} />
+                  <span className="menu-value" style={{ color: on ? "var(--muted)" : "var(--fg)" }}>{item.val} {item.unit}</span>
+                </button>
+              </li>);
+            })}
+          </ul>
+        </section>);
       })}
     </div>
   );

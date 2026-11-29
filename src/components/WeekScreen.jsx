@@ -1,7 +1,10 @@
+import { MessageCircle, RefreshCw } from "lucide-react";
+import { ScriptTitle } from "./Brand.jsx";
+
+const ML = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
+
 export default function WeekScreen({
-  C,
   MT,
-  MI,
   FDAYS,
   shareWA,
   regen,
@@ -14,29 +17,29 @@ export default function WeekScreen({
   MealCard,
 }) {
   return (
-    <div style={{ padding: "14px 14px 100px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-        <h2 style={{ fontFamily: "'Outfit'", fontSize: 20, fontWeight: 800, color: C.brown, margin: 0 }}>Week Plan</h2>
-        <div style={{ display: "flex", gap: 4 }}>
-          <button onClick={shareWA} style={{ background: "#25D366", border: "none", borderRadius: 8, padding: "6px 10px", fontSize: 11, fontWeight: 600, cursor: "pointer", color: "white" }}>💬 Share</button>
-          <button onClick={regen} style={{ background: C.orangeL, border: "none", borderRadius: 8, padding: "6px 10px", fontSize: 11, fontWeight: 600, cursor: "pointer", color: C.orange }}>🔄 New</button>
+    <div className="screen">
+      <div className="screen-head">
+        <ScriptTitle>Week Plan</ScriptTitle>
+        <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-4)" }}>
+          <button className="btn btn--primary" style={{ flex: 1 }} onClick={shareWA}><MessageCircle size={18} strokeWidth={3} aria-hidden="true" /> Share</button>
+          <button className="btn" style={{ flex: 1 }} onClick={regen}><RefreshCw size={18} strokeWidth={3} aria-hidden="true" /> New</button>
         </div>
       </div>
       {weekDates.map((date, idx) => {
         const ds = fmtD(date), dp = plan[ds], fest = getFest(ds), isT = ds === today;
-        return (<div key={ds} style={{ background: isT ? C.orangeL : C.card, borderRadius: 14, padding: 10, border: isT ? `2px solid ${C.orange}` : `1.5px solid ${C.border}`, marginBottom: 10 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-            <div><span style={{ fontFamily: "'Outfit'", fontWeight: 700, color: C.brown, fontSize: 14 }}>{FDAYS[idx]}</span><span style={{ fontSize: 10, color: C.brownL, marginLeft: 4 }}>{date.getDate()}/{date.getMonth() + 1}</span>{isT && <span style={{ fontSize: 8, marginLeft: 4, background: C.orange, color: "white", padding: "1px 5px", borderRadius: 4, fontWeight: 700 }}>TODAY</span>}</div>
-            {fest && <span style={{ fontSize: 9, padding: "2px 6px", borderRadius: 5, background: fest.type === "fast" ? "#FFF3E0" : "#E8F5E9", color: fest.type === "fast" ? "#E65100" : "#2E7D32", fontWeight: 700 }}>{fest.name}</span>}
+        return (<section key={ds} aria-labelledby={`day-${ds}`} className={isT ? "band band--flour" : undefined} style={isT ? undefined : { padding: "var(--space-4) 0", borderTop: "var(--line)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "var(--space-2)", marginBottom: "var(--space-2)" }}>
+            <h2 id={`day-${ds}`} className="title" style={{ fontSize: "var(--text-price-size)" }}>
+              {FDAYS[idx]} <span className="small muted num" style={{ fontWeight: 400 }}>{date.getDate()}/{date.getMonth() + 1}</span>
+              {isT && <span className="badge badge--ink" style={{ marginLeft: "var(--space-2)", verticalAlign: "middle" }}>Today</span>}
+            </h2>
+            {fest && <span className={`badge${fest.type === "fast" ? " badge--warm" : ""}`}>{fest.name}</span>}
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-            {MT.map(mt => dp?.[mt] && <div key={mt} style={{ display: "flex", gap: 5, alignItems: "center" }}>
-              <span style={{ fontSize: 12, width: 18 }}>{MI[mt]}</span>
-              <div style={{ flex: 1 }}><MealCard meal={dp[mt]} ds={ds} mt={mt} compact /></div>
-              <button onClick={() => setSwapT({ ds, mt })} style={{ background: "#F5EDE0", border: "none", borderRadius: 6, width: 24, height: 24, cursor: "pointer", fontSize: 10 }}>🔄</button>
-            </div>)}
-          </div>
-        </div>);
+          {MT.map(mt => dp?.[mt] && <div key={mt} style={{ display: "flex", gap: "var(--space-3)", alignItems: "center" }}>
+            <div style={{ flex: 1, minWidth: 0 }}><MealCard meal={dp[mt]} ds={ds} mt={mt} compact /></div>
+            <button className="btn btn--icon btn--sm" aria-label={`Swap ${FDAYS[idx]} ${ML[mt]}`} onClick={() => setSwapT({ ds, mt })}><RefreshCw size={16} strokeWidth={2.75} aria-hidden="true" /></button>
+          </div>)}
+        </section>);
       })}
     </div>
   );
