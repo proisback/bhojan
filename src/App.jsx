@@ -458,9 +458,10 @@ function genGrocery(plan, servings = 6) {
   // Convert g to kg where > 500g
   Object.values(map).forEach(item => {
     if (item.unit === "g" && item.val >= 500) { item.val = Math.round(item.val / 100) / 10; item.unit = "kg"; }
-    else if (item.unit === "g") { item.val = Math.round(item.val / 10) * 10; }
+    // Round to 10 g, but never show a needed spice as "0 g": small amounts round to the gram.
+    else if (item.unit === "g") { item.val = item.val < 10 ? Math.max(1, Math.round(item.val)) : Math.round(item.val / 10) * 10; }
     else if (item.unit === "ml" && item.val >= 1000) { item.val = Math.round(item.val / 100) / 10; item.unit = "L"; }
-    else if (item.unit === "ml") { item.val = Math.round(item.val); }
+    else if (item.unit === "ml") { item.val = Math.max(1, Math.round(item.val)); }
     else { item.val = Math.ceil(item.val); }
   });
   const cats = { "🥬 Vegetables": [], "🫘 Dals & Pulses": [], "🧈 Dairy": [], "🌾 Grains & Flour": [], "🫙 Spices & Masala": [], "🥫 Other": [] };
