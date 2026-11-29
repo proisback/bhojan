@@ -36,6 +36,12 @@ description: Use when changing any Bhojan screen, component, style or microcopy,
 - Cooking time: `prefs.maxEffort` (20/35/60) caps weekdays; weekends allow up to 60 min.
 - Suggestions land in the write-only `suggestions` table (read them in the Supabase dashboard).
 
+## Baby meals
+- Data lives in `src/babyMeals.js`: four bands (6–8, 9–11, 12–24, 24–36 months), each with a 7-day rotation of [breakfast, lunch, dinner] and a guidance note. Today shows the row for today's weekday.
+- Sources: IAP IYCF Guidelines 2016, ICMR-NIN Dietary Guidelines 2024, WHO complementary feeding guideline 2023, NHS foods to avoid, AAP HealthyChildren. Any new line must trace to them.
+- Hard rules: under 12 months no salt, sugar, jaggery or honey and band-appropriate texture; no whole nuts, popcorn, whole grapes or juice at any age; beans and chickpeas mashed for toddlers. Keep the "not medical advice" line.
+- The age dropdown appears only when the baby switch is on; onboarding blocks Next until an age is chosen and focuses the field.
+
 ## Voice
 Short, specific, kitchen-counter plain. No adjectives selling the food, no exclamation marks. Nutrition figures always carry `~` and an estimate label, because macros are hand-entered per dish.
 

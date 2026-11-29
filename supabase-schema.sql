@@ -10,6 +10,7 @@ create table households (
   name text not null default '',
   servings int not null default 6,
   has_baby boolean not null default false,
+  baby_age text check (baby_age in ('6-8', '9-11', '12-24', '24-36')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

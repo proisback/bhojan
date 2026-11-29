@@ -1,4 +1,6 @@
+import { useEffect, useRef } from "react";
 import { Plus, X } from "lucide-react";
+import { BABY_BANDS } from "../babyMeals.js";
 
 // Shared by onboarding and Settings so both always edit the same fields the same way.
 const gap = { marginBottom: "var(--space-8)" };
@@ -11,7 +13,10 @@ const REGIONS = [
   { k: "Fusion", eg: "Pasta, Noodles, Wraps" },
 ];
 
-export function FamilyFields({ familyName, setFamilyName, members, setMembers, servings, setServings, hasBaby, setHasBaby }) {
+export function FamilyFields({ familyName, setFamilyName, members, setMembers, servings, setServings, hasBaby, setHasBaby, babyAge, setBabyAge, babyAgeError }) {
+  const ageRef = useRef(null);
+  // When Next is blocked, take keyboard and screen-reader users straight to the missing field.
+  useEffect(() => { if (babyAgeError) ageRef.current?.focus(); }, [babyAgeError]);
   return (
     <>
       <label className="field" style={gap}>
@@ -38,10 +43,25 @@ export function FamilyFields({ familyName, setFamilyName, members, setMembers, s
           ))}
         </div>
       </div>
-      <button role="switch" aria-checked={hasBaby} className="switch-row" onClick={() => setHasBaby(!hasBaby)} style={gap}>
+      <button role="switch" aria-checked={hasBaby} className="switch-row" onClick={() => setHasBaby(!hasBaby)} style={hasBaby ? { marginBottom: "var(--space-4)" } : gap}>
         <span style={{ flex: 1 }}>Baby/toddler under 3</span>
         <span className="switch" aria-hidden="true" />
       </button>
+      {hasBaby && (
+        <div style={gap}>
+          <label className="field" style={{ alignItems: "flex-start" }}>
+            <span className="label">Child's age</span>
+            <select ref={ageRef} className="select" value={babyAge || ""} aria-invalid={!!babyAgeError} aria-describedby="baby-age-help"
+              onChange={e => setBabyAge(e.target.value || null)} style={{ width: "100%" }}>
+              <option value="" disabled>Choose an age</option>
+              {BABY_BANDS.map(b => <option key={b.k} value={b.k}>{b.l}</option>)}
+            </select>
+          </label>
+          <p id="baby-age-help" className={babyAgeError ? "error-text" : "small muted"} style={{ margin: "var(--space-2) 0 0" }}>
+            {babyAgeError ? "Choose the child's age so we can suggest the right meals." : "Under 6 months: breast milk or formula only, no solids yet."}
+          </p>
+        </div>
+      )}
     </>
   );
 }

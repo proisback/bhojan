@@ -76,6 +76,7 @@ export async function loadFromSupabase(userId) {
       members: members.length ? members : null,
       servings: household.servings,
       hasBaby: household.has_baby,
+      babyAge: household.baby_age,
       prefs, liked, disliked,
       plan, locked, grocCheck, ratings,
     };
@@ -117,6 +118,7 @@ async function saveNow(userId, householdId, state) {
         name: state.familyName || "",
         servings: state.servings,
         has_baby: state.hasBaby,
+        baby_age: state.hasBaby ? state.babyAge || null : null,
       }).select("id").single();
       if (error) throw error;
       hId = data.id;
@@ -125,6 +127,7 @@ async function saveNow(userId, householdId, state) {
         name: state.familyName || "",
         servings: state.servings,
         has_baby: state.hasBaby,
+        baby_age: state.hasBaby ? state.babyAge || null : null,
       }).eq("id", hId);
     }
 

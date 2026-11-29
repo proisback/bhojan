@@ -11,6 +11,7 @@ import { Awning, ScriptTitle } from "./components/Brand.jsx";
 import MealArt from "./components/MealArt.jsx";
 import SuggestSheet from "./components/SuggestSheet.jsx";
 import SettingsScreen from "./components/SettingsScreen.jsx";
+import { BABY_KEYS } from "./babyMeals.js";
 import { FamilyFields, FoodFields } from "./components/PrefFields.jsx";
 import { House, CalendarDays, ShoppingBasket, HeartPulse, BookOpen, ClipboardCheck, RefreshCw, Lock, Pin, X, ArrowRight, ArrowLeft, ThumbsUp, ThumbsDown } from "lucide-react";
 
@@ -623,6 +624,8 @@ export default function Bhojan() {
   const [members, setMembers] = useState(saved?.members ?? [{ id: 1, name: "", role: "Mother" }, { id: 2, name: "", role: "Father" }]);
   const [servings, setServings] = useState(saved?.servings ?? 6);
   const [hasBaby, setHasBaby] = useState(saved?.hasBaby ?? false);
+  const [babyAge, setBabyAge] = useState(BABY_KEYS.includes(saved?.babyAge) ? saved.babyAge : null);
+  const [babyAgeError, setBabyAgeError] = useState(false);
   const [prefs, setPrefs] = useState(() => normPrefs(saved?.prefs));
   const [eatingToday, setEatingToday] = useState({});
   const [plan, setPlan] = useState(saved?.plan ?? null);
@@ -664,6 +667,7 @@ export default function Bhojan() {
         if (cloud.members?.length) setMembers(cloud.members);
         if (cloud.servings) setServings(cloud.servings);
         if (cloud.hasBaby !== undefined) setHasBaby(cloud.hasBaby);
+        setBabyAge(BABY_KEYS.includes(cloud.babyAge) ? cloud.babyAge : null);
         if (cloud.prefs) setPrefs(normPrefs(cloud.prefs));
         if (cloud.liked?.length) setLiked(cloud.liked);
         if (cloud.disliked?.length) setDisliked(cloud.disliked);
@@ -679,6 +683,7 @@ export default function Bhojan() {
           members: local?.members || members,
           servings: local?.servings || servings,
           hasBaby: local?.hasBaby ?? hasBaby,
+          babyAge: local?.babyAge ?? babyAge,
           prefs: local?.prefs || prefs,
           liked: local?.liked || liked,
           disliked: local?.disliked || disliked,
@@ -712,7 +717,7 @@ export default function Bhojan() {
 
   // ── Save to localStorage (immediate) + Supabase (debounced) ──
   useEffect(() => {
-    const state = { step, familyName, members, servings, hasBaby, prefs, plan, locked, disliked, liked, grocCheck, ratings };
+    const state = { step, familyName, members, servings, hasBaby, babyAge, prefs, plan, locked, disliked, liked, grocCheck, ratings };
     saveLocal(state);
 
     if (!user) return;
@@ -726,7 +731,7 @@ export default function Bhojan() {
     }, 1500);
     // Saves on data changes only; user and householdId are read at save time.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, familyName, members, servings, hasBaby, prefs, plan, locked, disliked, liked, grocCheck, ratings]);
+  }, [step, familyName, members, servings, hasBaby, babyAge, prefs, plan, locked, disliked, liked, grocCheck, ratings]);
 
   const signInWithGoogle = async () => {
     if (!supabase) return;
@@ -836,8 +841,8 @@ export default function Bhojan() {
                 <ScriptTitle>Bhojan</ScriptTitle>
                 <p className="lede" style={{ marginTop: "var(--space-3)" }}>Your week's meals, decided in 60 seconds.</p>
               </div>
-              <FamilyFields familyName={familyName} setFamilyName={setFamilyName} members={members} setMembers={setMembers} servings={servings} setServings={setServings} hasBaby={hasBaby} setHasBaby={setHasBaby} />
-              <button className="btn btn--primary btn--block" onClick={() => setObStep(1)}>Next: cuisines <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
+              <FamilyFields familyName={familyName} setFamilyName={setFamilyName} members={members} setMembers={setMembers} servings={servings} setServings={setServings} hasBaby={hasBaby} setHasBaby={setHasBaby} babyAge={babyAge} setBabyAge={a => { setBabyAge(a); setBabyAgeError(false); }} babyAgeError={babyAgeError} />
+              <button className="btn btn--primary btn--block" onClick={() => { if (hasBaby && !babyAge) { setBabyAgeError(true); return; } setObStep(1); }}>Next: cuisines <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
             </div>
           )}
 
@@ -1021,10 +1026,10 @@ export default function Bhojan() {
       <Awning />
       <div className="app-col">
         <main key={screen} className="enter">
-          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingToday={eatingToday} setEatingToday={setEatingToday} setServings={setServings} setGrocery={setGrocery} genGrocery={genGrocery} plan={plan} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} weekMacros={weekMacros} regen={regen} MealCard={MealCard} onSuggest={setSuggest} onSettings={() => setScreen("settings")} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} setGrocery={setGrocery} plan={plan} shareGrocWA={shareGrocWA} genGrocery={genGrocery} C={C} />}
+          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingToday={eatingToday} setEatingToday={setEatingToday} setServings={setServings} setGrocery={setGrocery} genGrocery={genGrocery} plan={plan} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} babyAge={babyAge} weekMacros={weekMacros} regen={regen} MealCard={MealCard} onSuggest={setSuggest} onSettings={() => setScreen("settings")} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} setGrocery={setGrocery} plan={plan} shareGrocWA={shareGrocWA} genGrocery={genGrocery} C={C} />}
           {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={setDetail} FoodImg={FoodImg} onSuggest={setSuggest} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
           {screen === "settings" && <SettingsScreen
-            family={{ familyName, setFamilyName, members, setMembers, servings, setServings: n => { setServings(n); setGrocery(genGrocery(plan, n)); }, hasBaby, setHasBaby }}
+            family={{ familyName, setFamilyName, members, setMembers, servings, setServings: n => { setServings(n); setGrocery(genGrocery(plan, n)); }, hasBaby, setHasBaby, babyAge, setBabyAge }}
             prefs={prefs} setPrefs={setPrefs} onReplan={() => { regen(); setScreen("week"); }} onBack={() => setScreen("today")}
             user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} />}
         </main>

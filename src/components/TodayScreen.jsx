@@ -1,5 +1,6 @@
 import { RefreshCw, Settings } from "lucide-react";
 import { ScriptTitle } from "./Brand.jsx";
+import { babyDay } from "../babyMeals.js";
 
 export default function TodayScreen({
   MT,
@@ -21,6 +22,7 @@ export default function TodayScreen({
   todayPlan,
   todayDs,
   hasBaby,
+  babyAge,
   weekMacros,
   regen,
   MealCard,
@@ -28,6 +30,7 @@ export default function TodayScreen({
   onSettings,
 }) {
   const dm = weekMacros.days[todayDs] || {};
+  const baby = hasBaby ? babyDay(babyAge, todayDs) : null;
   return (
     <div className="screen">
       <div className="screen-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--space-3)" }}>
@@ -69,12 +72,19 @@ export default function TodayScreen({
       </div>
 
       {hasBaby && <section className="band band--flour" aria-labelledby="baby-label" style={{ marginTop: "var(--space-6)" }}>
-        <h2 className="label" id="baby-label" style={{ margin: "0 0 var(--space-2)" }}>Baby Meals</h2>
-        <ul className="menu-list">
-          {[["Breakfast", "Ragi porridge + banana"], ["Lunch", "Khichdi mash"], ["Dinner", "Curd rice + steamed veggies"]].map(([t, v]) => (
-            <li key={t} className="menu-line"><span className="small muted">{t}</span><span className="leader" aria-hidden="true" /><span className="menu-value" style={{ whiteSpace: "normal" }}>{v}</span></li>
-          ))}
-        </ul>
+        <h2 className="label" id="baby-label" style={{ margin: "0 0 var(--space-2)" }}>Baby Meals{baby ? ` · ${baby.band.l}` : ""}</h2>
+        {baby ? <>
+          <ul className="menu-list">
+            {["Breakfast", "Lunch", "Dinner"].map((t, i) => (
+              <li key={t} className="menu-line"><span className="small muted">{t}</span><span className="leader" aria-hidden="true" /><span className="menu-value" style={{ whiteSpace: "normal", textAlign: "right" }}>{baby.meals[i]}</span></li>
+            ))}
+          </ul>
+          <p className="small" style={{ margin: "var(--space-3) 0 0" }}>{baby.band.note}</p>
+          <p className="small muted" style={{ margin: "var(--space-2) 0 0" }}>Changes daily. Based on IAP, ICMR-NIN, WHO, NHS and AAP guidance. General guidance, not medical advice; check with your paediatrician, especially about allergies.</p>
+        </> : <>
+          <p className="small" style={{ margin: "0 0 var(--space-3)" }}>Choose your child's age to see meals for their stage.</p>
+          <button className="btn btn--sm" onClick={onSettings}>Choose age</button>
+        </>}
       </section>}
 
       <section className="band band--navy on-navy" aria-labelledby="today-nutrition" style={{ marginTop: hasBaby ? 0 : "var(--space-6)" }}>
