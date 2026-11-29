@@ -12,12 +12,10 @@ export default function TodayScreen({
   signInWithGoogle,
   eatCount,
   members,
-  eatingToday,
-  setEatingToday,
-  setServings,
-  setGrocery,
-  genGrocery,
-  plan,
+  eatingOff,
+  setEatingOff,
+  servings,
+  todayServings,
   todayFest,
   todayPlan,
   todayDs,
@@ -54,15 +52,19 @@ export default function TodayScreen({
       </div>
 
       <section aria-labelledby="eating-label" style={{ marginBottom: "var(--space-6)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-3)", marginBottom: "var(--space-3)" }}>
-          <span className="label" id="eating-label">Eating today: <span className="num">{eatCount}</span></span>
-          <button className="btn btn--sm" onClick={() => { setServings(eatCount); setGrocery(genGrocery(plan, eatCount)); }}>Update portions</button>
-        </div>
+        <span className="label" id="eating-label" style={{ display: "block", marginBottom: "var(--space-3)" }}>Eating today: <span className="num">{eatCount}</span> of <span className="num">{members.length}</span></span>
         <div className="chips">
-          {members.map((m, i) => <button key={m.id} className="chip" aria-pressed={eatingToday[m.id] !== false} onClick={() => setEatingToday(p => ({ ...p, [m.id]: p[m.id] === false }))}>
+          {members.map((m, i) => <button key={m.id} className="chip" aria-pressed={!eatingOff.includes(m.id)} onClick={() => setEatingOff(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id])}>
             {m.name || `P${i + 1}`}
           </button>)}
         </div>
+        <p className="small" role="status" style={{ margin: "var(--space-3) 0 0" }}>
+          {todayServings === servings
+            ? <>Today's recipes and groceries are for <span className="num">{servings}</span>. Tap a name if someone is out.</>
+            : todayServings === 0
+              ? <>Nobody is eating at home today, so today's meals are left off the grocery list.</>
+              : <>Cooking for <span className="num">{todayServings}</span> today instead of <span className="num">{servings}</span>. Recipes and the grocery list are adjusted for today only.</>}
+        </p>
       </section>
 
       {todayFest && <p style={{ margin: "0 0 var(--space-4)" }}><span className={`badge${todayFest.type === "fast" ? " badge--warm" : ""}`}>{todayFest.name}</span></p>}

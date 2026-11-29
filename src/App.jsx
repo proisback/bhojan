@@ -542,10 +542,24 @@ function genPlan(locked = {}, disliked = [], prefs = {}) {
   return plan;
 }
 
-function genGrocery(plan, servings = 6) {
-  const mult = servings / 4, map = {};
-  Object.values(plan).forEach(dp => Object.values(dp).forEach(m => {
+// Recipes are written for 4. Scale one quantity for display, rounding the way a cook would measure.
+const scaleQ = (q, f) => {
+  const r = q.match(/^([\d.]+)\s*(kg|g|ml|L|pcs?)$/i);
+  if (!r || f === 1) return q;
+  let v = parseFloat(r[1]) * f, u = r[2];
+  if (u === "g" && v >= 1000) { v /= 1000; u = "kg"; } else if (u === "ml" && v >= 1000) { v /= 1000; u = "L"; }
+  if (/^pc/i.test(u)) return `${Math.max(0.5, Math.round(v * 2) / 2)} pcs`;
+  if (u === "kg" || u === "L") return `${Math.round(v * 10) / 10}${u}`;
+  return `${v < 10 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5}${u}`;
+};
+
+// dayServings overrides the household servings for specific dates (e.g. today, when someone is out).
+function genGrocery(plan, servings = 6, dayServings = {}) {
+  const map = {};
+  Object.entries(plan).forEach(([ds, dp]) => Object.values(dp).forEach(m => {
     if (!m) return;
+    const mult = (dayServings[ds] ?? servings) / 4;
+    if (!mult) return; // nobody eating that day
     m.ingredients.forEach(ig => {
       const k = ig.n.toLowerCase();
       const qMatch = ig.q.match(/([\d.]+)\s*(g|kg|ml|L|pcs?|pc)/i);
@@ -634,20 +648,25 @@ export default function Bhojan() {
   const [babyAge, setBabyAge] = useState(BABY_KEYS.includes(saved?.babyAge) ? saved.babyAge : null);
   const [babyAgeError, setBabyAgeError] = useState(false);
   const [prefs, setPrefs] = useState(() => normPrefs(saved?.prefs));
-  const [eatingToday, setEatingToday] = useState({});
+  // Members switched off for today only; kept with its date so it resets tomorrow.
+  const [eatingOff, setEatingOff] = useState(saved?.eating?.ds === fmtD(new Date()) ? saved.eating.off : []);
   const [plan, setPlan] = useState(saved?.plan ?? null);
   const [locked, setLocked] = useState(saved?.locked ?? {});
   const [disliked, setDisliked] = useState(saved?.disliked ?? []);
   const [liked, setLiked] = useState(saved?.liked ?? []);
-  const [grocery, setGrocery] = useState(null);
   const [grocCheck, setGrocCheck] = useState(saved?.grocCheck ?? {});
   const [ratings, setRatings] = useState(saved?.ratings ?? {});
   const [swapT, setSwapT] = useState(null);
   const [detail, setDetail] = useState(null);
+  const [detailDs, setDetailDs] = useState(null); // the plan day a recipe was opened from, if any
   const [tasteIdx, setTasteIdx] = useState(0);
   const [suggest, setSuggest] = useState(null); // { kind, text } while the suggestion sheet is open
 
   const today = fmtD(new Date());
+  // Today's cooking = usual servings minus members who are out, so guests or help counted in servings stay.
+  const eatCount = members.filter(m => !eatingOff.includes(m.id)).length;
+  const todayServings = Math.max(0, servings - (members.length - eatCount));
+  const grocery = useMemo(() => plan ? genGrocery(plan, servings, todayServings !== servings && plan[today] ? { [today]: todayServings } : {}) : null, [plan, servings, todayServings, today]);
 
   // ── Auth listener ──
   useEffect(() => {
@@ -712,11 +731,7 @@ export default function Bhojan() {
   useEffect(() => {
     if (step === "main" && !plan) {
       const p = genPlan(locked, disliked, prefs);
-      setPlan(p); setGrocery(genGrocery(p, servings));
-      const eat = {}; members.forEach(m => { eat[m.id] = true; }); setEatingToday(eat);
-    } else if (step === "main" && plan && !grocery) {
-      setGrocery(genGrocery(plan, servings));
-      const eat = {}; members.forEach(m => { eat[m.id] = true; }); setEatingToday(eat);
+      setPlan(p);
     }
     // Only step and plan should trigger setup; adding the rest would regenerate on every edit.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -724,7 +739,7 @@ export default function Bhojan() {
 
   // ── Save to localStorage (immediate) + Supabase (debounced) ──
   useEffect(() => {
-    const state = { step, familyName, members, servings, hasBaby, babyAge, prefs, plan, locked, disliked, liked, grocCheck, ratings };
+    const state = { step, familyName, members, servings, hasBaby, babyAge, prefs, plan, locked, disliked, liked, grocCheck, ratings, eating: { ds: today, off: eatingOff } };
     saveLocal(state);
 
     if (!user) return;
@@ -738,7 +753,7 @@ export default function Bhojan() {
     }, 1500);
     // Saves on data changes only; user and householdId are read at save time.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, familyName, members, servings, hasBaby, babyAge, prefs, plan, locked, disliked, liked, grocCheck, ratings]);
+  }, [step, familyName, members, servings, hasBaby, babyAge, prefs, plan, locked, disliked, liked, grocCheck, ratings, eatingOff]);
 
   const signInWithGoogle = async () => {
     if (!supabase) return;
@@ -753,8 +768,8 @@ export default function Bhojan() {
     setSyncStatus(null);
   };
 
-  const regen = () => { const p = genPlan(locked, disliked, prefs); setPlan(p); setGrocery(genGrocery(p, servings)); };
-  const doSwap = meal => { if (!swapT) return; setPlan(p => { const u = { ...p, [swapT.ds]: { ...p[swapT.ds], [swapT.mt]: meal } }; setGrocery(genGrocery(u, servings)); return u; }); setSwapT(null); };
+  const regen = () => { const p = genPlan(locked, disliked, prefs); setPlan(p); };
+  const doSwap = meal => { if (!swapT) return; setPlan(p => { const u = { ...p, [swapT.ds]: { ...p[swapT.ds], [swapT.mt]: meal } }; return u; }); setSwapT(null); };
   const toggleLock = (ds, mt) => { const k = `${ds}-${mt}`; setLocked(p => { if (p[k]) { const n = { ...p }; delete n[k]; return n; } return { ...p, [k]: plan[ds][mt] }; }); };
 
   const shareWA = () => {
@@ -914,7 +929,6 @@ export default function Bhojan() {
   const todayDs = today in plan ? today : Object.keys(plan)[0];
   const todayFest = getFest(todayDs);
   // Members count as eating unless switched off, so people added in Settings are included.
-  const eatCount = members.filter(m => eatingToday[m.id] !== false).length;
 
   // ── Meal row ──
   const MealCard = ({ meal, ds, mt, compact, noActions, key }) => {
@@ -923,7 +937,7 @@ export default function Bhojan() {
     const size = compact ? 52 : 76;
     return (
       <div key={key} className={`meal${compact ? " meal--compact" : ""}`}>
-        <button className="meal-open" onClick={() => setDetail(meal)}>
+        <button className="meal-open" onClick={() => { setDetail(meal); setDetailDs(ds); }}>
           <FoodImg meal={meal} style={{ width: size, height: size }} />
           <span className="meal-body">
             <span className="label muted" style={{ display: "block" }}>{ML[mt]}</span>
@@ -947,6 +961,8 @@ export default function Bhojan() {
     if (!detail) return null;
     const m = detail, similar = (m.similar || []).map(id => DB.find(x => x.id === id)).filter(Boolean);
     const isLiked = liked.includes(m.id), isDisliked = disliked.includes(m.id);
+    // A recipe opened from today's plan is sized for who is eating today; otherwise for the usual servings.
+    const ppl = detailDs === today && todayServings ? todayServings : servings;
     return (
       <div className="scrim" onClick={() => setDetail(null)} onKeyDown={e => { if (e.key === "Escape") setDetail(null); }}>
         <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={e => e.stopPropagation()}>
@@ -956,7 +972,7 @@ export default function Bhojan() {
           </div>
           <FoodImg className="postcard postcard--wide" meal={m} style={{ height: 200 }} />
           <p style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", margin: "var(--space-6) 0 0" }}>
-            <span className="badge">{m.effort} min</span><span className="badge">{servings} ppl</span><span className="badge">{m.region}</span>{m.noOG && <span className="badge">No onion or garlic</span>}
+            <span className="badge">{m.effort} min</span><span className="badge">{ppl} ppl</span><span className="badge">{m.region}</span>{m.noOG && <span className="badge">No onion or garlic</span>}
           </p>
           <h3 className="label">Nutrition (estimate)</h3>
           {m.macros ? <>
@@ -971,9 +987,9 @@ export default function Bhojan() {
             <button className="chip" aria-pressed={isLiked} style={{ flex: 1 }} onClick={() => { setLiked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setDisliked(p => p.filter(x => x !== m.id)); }}>Show more like this</button>
             <button className="chip" aria-pressed={isDisliked} style={{ flex: 1 }} onClick={() => { setDisliked(p => p.includes(m.id) ? p.filter(x => x !== m.id) : [...p, m.id]); setLiked(p => p.filter(x => x !== m.id)); }}>Don't suggest this</button>
           </div>
-          <h3 className="label">Ingredients ({servings} servings)</h3>
+          <h3 className="label">Ingredients ({ppl} servings)</h3>
           <ul className="menu-list">
-            {m.ingredients.map((ig, i) => <li key={i} className="menu-line"><span>{ig.n}</span><span className="leader" aria-hidden="true" /><span className="menu-value">{ig.q}</span></li>)}
+            {m.ingredients.map((ig, i) => <li key={i} className="menu-line"><span>{ig.n}</span><span className="leader" aria-hidden="true" /><span className="menu-value">{scaleQ(ig.q, ppl / 4)}</span></li>)}
           </ul>
           {m.steps && <><h3 className="label">Preparation</h3>
             <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
@@ -984,7 +1000,7 @@ export default function Bhojan() {
             </ol></>}
           {similar.length > 0 && <><h3 className="label">Similar</h3>
             <div style={{ display: "flex", gap: "var(--space-4)", overflowX: "auto", padding: "var(--space-1) var(--space-1) var(--space-3)" }}>
-              {similar.map(sm => <button key={sm.id} onClick={() => setDetail(sm)} style={{ minWidth: 132, maxWidth: 132, flexShrink: 0, background: "none", border: 0, padding: 0, textAlign: "left", cursor: "pointer" }}>
+              {similar.map(sm => <button key={sm.id} onClick={() => { setDetail(sm); setDetailDs(null); }} style={{ minWidth: 132, maxWidth: 132, flexShrink: 0, background: "none", border: 0, padding: 0, textAlign: "left", cursor: "pointer" }}>
                 <FoodImg meal={sm} style={{ width: 128, height: 80, aspectRatio: "auto" }} />
                 <span style={{ display: "block", fontWeight: 700, marginTop: "var(--space-2)", lineHeight: 1.3 }}>{sm.name}</span>
                 <span className="small muted">{sm.macros ? `~${sm.macros.cal}kcal` : "No estimate"} · {sm.effort}m</span>
@@ -1033,10 +1049,10 @@ export default function Bhojan() {
       <Awning />
       <div className="app-col">
         <main key={screen} className="enter">
-          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingToday={eatingToday} setEatingToday={setEatingToday} setServings={setServings} setGrocery={setGrocery} genGrocery={genGrocery} plan={plan} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} babyAge={babyAge} weekMacros={weekMacros} regen={regen} MealCard={MealCard} onSuggest={setSuggest} onSettings={() => setScreen("settings")} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} setGrocery={setGrocery} plan={plan} shareGrocWA={shareGrocWA} genGrocery={genGrocery} C={C} />}
-          {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={setDetail} FoodImg={FoodImg} onSuggest={setSuggest} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
+          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingOff={eatingOff} setEatingOff={setEatingOff} servings={servings} todayServings={todayServings} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} babyAge={babyAge} weekMacros={weekMacros} regen={regen} MealCard={MealCard} onSuggest={setSuggest} onSettings={() => setScreen("settings")} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} todayServings={plan[today] ? todayServings : servings} shareGrocWA={shareGrocWA} C={C} />}
+          {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={m => { setDetail(m); setDetailDs(null); }} FoodImg={FoodImg} onSuggest={setSuggest} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
           {screen === "settings" && <SettingsScreen
-            family={{ familyName, setFamilyName, members, setMembers, servings, setServings: n => { setServings(n); setGrocery(genGrocery(plan, n)); }, hasBaby, setHasBaby, babyAge, setBabyAge }}
+            family={{ familyName, setFamilyName, members, setMembers, servings, setServings, hasBaby, setHasBaby, babyAge, setBabyAge }}
             prefs={prefs} setPrefs={setPrefs} onReplan={() => { regen(); setScreen("week"); }} onBack={() => setScreen("today")}
             user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} />}
         </main>

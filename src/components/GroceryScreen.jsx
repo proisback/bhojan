@@ -10,10 +10,8 @@ export default function GroceryScreen({
   setGrocCheck,
   servings,
   setServings,
-  setGrocery,
-  plan,
+  todayServings,
   shareGrocWA,
-  genGrocery,
 }) {
   if (!grocery) return (
     <div className="screen">
@@ -25,17 +23,19 @@ export default function GroceryScreen({
     </div>
   );
   const total = Object.values(grocery).flat().length;
-  const checked = Object.values(grocCheck).filter(Boolean).length;
+  // Count only ticks on items that are on this week's list; ticks on swapped-out items don't apply.
+  const checked = Object.values(grocery).flat().filter(it => grocCheck[it.name]).length;
   return (
     <div className="screen">
       <div className="screen-head">
         <ScriptTitle>Grocery</ScriptTitle>
         <span className="label num">{servings} servings · {checked} of {total} already at home</span>
+        {todayServings !== servings && <p className="small" style={{ margin: "var(--space-2) 0 0" }}>Today's meals are counted for <span className="num">{todayServings}</span>, as set on Today.</p>}
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)", alignItems: "center", justifyContent: "space-between", marginBottom: "var(--space-4)" }}>
         <label style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
           <span className="label">Servings</span>
-          <select className="select num" value={servings} onChange={e => { setServings(+e.target.value); setGrocery(genGrocery(plan, +e.target.value)); }}>
+          <select className="select num" value={servings} onChange={e => setServings(+e.target.value)}>
             {[2, 3, 4, 5, 6, 7, 8, 10].map(n => <option key={n} value={n}>{n}</option>)}
           </select>
         </label>
