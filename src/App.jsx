@@ -49,8 +49,8 @@ const IMG = {
   default_food: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Indian_Thali.jpg/320px-Indian_Thali.jpg",
 };
 
-const C = { bg: "#FFFAF3", card: "#FFFDF8", border: "#F0E6D6", orange: "#D4760A", orangeL: "#FFF0DC", brown: "#2D1B0E", brownM: "#5D4037", brownL: "#A08060", green: "#2E7D32", greenBg: "#E8F5E9", red: "#D32F2F", purple: "#7B52AB" };
-const fonts = `@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap');`;
+// Palette points at the design tokens in index.css; never hard-code a colour here.
+const C = { bg: "var(--bg)", card: "var(--surface)", border: "var(--border)", orange: "var(--color-brick)", orangeL: "var(--color-flour)", brown: "var(--fg)", brownM: "var(--fg)", brownL: "var(--muted)", green: "var(--color-navy)", greenBg: "var(--color-flour)", red: "var(--color-stamp)", purple: "var(--color-dusk)" };
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const FDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const MT = ["breakfast", "lunch", "dinner"];
@@ -703,7 +703,7 @@ export default function Bhojan() {
   if (authLoading) {
     return (
       <div style={{ fontFamily: "'Source Sans 3',sans-serif", minHeight: "100vh", background: C.bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <style>{fonts}</style>
+        
         <div style={{ textAlign: "center" }}>
           <div style={{ fontSize: 48, marginBottom: 8 }}>🍲</div>
           <div style={{ fontFamily: "'Outfit'", fontSize: 20, fontWeight: 700, color: C.brown }}>Loading...</div>
@@ -716,7 +716,7 @@ export default function Bhojan() {
   if (supabase && !user && step === "onboard" && !skipLogin) {
     return (
       <div style={{ fontFamily: "'Source Sans 3',sans-serif", minHeight: "100vh", background: C.bg, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-        <style>{fonts}</style>
+        
         <div style={{ textAlign: "center", maxWidth: 360 }}>
           <div style={{ fontSize: 64, marginBottom: 8 }}>🍲</div>
           <h1 style={{ fontFamily: "'Outfit'", fontSize: 36, fontWeight: 900, color: C.brown, margin: "0 0 4px", letterSpacing: "-0.03em" }}>Bhojan</h1>
@@ -737,7 +737,7 @@ export default function Bhojan() {
     const regions = ["North", "South", "West", "Fusion"];
     return (
       <div style={{ fontFamily: "'Source Sans 3',sans-serif", minHeight: "100vh", background: C.bg, padding: 20, maxWidth: 440, margin: "0 auto" }}>
-        <style>{fonts}</style>
+        
         <style>{`@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}`}</style>
 
         {/* Progress */}
@@ -836,7 +836,7 @@ export default function Bhojan() {
     if (!meal || tasteIdx >= tasteMeals.length) { setStep("main"); return null; }
     return (
       <div style={{ fontFamily: "'Source Sans 3',sans-serif", minHeight: "100vh", background: C.bg, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 20 }}>
-        <style>{fonts}</style>
+        
         <style>{`@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}`}</style>
         <p style={{ fontSize: 12, color: C.brownL, fontWeight: 600, marginBottom: 6 }}>{tasteIdx + 1}/{tasteMeals.length} — Like, Neutral, or Dislike</p>
         <div style={{ width: "100%", maxWidth: 360, height: 4, borderRadius: 2, background: C.border, marginBottom: 20, overflow: "hidden" }}>
@@ -985,7 +985,7 @@ export default function Bhojan() {
 
   return (
     <div style={{ fontFamily: "'Source Sans 3',sans-serif", minHeight: "100vh", background: C.bg, maxWidth: 480, margin: "0 auto", position: "relative" }}>
-      <style>{fonts}</style>
+      
       <style>{`@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}} *{box-sizing:border-box} ::-webkit-scrollbar{width:0}`}</style>
       <div style={{ animation: "fadeIn 0.3s ease" }}>
         {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingToday={eatingToday} setEatingToday={setEatingToday} setServings={setServings} setGrocery={setGrocery} genGrocery={genGrocery} plan={plan} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} weekMacros={weekMacros} regen={regen} MealCard={MealCard} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} setGrocery={setGrocery} plan={plan} shareGrocWA={shareGrocWA} genGrocery={genGrocery} C={C} />}

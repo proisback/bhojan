@@ -3,8 +3,8 @@
   "short_name": "Bhojan",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFAF3",
-  "theme_color": "#D4760A",
+  "background_color": "#FFCB47",
+  "theme_color": "#FFCB47",
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
