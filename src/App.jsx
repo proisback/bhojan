@@ -33,7 +33,7 @@ const DB = [
   {
     id: "b01", name: "Aloo Paratha", type: "breakfast", region: "North", effort: 30, season: "all", combo: ["Curd", "Pickle"],
     ingredients: [{ n: "Wheat flour", q: "500g" }, { n: "Potato", q: "400g" }, { n: "Green chili", q: "3 pcs" }, { n: "Coriander leaves", q: "30g" }, { n: "Cumin seeds", q: "5g" }, { n: "Ghee", q: "40g" }, { n: "Salt", q: "10g" }],
-    tags: ["filling", "kid-friendly", "medium"], noOG: false, macros: { cal: 320, p: 8, c: 45, f: 13, fb: 4 },
+    tags: ["filling", "kid-friendly", "medium"], noOG: true, macros: { cal: 320, p: 8, c: 45, f: 13, fb: 4 },
     steps: ["Boil, peel and mash potatoes. Mix with chopped chili, coriander, cumin, salt.", "Knead soft dough with wheat flour, water, pinch of salt. Rest 15 min covered.", "Divide dough into balls. Roll, stuff with potato mix, seal edges, roll flat gently.", "Cook on hot tawa with ghee, pressing edges, till golden brown on both sides.", "Serve hot with fresh curd, pickle, and a pat of butter."], similar: ["b12", "b11", "b17"]
   },
   {
@@ -51,7 +51,7 @@ const DB = [
   {
     id: "b04", name: "Idli Sambhar", type: "breakfast", region: "South", effort: 15, season: "all", combo: ["Coconut chutney"],
     ingredients: [{ n: "Idli batter", q: "500g" }, { n: "Toor dal", q: "150g" }, { n: "Mixed vegetables", q: "200g" }, { n: "Tamarind", q: "20g" }, { n: "Sambhar powder", q: "15g" }, { n: "Mustard seeds", q: "5g" }, { n: "Curry leaves", q: "8 pcs" }],
-    tags: ["healthy", "steamed", "medium"], noOG: false, macros: { cal: 220, p: 9, c: 38, f: 4, fb: 5 },
+    tags: ["healthy", "steamed", "medium"], noOG: true, macros: { cal: 220, p: 9, c: 38, f: 4, fb: 5 },
     steps: ["Pour batter into greased idli moulds.", "Steam 10-12 min till toothpick comes clean.", "Cook toor dal soft. Sauté vegetables with sambhar powder.", "Add tamarind water and cooked dal. Simmer 10 min.", "Serve soft idlis with hot sambhar and coconut chutney."], similar: ["b05", "b10"]
   },
   {
@@ -63,7 +63,7 @@ const DB = [
   {
     id: "b06", name: "Moong Dal Chilla", type: "breakfast", region: "North", effort: 20, season: "all", combo: ["Green chutney", "Curd"],
     ingredients: [{ n: "Moong dal", q: "250g" }, { n: "Green chili", q: "2 pcs" }, { n: "Ginger", q: "10g" }, { n: "Cumin", q: "5g" }, { n: "Coriander leaves", q: "20g" }, { n: "Salt", q: "8g" }, { n: "Oil", q: "15ml" }],
-    tags: ["protein", "healthy", "medium"], noOG: false, macros: { cal: 200, p: 14, c: 28, f: 4, fb: 6 },
+    tags: ["protein", "healthy", "medium"], noOG: true, macros: { cal: 200, p: 14, c: 28, f: 4, fb: 6 },
     steps: ["Soak moong dal 4 hours. Grind smooth with chili, ginger, water.", "Add cumin, coriander, salt. Pouring consistency.", "Heat non-stick tawa. Spread thin like dosa.", "Cook till bottom sets. Flip, cook other side.", "Serve with green chutney and curd."], similar: ["b07", "b14"]
   },
   {
@@ -81,25 +81,25 @@ const DB = [
   {
     id: "b09", name: "Methi Thepla", type: "breakfast", region: "West", effort: 25, season: "winter", combo: ["Curd", "Pickle", "Chai"],
     ingredients: [{ n: "Wheat flour", q: "300g" }, { n: "Besan", q: "50g" }, { n: "Fenugreek leaves", q: "100g" }, { n: "Yogurt", q: "60g" }, { n: "Turmeric", q: "3g" }, { n: "Chili powder", q: "5g" }, { n: "Oil", q: "20ml" }, { n: "Salt", q: "8g" }],
-    tags: ["healthy", "travel", "medium"], noOG: false, macros: { cal: 260, p: 9, c: 38, f: 8, fb: 4 },
+    tags: ["healthy", "travel", "medium"], noOG: true, macros: { cal: 260, p: 9, c: 38, f: 8, fb: 4 },
     steps: ["Wash and chop methi leaves fine.", "Mix flour, besan, methi, turmeric, chili, salt, yogurt.", "Knead firm dough. Rest 10 min.", "Roll thin, cook on tawa with oil both sides.", "Serve with curd and pickle."], similar: ["b01", "b17"]
   },
   {
     id: "b10", name: "Rava Dosa", type: "breakfast", region: "South", effort: 15, season: "all", combo: ["Chutney"],
     ingredients: [{ n: "Semolina", q: "150g" }, { n: "Rice flour", q: "100g" }, { n: "Maida", q: "50g" }, { n: "Cumin", q: "5g" }, { n: "Black pepper", q: "3g" }, { n: "Curry leaves", q: "8 pcs" }, { n: "Salt", q: "8g" }],
-    tags: ["quick", "crispy", "medium"], noOG: false, macros: { cal: 240, p: 5, c: 38, f: 8, fb: 2 },
+    tags: ["quick", "crispy", "medium"], noOG: true, macros: { cal: 240, p: 5, c: 38, f: 8, fb: 2 },
     steps: ["Mix semolina, rice flour, maida with water. Add seasoning.", "No fermentation needed.", "Heat tawa very hot. Pour from edges to center.", "Drizzle oil. Cook high heat till crisp.", "Fold and serve with chutney."], similar: ["b05", "b04"]
   },
   {
     id: "b11", name: "Mooli Paratha", type: "breakfast", region: "North", effort: 35, season: "winter", combo: ["Butter", "Curd"],
     ingredients: [{ n: "Wheat flour", q: "400g" }, { n: "White radish", q: "400g" }, { n: "Green chili", q: "3 pcs" }, { n: "Coriander", q: "20g" }, { n: "Ajwain", q: "5g" }, { n: "Ghee", q: "40g" }, { n: "Salt", q: "10g" }],
-    tags: ["filling", "seasonal", "medium"], noOG: false, macros: { cal: 300, p: 7, c: 42, f: 12, fb: 4 },
+    tags: ["filling", "seasonal", "medium"], noOG: true, macros: { cal: 300, p: 7, c: 42, f: 12, fb: 4 },
     steps: ["Grate mooli, squeeze water. Save water for dough.", "Mix mooli with chili, coriander, ajwain, salt.", "Knead dough using mooli water.", "Stuff and roll. Cook on tawa with ghee.", "Serve with butter and curd."], similar: ["b01", "b12"]
   },
   {
     id: "b12", name: "Paneer Paratha", type: "breakfast", region: "North", effort: 30, season: "all", combo: ["Curd", "Pickle"],
     ingredients: [{ n: "Wheat flour", q: "400g" }, { n: "Paneer", q: "250g" }, { n: "Green chili", q: "2 pcs" }, { n: "Coriander", q: "20g" }, { n: "Cumin", q: "5g" }, { n: "Ghee", q: "40g" }, { n: "Salt", q: "8g" }],
-    tags: ["protein", "filling", "mild"], noOG: false, macros: { cal: 350, p: 14, c: 40, f: 16, fb: 3 },
+    tags: ["protein", "filling", "mild"], noOG: true, macros: { cal: 350, p: 14, c: 40, f: 16, fb: 3 },
     steps: ["Grate paneer. Mix with chili, coriander, cumin, salt.", "Knead soft dough.", "Stuff and roll gently.", "Cook with ghee till golden.", "Serve with curd and pickle."], similar: ["b01", "b11"]
   },
   {
@@ -112,7 +112,7 @@ const DB = [
     id: "b15", name: "Puri Aloo", type: "breakfast", region: "North", effort: 30, season: "all", combo: ["Pickle"],
     ingredients: [{ n: "Wheat flour", q: "300g" }, { n: "Potato", q: "400g" }, { n: "Onion", q: "100g" }, { n: "Cumin", q: "5g" }, { n: "Turmeric", q: "3g" }, { n: "Oil", q: "500ml" }, { n: "Salt", q: "10g" }],
     tags: ["weekend", "festive", "medium"], noOG: false, macros: { cal: 400, p: 8, c: 52, f: 18, fb: 4 },
-    steps: ["Knead stiff dough. Rest 15 min.", "Cook aloo sabzi with cumin, turmeric.", "Roll small puris. Deep fry till puffed golden.", "Drain.", "Serve with aloo sabzi."], similar: ["b01", "b13"]
+    steps: ["Knead stiff dough. Rest 15 min.", "Cook aloo sabzi with cumin, turmeric.", "Roll small puris. Deep fry till puffed golden.", "Drain.", "Serve with aloo sabzi."], similar: ["b01"]
   },
   {
     id: "b16", name: "Vermicelli Upma", type: "breakfast", region: "South", effort: 15, season: "all", combo: ["Chutney"],
@@ -123,13 +123,13 @@ const DB = [
   {
     id: "b17", name: "Gobhi Paratha", type: "breakfast", region: "North", effort: 30, season: "winter", combo: ["Butter", "Curd"],
     ingredients: [{ n: "Wheat flour", q: "400g" }, { n: "Cauliflower", q: "350g" }, { n: "Green chili", q: "2 pcs" }, { n: "Amchur", q: "5g" }, { n: "Ghee", q: "40g" }, { n: "Salt", q: "10g" }],
-    tags: ["seasonal", "filling", "medium"], noOG: false, macros: { cal: 290, p: 8, c: 40, f: 11, fb: 4 },
+    tags: ["seasonal", "filling", "medium"], noOG: true, macros: { cal: 290, p: 8, c: 40, f: 11, fb: 4 },
     steps: ["Grate cauliflower fine, squeeze water.", "Mix with chili, amchur, salt.", "Knead dough. Stuff and roll.", "Cook with ghee till golden.", "Serve with butter and curd."], similar: ["b01", "b11"]
   },
   {
     id: "b18", name: "Dhokla", type: "breakfast", region: "West", effort: 25, season: "all", combo: ["Green chutney"],
     ingredients: [{ n: "Besan", q: "250g" }, { n: "Curd", q: "100g" }, { n: "Eno fruit salt", q: "5g" }, { n: "Mustard seeds", q: "5g" }, { n: "Curry leaves", q: "8 pcs" }, { n: "Sugar", q: "15g" }, { n: "Lemon", q: "1 pc" }, { n: "Salt", q: "8g" }],
-    tags: ["steamed", "light", "mild"], noOG: false, macros: { cal: 180, p: 10, c: 26, f: 4, fb: 3 },
+    tags: ["steamed", "light", "mild"], noOG: true, macros: { cal: 180, p: 10, c: 26, f: 4, fb: 3 },
     steps: ["Mix besan, curd, water, salt, turmeric, sugar.", "Add Eno and lemon juice just before steaming.", "Steam 15 min in greased plate.", "Make tadka: mustard, curry leaves, chili, water, sugar.", "Cut and pour tadka. Serve with chutney."], similar: ["b06", "b07"]
   },
   {
@@ -180,19 +180,19 @@ const DB = [
     id: "l05", name: "Palak Paneer + Rice", type: "lunch", region: "North", effort: 30, season: "winter", combo: ["Rice", "Raita"],
     ingredients: [{ n: "Paneer", q: "300g" }, { n: "Spinach", q: "500g" }, { n: "Onion", q: "100g" }, { n: "Tomato", q: "100g" }, { n: "Cream", q: "40ml" }, { n: "Ginger", q: "10g" }, { n: "Garam masala", q: "5g" }, { n: "Rice", q: "400g" }, { n: "Salt", q: "10g" }],
     tags: ["healthy", "iron-rich", "medium"], noOG: false, macros: { cal: 380, p: 20, c: 28, f: 22, fb: 6 },
-    steps: ["Blanch spinach. Blend.", "Sauté onion, ginger, tomato. Blend.", "Cook paste with spices. Add spinach puree.", "Add paneer. Cook 5 min.", "Finish with cream. Serve with rice."], similar: ["l08", "l15"]
+    steps: ["Blanch spinach. Blend.", "Sauté onion, ginger, tomato. Blend.", "Cook paste with spices. Add spinach puree.", "Add paneer. Cook 5 min.", "Finish with cream. Serve with rice."], similar: ["l08"]
   },
   {
     id: "l06", name: "Sambhar Rice", type: "lunch", region: "South", effort: 30, season: "all", combo: ["Papad", "Pickle"],
     ingredients: [{ n: "Toor dal", q: "200g" }, { n: "Mixed vegetables", q: "300g" }, { n: "Tamarind", q: "20g" }, { n: "Sambhar powder", q: "15g" }, { n: "Mustard seeds", q: "5g" }, { n: "Rice", q: "400g" }, { n: "Salt", q: "10g" }],
-    tags: ["healthy", "everyday", "medium"], noOG: false, macros: { cal: 380, p: 14, c: 60, f: 8, fb: 10 },
+    tags: ["healthy", "everyday", "medium"], noOG: true, macros: { cal: 380, p: 14, c: 60, f: 8, fb: 10 },
     steps: ["Cook toor dal soft. Mash.", "Cook vegetables separately.", "Make tadka. Add tamarind, sambhar powder, vegetables, dal.", "Simmer 10 min.", "Serve over rice."], similar: ["l23", "l04"]
   },
   {
     id: "l08", name: "Paneer Butter Masala + Naan", type: "lunch", region: "North", effort: 35, season: "all", combo: ["Naan", "Raita"],
     ingredients: [{ n: "Paneer", q: "300g" }, { n: "Tomato", q: "300g" }, { n: "Cashew", q: "30g" }, { n: "Butter", q: "60g" }, { n: "Cream", q: "60ml" }, { n: "Onion", q: "100g" }, { n: "Kasuri methi", q: "5g" }, { n: "Naan", q: "6 pcs" }, { n: "Salt", q: "10g" }],
     tags: ["rich", "kid-friendly", "medium"], noOG: false, macros: { cal: 450, p: 18, c: 22, f: 32, fb: 3 },
-    steps: ["Blend tomato, onion, cashew smooth.", "Cook paste in butter till thick.", "Add spices, sugar, salt.", "Add paneer and cream. Simmer 5 min.", "Finish with kasuri methi. Serve with naan."], similar: ["l05", "l15"]
+    steps: ["Blend tomato, onion, cashew smooth.", "Cook paste in butter till thick.", "Add spices, sugar, salt.", "Add paneer and cream. Simmer 5 min.", "Finish with kasuri methi. Serve with naan."], similar: ["l05"]
   },
   {
     id: "l10", name: "Pav Bhaji", type: "lunch", region: "West", effort: 35, season: "all", combo: ["Pav", "Onion", "Lemon"],
@@ -227,13 +227,13 @@ const DB = [
   {
     id: "l19", name: "Khichdi + Kadhi", type: "lunch", region: "West", effort: 25, season: "monsoon", combo: ["Papad", "Pickle"],
     ingredients: [{ n: "Rice", q: "250g" }, { n: "Moong dal", q: "125g" }, { n: "Turmeric", q: "3g" }, { n: "Ghee", q: "30g" }, { n: "Cumin", q: "5g" }, { n: "Besan", q: "50g" }, { n: "Curd", q: "200g" }, { n: "Salt", q: "10g" }],
-    tags: ["comfort", "healing", "mild"], noOG: false, macros: { cal: 340, p: 12, c: 52, f: 9, fb: 5 },
+    tags: ["comfort", "healing", "mild"], noOG: true, macros: { cal: 340, p: 12, c: 52, f: 9, fb: 5 },
     steps: ["Wash rice and dal. Pressure cook soft with turmeric, ghee.", "Make mini kadhi: besan + curd + water. Boil.", "Add tadka to kadhi.", "Top khichdi with ghee.", "Serve with kadhi, papad, pickle."], similar: ["l04", "l12"]
   },
   {
     id: "l23", name: "Rasam Rice", type: "lunch", region: "South", effort: 20, season: "monsoon", combo: ["Papad"],
     ingredients: [{ n: "Tomato", q: "200g" }, { n: "Tamarind", q: "15g" }, { n: "Pepper", q: "5g" }, { n: "Cumin", q: "5g" }, { n: "Curry leaves", q: "8 pcs" }, { n: "Mustard seeds", q: "5g" }, { n: "Basmati rice", q: "400g" }, { n: "Salt", q: "8g" }],
-    tags: ["light", "healing", "medium"], noOG: false, macros: { cal: 280, p: 7, c: 52, f: 5, fb: 3 },
+    tags: ["light", "healing", "medium"], noOG: true, macros: { cal: 280, p: 7, c: 52, f: 5, fb: 3 },
     steps: ["Mash tomato. Add tamarind water, pepper, cumin, salt.", "Boil. Let it froth.", "Make mustard-curry leaf tadka.", "Pour over rasam.", "Serve over rice."], similar: ["l06", "l04"]
   },
   {
@@ -307,7 +307,7 @@ const DB = [
   {
     id: "d11", name: "Idli + Sambhar Dinner", type: "dinner", region: "South", effort: 15, season: "all", combo: ["Chutney"],
     ingredients: [{ n: "Idli batter", q: "500g" }, { n: "Toor dal", q: "150g" }, { n: "Mixed vegetables", q: "200g" }, { n: "Sambhar powder", q: "15g" }, { n: "Tamarind", q: "15g" }, { n: "Coconut", q: "50g" }, { n: "Salt", q: "10g" }],
-    tags: ["light", "steamed", "healthy", "medium"], noOG: false, macros: { cal: 250, p: 10, c: 40, f: 5, fb: 5 },
+    tags: ["light", "steamed", "healthy", "medium"], noOG: true, macros: { cal: 250, p: 10, c: 40, f: 5, fb: 5 },
     steps: ["Steam idlis in greased moulds.", "Cook thick sambhar with lots of vegetables.", "Make fresh coconut chutney.", "Serve hot idlis with sambhar and chutney.", "Light, easily digestible dinner."], similar: ["d03", "d04"]
   },
   {
@@ -318,7 +318,7 @@ const DB = [
   },
   {
     id: "d13", name: "Stuffed Paratha Dinner", type: "dinner", region: "North", effort: 35, season: "winter", combo: ["Curd", "Pickle"],
-    ingredients: [{ n: "Wheat flour", q: "400g" }, { n: "Paneer", q: "200g" }, { n: "Potato", q: "200g" }, { n: "Onion (for raita)", q: "50g" }, { n: "Curd", q: "300g" }, { n: "Pickle", q: "30g" }, { n: "Ghee", q: "40g" }, { n: "Salt", q: "10g" }],
+    ingredients: [{ n: "Wheat flour", q: "400g" }, { n: "Paneer", q: "200g" }, { n: "Potato", q: "200g" }, { n: "Onion", q: "50g" }, { n: "Curd", q: "300g" }, { n: "Pickle", q: "30g" }, { n: "Ghee", q: "40g" }, { n: "Salt", q: "10g" }],
     tags: ["filling", "winter", "medium"], noOG: false, macros: { cal: 400, p: 15, c: 45, f: 18, fb: 4 },
     steps: ["Make paneer-aloo filling with spices.", "Knead dough. Stuff and roll parathas.", "Cook on tawa with ghee.", "Beat curd with onion, cumin for raita.", "Serve parathas with curd and pickle — a complete dinner."], similar: ["d01", "d09"]
   },
@@ -361,12 +361,12 @@ const DB = [
   {
     id: "d20", name: "Sarson Saag + Makki Roti", type: "dinner", region: "North", effort: 45, season: "winter", combo: ["Jaggery", "Butter"],
     ingredients: [{ n: "Mustard greens", q: "500g" }, { n: "Spinach", q: "200g" }, { n: "Maize flour", q: "250g" }, { n: "Ghee", q: "40g" }, { n: "Ginger", q: "10g" }, { n: "Green chili", q: "2 pcs" }, { n: "Butter", q: "30g" }, { n: "Jaggery", q: "20g" }],
-    tags: ["seasonal", "punjabi", "medium"], noOG: false, macros: { cal: 360, p: 10, c: 44, f: 16, fb: 8 },
+    tags: ["seasonal", "punjabi", "medium"], noOG: true, macros: { cal: 360, p: 10, c: 44, f: 16, fb: 8 },
     steps: ["Chop and pressure cook greens with ginger, chili.", "Blend coarsely. Cook on low 30 min.", "Pat makki rotis. Cook on tawa with ghee.", "Top saag with butter.", "Serve with makki roti and jaggery."], similar: ["d13"]
   },
   {
     id: "d21", name: "Cheese Grilled Sandwich", type: "dinner", region: "Fusion", effort: 15, season: "all", combo: ["Tomato soup"],
-    ingredients: [{ n: "Bread", q: "12 slices" }, { n: "Cheese", q: "150g" }, { n: "Capsicum", q: "50g" }, { n: "Onion", q: "50g" }, { n: "Tomato", q: "80g" }, { n: "Corn", q: "50g" }, { n: "Green chutney", q: "30g" }, { n: "Butter", q: "40g" }, { n: "Mixed vegetables (for soup)", q: "200g" }, { n: "Salt", q: "8g" }],
+    ingredients: [{ n: "Bread", q: "12 pcs" }, { n: "Cheese", q: "150g" }, { n: "Capsicum", q: "50g" }, { n: "Onion", q: "50g" }, { n: "Tomato", q: "80g" }, { n: "Corn", q: "50g" }, { n: "Green chutney", q: "30g" }, { n: "Butter", q: "40g" }, { n: "Mixed vegetables", q: "200g" }, { n: "Salt", q: "8g" }],
     tags: ["quick", "kid-friendly", "fusion", "mild"], noOG: false, macros: { cal: 350, p: 14, c: 38, f: 16, fb: 3 },
     steps: ["Spread green chutney on bread. Layer cheese, chopped vegetables.", "Grill in sandwich maker or on tawa with butter.", "For soup: cook vegetables, blend, season.", "Cut sandwiches diagonally.", "Serve with hot tomato soup."], similar: ["d08", "d09"]
   },
