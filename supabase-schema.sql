@@ -9,7 +9,7 @@ create table households (
   owner_id uuid references auth.users(id) on delete cascade not null,
   name text not null default '',
   servings int not null default 6,
-  has_baby boolean not null default true,
+  has_baby boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
