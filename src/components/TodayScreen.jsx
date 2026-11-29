@@ -1,4 +1,4 @@
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Settings } from "lucide-react";
 import { ScriptTitle } from "./Brand.jsx";
 
 export default function TodayScreen({
@@ -25,6 +25,7 @@ export default function TodayScreen({
   regen,
   MealCard,
   onSuggest,
+  onSettings,
 }) {
   const dm = weekMacros.days[todayDs] || {};
   return (
@@ -35,11 +36,14 @@ export default function TodayScreen({
           <span className="label">{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "var(--space-2)", flexShrink: 0 }}>
-          {user ? (
-            <button className="btn btn--sm" onClick={signOut}>Sign out</button>
-          ) : supabase ? (
-            <button className="btn btn--sm" onClick={signInWithGoogle}>Sign in</button>
-          ) : null}
+          <div style={{ display: "flex", gap: "var(--space-2)" }}>
+            {user ? (
+              <button className="btn btn--sm" onClick={signOut}>Sign out</button>
+            ) : supabase ? (
+              <button className="btn btn--sm" onClick={signInWithGoogle}>Sign in</button>
+            ) : null}
+            <button className="btn btn--icon btn--sm" aria-label="Settings" onClick={onSettings}><Settings size={18} strokeWidth={2.75} aria-hidden="true" /></button>
+          </div>
           <span role="status" className="small" style={{ fontWeight: 700, color: syncStatus === "offline" ? "var(--color-stamp)" : "var(--fg)" }}>
             {syncStatus === "saving" ? "Saving…" : syncStatus === "saved" ? "Saved" : syncStatus === "offline" ? "Offline. Kept on this device." : ""}
           </span>
@@ -52,7 +56,7 @@ export default function TodayScreen({
           <button className="btn btn--sm" onClick={() => { setServings(eatCount); setGrocery(genGrocery(plan, eatCount)); }}>Update portions</button>
         </div>
         <div className="chips">
-          {members.map((m, i) => <button key={m.id} className="chip" aria-pressed={!!eatingToday[m.id]} onClick={() => setEatingToday(p => ({ ...p, [m.id]: !p[m.id] }))}>
+          {members.map((m, i) => <button key={m.id} className="chip" aria-pressed={eatingToday[m.id] !== false} onClick={() => setEatingToday(p => ({ ...p, [m.id]: p[m.id] === false }))}>
             {m.name || `P${i + 1}`}
           </button>)}
         </div>

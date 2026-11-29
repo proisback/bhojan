@@ -10,7 +10,9 @@ import ReviewScreen from "./components/ReviewScreen.jsx";
 import { Awning, ScriptTitle } from "./components/Brand.jsx";
 import MealArt from "./components/MealArt.jsx";
 import SuggestSheet from "./components/SuggestSheet.jsx";
-import { House, CalendarDays, ShoppingBasket, HeartPulse, BookOpen, ClipboardCheck, RefreshCw, Lock, Pin, X, ArrowRight, ArrowLeft, ThumbsUp, ThumbsDown, Plus } from "lucide-react";
+import SettingsScreen from "./components/SettingsScreen.jsx";
+import { FamilyFields, FoodFields } from "./components/PrefFields.jsx";
+import { House, CalendarDays, ShoppingBasket, HeartPulse, BookOpen, ClipboardCheck, RefreshCw, Lock, Pin, X, ArrowRight, ArrowLeft, ThumbsUp, ThumbsDown } from "lucide-react";
 
 // ═════════════════════════════════════════════════════════════
 // BHOJAN v3 — Indian Vegetarian Family Meal Planner
@@ -820,7 +822,6 @@ export default function Bhojan() {
 
   // ═══ ONBOARDING (2 steps, then taste test) ═══
   if (step === "onboard") {
-    const fieldGap = { marginBottom: "var(--space-8)" };
     return (
       <div className="app">
         <Awning />
@@ -835,34 +836,7 @@ export default function Bhojan() {
                 <ScriptTitle>Bhojan</ScriptTitle>
                 <p className="lede" style={{ marginTop: "var(--space-3)" }}>Your week's meals, decided in 60 seconds.</p>
               </div>
-              <label className="field" style={fieldGap}>
-                <span className="label">Family Name</span>
-                <input className="field-input" value={familyName} onChange={e => setFamilyName(e.target.value)} placeholder="e.g., Sharma Parivar" />
-              </label>
-              <div role="group" aria-labelledby="members-label" style={fieldGap}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span className="label" id="members-label">Family Members</span>
-                  <button className="btn btn--sm" onClick={() => setMembers(p => [...p, { id: Date.now(), name: "", role: "" }])}><Plus size={16} strokeWidth={3} aria-hidden="true" /> Add</button>
-                </div>
-                {members.map((m, i) => (
-                  <div key={m.id} style={{ display: "flex", gap: "var(--space-3)", alignItems: "flex-end" }}>
-                    <input className="field-input" aria-label={`Member ${i + 1} name`} value={m.name} onChange={e => setMembers(p => p.map(x => x.id === m.id ? { ...x, name: e.target.value } : x))} placeholder="Name" style={{ flex: 1 }} />
-                    {members.length > 2 && <button className="btn btn--icon btn--sm" aria-label={`Remove member ${i + 1}`} onClick={() => setMembers(p => p.filter(x => x.id !== m.id))}><X size={18} strokeWidth={3} aria-hidden="true" /></button>}
-                  </div>
-                ))}
-              </div>
-              <div style={fieldGap}>
-                <span className="label" id="servings-label" style={{ display: "block", marginBottom: "var(--space-2)" }}>Default servings</span>
-                <div className="seg" role="radiogroup" aria-labelledby="servings-label">
-                  {[3, 4, 5, 6, 7, 8].map(n => (
-                    <button key={n} role="radio" aria-checked={servings === n} className="seg-opt num" onClick={() => setServings(n)}>{n}</button>
-                  ))}
-                </div>
-              </div>
-              <button role="switch" aria-checked={hasBaby} className="switch-row" onClick={() => setHasBaby(!hasBaby)} style={fieldGap}>
-                <span style={{ flex: 1 }}>Baby/toddler under 3</span>
-                <span className="switch" aria-hidden="true" />
-              </button>
+              <FamilyFields familyName={familyName} setFamilyName={setFamilyName} members={members} setMembers={setMembers} servings={servings} setServings={setServings} hasBaby={hasBaby} setHasBaby={setHasBaby} />
               <button className="btn btn--primary btn--block" onClick={() => setObStep(1)}>Next: cuisines <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
             </div>
           )}
@@ -873,35 +847,7 @@ export default function Bhojan() {
                 <ScriptTitle as="h2">Which cuisines?</ScriptTitle>
                 <p className="lede" style={{ marginTop: "var(--space-3)" }}>Pick all that apply. We plan from these first, with a few fusion dishes mixed in.</p>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-3)", ...fieldGap }}>
-                {[{ k: "North", eg: "Paratha, Dal Makhani, Chole" }, { k: "South", eg: "Dosa, Sambhar, Rasam" }, { k: "West", eg: "Dhokla, Pav Bhaji, Misal" }, { k: "East", eg: "Luchi, Dalma, Litti Chokha" }, { k: "Fusion", eg: "Pasta, Noodles, Wraps" }].map(r => (
-                  <button key={r.k} className="chip" aria-pressed={prefs.regions.includes(r.k)} style={{ textAlign: "left", padding: "var(--space-3)" }}
-                    onClick={() => setPrefs(p => ({ ...p, regions: p.regions.includes(r.k) ? p.regions.filter(x => x !== r.k) : [...p.regions, r.k] }))}>
-                    <span style={{ display: "block", fontSize: "var(--text-body-size)" }}>{r.k} Indian</span>
-                    <span className="small" style={{ display: "block", fontWeight: 400 }}>{r.eg}</span>
-                  </button>
-                ))}
-              </div>
-              <div style={fieldGap}>
-                <span className="label" id="spice-label" style={{ display: "block", marginBottom: "var(--space-2)" }}>Spice Level</span>
-                <div className="seg" role="radiogroup" aria-labelledby="spice-label">
-                  {[{ k: "mild", l: "🌶️ Mild" }, { k: "medium", l: "🌶️🌶️ Medium" }, { k: "spicy", l: "🌶️🌶️🌶️ Spicy" }].map(s => (
-                    <button key={s.k} role="radio" aria-checked={prefs.spice === s.k} className="seg-opt" onClick={() => setPrefs(p => ({ ...p, spice: s.k }))}>{s.l}</button>
-                  ))}
-                </div>
-              </div>
-              <div style={fieldGap}>
-                <span className="label" id="time-label" style={{ display: "block", marginBottom: "var(--space-2)" }}>Weekday cooking time (per meal)</span>
-                <div className="seg" role="radiogroup" aria-labelledby="time-label">
-                  {[{ k: 20, l: "Under 20 min" }, { k: 35, l: "Under 35 min" }, { k: 60, l: "No limit" }].map(t => (
-                    <button key={t.k} role="radio" aria-checked={prefs.maxEffort === t.k} className="seg-opt" onClick={() => setPrefs(p => ({ ...p, maxEffort: t.k }))}>{t.l}</button>
-                  ))}
-                </div>
-              </div>
-              <button role="switch" aria-checked={!!prefs.noOG} className="switch-row" onClick={() => setPrefs(p => ({ ...p, noOG: !p.noOG }))} style={fieldGap}>
-                <span style={{ flex: 1 }}>No onion or garlic<span className="small muted" style={{ display: "block", fontWeight: 400 }}>Only dishes cooked without either.</span></span>
-                <span className="switch" aria-hidden="true" />
-              </button>
+              <FoodFields prefs={prefs} setPrefs={setPrefs} />
               <div style={{ display: "flex", gap: "var(--space-3)" }}>
                 <button className="btn" style={{ flex: 1 }} onClick={() => setObStep(0)}><ArrowLeft size={18} strokeWidth={3} aria-hidden="true" /> Back</button>
                 <button className="btn btn--primary" style={{ flex: 2 }} onClick={() => setStep("taste")}>Next: taste test <ArrowRight className="arrow" size={18} strokeWidth={3} aria-hidden="true" /></button>
@@ -955,7 +901,8 @@ export default function Bhojan() {
   const todayPlan = plan[today] || plan[Object.keys(plan)[0]];
   const todayDs = today in plan ? today : Object.keys(plan)[0];
   const todayFest = getFest(todayDs);
-  const eatCount = Object.values(eatingToday).filter(Boolean).length;
+  // Members count as eating unless switched off, so people added in Settings are included.
+  const eatCount = members.filter(m => eatingToday[m.id] !== false).length;
 
   // ── Meal row ──
   const MealCard = ({ meal, ds, mt, compact, noActions, key }) => {
@@ -1074,8 +1021,12 @@ export default function Bhojan() {
       <Awning />
       <div className="app-col">
         <main key={screen} className="enter">
-          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingToday={eatingToday} setEatingToday={setEatingToday} setServings={setServings} setGrocery={setGrocery} genGrocery={genGrocery} plan={plan} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} weekMacros={weekMacros} regen={regen} MealCard={MealCard} onSuggest={setSuggest} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} setGrocery={setGrocery} plan={plan} shareGrocWA={shareGrocWA} genGrocery={genGrocery} C={C} />}
+          {screen === "today" && <TodayScreen C={C} MT={MT} familyName={familyName} syncStatus={syncStatus} user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} eatCount={eatCount} members={members} eatingToday={eatingToday} setEatingToday={setEatingToday} setServings={setServings} setGrocery={setGrocery} genGrocery={genGrocery} plan={plan} todayFest={todayFest} todayPlan={todayPlan} todayDs={todayDs} hasBaby={hasBaby} weekMacros={weekMacros} regen={regen} MealCard={MealCard} onSuggest={setSuggest} onSettings={() => setScreen("settings")} />}{screen === "week" && <WeekScreen C={C} MT={MT} MI={MI} FDAYS={FDAYS} shareWA={shareWA} regen={regen} weekDates={weekDates} plan={plan} today={today} fmtD={fmtD} getFest={getFest} setSwapT={setSwapT} MealCard={MealCard} />}{screen === "grocery" && <GroceryScreen grocery={grocery} grocCheck={grocCheck} setGrocCheck={setGrocCheck} servings={servings} setServings={setServings} setGrocery={setGrocery} plan={plan} shareGrocWA={shareGrocWA} genGrocery={genGrocery} C={C} />}
           {screen === "analytics" && <AnalyticsScreen C={C} DAYS={DAYS} weekDates={weekDates} weekMacros={weekMacros} fmtD={fmtD} />}{screen === "library" && <LibraryScreen C={C} DB={DB} disliked={disliked} setDisliked={setDisliked} liked={liked} setLiked={setLiked} setDetail={setDetail} FoodImg={FoodImg} onSuggest={setSuggest} />}{screen === "review" && <ReviewScreen C={C} MI={MI} DAYS={DAYS} weekDates={weekDates} fmtD={fmtD} plan={plan} ratings={ratings} setRatings={setRatings} FoodImg={FoodImg} />}
+          {screen === "settings" && <SettingsScreen
+            family={{ familyName, setFamilyName, members, setMembers, servings, setServings: n => { setServings(n); setGrocery(genGrocery(plan, n)); }, hasBaby, setHasBaby }}
+            prefs={prefs} setPrefs={setPrefs} onReplan={() => { regen(); setScreen("week"); }} onBack={() => setScreen("today")}
+            user={user} supabase={supabase} signOut={signOut} signInWithGoogle={signInWithGoogle} />}
         </main>
       </div>
       {SwapModal()}{DetailModal()}
