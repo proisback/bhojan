@@ -7,20 +7,20 @@
 export const BABY_BANDS = [
   {
     k: "6-8", l: "6–8 months",
-    note: "Smooth to mashed. Start thin and thicken over the first weeks. Begin with 2–3 teaspoons, building to half a 250 ml katori, 2–3 times a day. Milk feeds continue. No salt, sugar or honey; add one new food at a time.",
+    note: "Smooth to mashed. Start thin and thicken over the first weeks. Begin with 2–3 teaspoons, building to half a 250 ml katori, 2–3 times a day; a little ghee adds energy. Breast milk or formula continues; cow's milk only in cooking, not as a drink, until 12 months. No salt, sugar or honey; add one new food at a time.",
     days: [
-      ["Ragi porridge, cooked in water", "Moong dal and rice mash", "Mashed ripe banana"],
-      ["Rice kanji, mashed smooth", "Pumpkin and moong dal mash", "Stewed apple purée"],
-      ["Suji porridge, cooked in water", "Carrot and moong dal mash", "Mashed ripe papaya"],
+      ["Ragi porridge, cooked in water", "Moong dal and rice mash", "Suji porridge with mashed banana"],
+      ["Rice kanji, mashed smooth", "Pumpkin and moong dal mash", "Rice kanji with stewed apple"],
+      ["Suji porridge, cooked in water", "Carrot and moong dal mash", "Dalia porridge, mashed smooth"],
       ["Ragi porridge with mashed banana", "Spinach and moong dal mash with a little ghee", "Mashed potato with dal water"],
-      ["Mashed ripe banana", "Lauki and rice mash", "Plain unsweetened curd"],
-      ["Rice kanji with mashed carrot", "Sweet potato mash", "Stewed pear purée"],
-      ["Suji porridge with mashed banana", "Moong dal and rice mash with ghee", "Plain curd with mashed papaya"],
+      ["Dalia porridge with mashed banana", "Lauki and rice mash", "Curd rice, mashed smooth"],
+      ["Rice kanji with mashed carrot", "Sweet potato and moong dal mash", "Ragi porridge with stewed pear"],
+      ["Suji porridge with mashed banana", "Moong dal and rice mash with ghee", "Curd rice with mashed papaya"],
     ],
   },
   {
     k: "9-11", l: "9–11 months",
-    note: "Mashed with soft lumps, plus soft finger foods. Half a 250 ml katori, 3–4 times a day, plus 1–2 snacks such as mashed fruit. Milk feeds continue. Still no salt, sugar or honey.",
+    note: "Mashed with soft lumps, plus soft finger foods. Half a 250 ml katori, 3–4 times a day, plus 1–2 snacks such as mashed fruit. Breast milk or formula continues; cow's milk only in cooking until 12 months. Still no salt, sugar or honey.",
     days: [
       ["Ragi porridge with mashed banana", "Vegetable khichdi with ghee, lightly mashed", "Soft unsalted idli pieces with mashed dal"],
       ["Dalia porridge with stewed apple", "Dal rice with mashed lauki", "Plain curd rice"],
@@ -33,7 +33,7 @@ export const BABY_BANDS = [
   },
   {
     k: "12-24", l: "12–24 months",
-    note: "Chopped family food. Three quarters to one 250 ml katori, 3–4 meals a day plus 1–2 snacks. Take their portion out before adding chilli and keep salt low. No whole nuts; quarter grapes and cherry tomatoes; keep sweets and juice rare.",
+    note: "Chopped family food. Three quarters to one 250 ml katori, 3–4 meals a day plus 1–2 snacks. Take their portion out before adding chilli; keep salt under 2 g a day. No whole nuts; quarter grapes and cherry tomatoes; keep sweets and juice rare.",
     days: [
       ["Vegetable upma", "Dal rice with ghee and soft beans", "Soft roti with mild dal"],
       ["Ragi dosa with curd", "Curd rice with grated cucumber", "Moong dal chilla strips"],
@@ -46,7 +46,7 @@ export const BABY_BANDS = [
   },
   {
     k: "24-36", l: "24–36 months",
-    note: "Family food at about a quarter of an adult portion, 3 meals and 2 snacks. Keep it mild and low in salt. Mash whole beans and chickpeas lightly, cut round or hard foods small, and skip whole nuts and popcorn.",
+    note: "Family food at about a quarter of an adult portion, 3 meals and 2 snacks. Keep it mild, with salt under 2 g a day. Mash whole beans and chickpeas lightly, cut round or hard foods small, and skip whole nuts and popcorn.",
     days: [
       ["Aloo paratha with curd", "Dal tadka with rice", "Vegetable khichdi"],
       ["Idli with sambar", "Mild chole rice, chickpeas lightly mashed", "Roti with paneer bhurji"],
